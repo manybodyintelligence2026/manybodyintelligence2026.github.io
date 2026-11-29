@@ -10,7 +10,7 @@ A static site (plain HTML, CSS and a little JavaScript, with no build step) for 
 | `resources.html` | Phase-by-phase resources hub for the day |
 | `jargon.html` | Searchable cheatsheet of AI, Git, terminal, Python, TeX, visualisation, and hackathon terms + common errors |
 | `scope/` | Phase 1 (09:30–10:15) Scope subpage and the downloadable `/scope-to-one-day` skill (`scope/mbi2026-scope-skill.zip`, built from `scope/skills/`) |
-| `first-attempt/` | Phase 2 (10:15–12:15) First attempt & First result subpage and the downloadable `/board-to-latex` skill (`first-attempt/mbi2026-board-skill.zip`, built from `first-attempt/skills/`) |
+| `first-attempt/` | Phase 2 (10:15–12:15) First attempt & First result subpage, the 7-slide deck "Board first, then Claude" (`first-attempt/slides/`; `board.html` redirects there), and the downloadable `/board-to-latex` skill (`first-attempt/mbi2026-board-skill.zip`, built from `first-attempt/skills/`) |
 | `check/` | Phase 3 (13:00–13:45) Check subpage and the downloadable `/check-results` skill (`check/mbi2026-check-skill.zip`, built from `check/skills/`) |
 | `write/` | Phase 5 (14:45–15:30) Write subpage and the downloadable `/write-note` skill (`write/mbi2026-write-skill.zip`, built from `write/skills/`) |
 | `figures/` | Phase 4 (13:45–14:45) Figures & presentation subpage, 13-slide deck (`figures/slides/`), downloadable Claude Code skills (`figures/mbi2026-figure-skills.zip`), and live demos |
