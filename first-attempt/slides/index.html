@@ -142,6 +142,42 @@ text.c-teal, text.c-ochre, text.c-rose { stroke: none; }
 .nav button { font: 600 18px var(--mono); background: none; border: 1px solid var(--rule); color: var(--muted); width: 38px; height: 34px; cursor: pointer; }
 .nav button:hover { color: var(--ink); border-color: var(--ink); }
 .nav .home { margin-right: 14px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* tiles, as on the welcome slides */
+.tiles { display: grid; gap: 30px; margin-top: 44px; }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tiles.c2 { grid-template-columns: repeat(2, 1fr); }
+.tile { background: var(--card); border-top: 7px solid var(--teal); padding: 28px 30px 30px; box-shadow: 0 2px 0 var(--rule);
+  display: grid; grid-template-columns: 84px 1fr; gap: 0 22px; align-items: start; }
+.tile.ochre { border-top-color: var(--ochre); } .tile.rose { border-top-color: var(--rose); } .tile.ink { border-top-color: var(--ink); }
+.tile > img { width: 76px; height: 76px; grid-row: span 2; }
+.tile b { font: 700 28px/1.25 var(--sans); }
+.tile span { font-size: 23px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.tile span strong { color: var(--ink); }
+.tile.fill-ochre { background: var(--ochre-bg); } .tile.fill-teal { background: var(--teal-bg); } .tile.fill-rose { background: var(--rose-bg); }
+
+/* the worked example: team T00 */
+.ex { display: inline-block; margin: 0 0 0 14px; vertical-align: 6px; font: 700 17px var(--mono); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--rose); border: 2px solid var(--rose); padding: 3px 10px; }
+.ex-note { font-size: 21px; color: var(--muted); margin: 14px 0 0; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; align-items: start; }
+.cols2.wide-left { grid-template-columns: 1.25fr 0.75fr; }
+.cols2.wide-right { grid-template-columns: 0.8fr 1.2fr; }
+.excerpt { background: var(--card); box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--ink); padding: 16px 24px 18px;
+  font: 18px/1.5 var(--mono); white-space: pre-wrap; color: var(--ink); margin: 0; }
+.excerpt .lab, .shot .lab { display: block; font: 700 15px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; white-space: normal; }
+.excerpt b { font-weight: 700; }
+.excerpt .dim { color: var(--muted); }
+.excerpt .hl { background: var(--rose-bg); color: var(--rose); font-weight: 700; }
+.excerpt.teal { border-top-color: var(--teal); } .excerpt.ochre { border-top-color: var(--ochre); } .excerpt.rose { border-top-color: var(--rose); }
+.shot { background: #fff; box-shadow: 0 2px 0 var(--rule); padding: 12px 14px 14px; margin: 0; }
+.shot img { display: block; width: 100%; }
+.shot figcaption { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 20px; background: var(--card); box-shadow: 0 2px 0 var(--rule); }
+table.tbl th { font: 700 14px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--rule); }
+table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.35; }
+table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { color: var(--rose); font-weight: 700; }
+.small { font-size: 21px; }
 </style>
 </head>
 <body>
@@ -295,6 +331,56 @@ text.c-teal, text.c-ochre, text.c-rose { stroke: none; }
       <li data-step="3"><img src="../../assets/emoji/1f4dd.svg" alt=""><span><strong>Log it:</strong> the board time with <code>/log-entry no-ai</code>, the transcription with <code>/log-entry</code>.</span></li>
       <li data-step="4"><img src="../../assets/emoji/2705.svg" alt=""><span>A <strong>Check this!</strong> verdict on your derivation is an independent check: it can go into your checks table, <code>checks/checks.md</code>.</span></li>
     </ul>
+  </section>
+
+  <!-- example: the board -->
+  <section class="slide" data-name="example-board">
+    <h2 class="tape ink">Their board, and its questions</h2><span class="ex">Example · team T00</span>
+    <p class="ex-note">The made-up team from the Scope slides, laptops closed: Alex, Sam and Kim worked out the Hubbard dimer, circled three things and wrote the commands.</p>
+    <div class="cols2" style="margin-top: 22px">
+      <figure class="shot" data-step="1"><span class="lab">photos/1040_dimer-exchange.jpg</span><img src="media/t00-board-photo.jpg" alt="The team's whiteboard: the dimer derivation circled with Check this!, J(t,U) with Calculate this!, a bubble diagram with Feynman!"></figure>
+      <div>
+        <div class="reply" data-step="2" style="margin-top: 0">
+          <b>NEEDS YOUR INPUT</b>
+          <ol>
+            <li><span class="unclear">?1</span> Line 2, the symbol between U and t is two nested chevrons: is it ≫ or ⩾?</li>
+            <li>Line 3 follows from line 2 only once you know where the triplet sits and how J is defined. Use the conventions in README.md?</li>
+            <li>“→ colour map” is not a board command. I evaluated J on a grid; do you want the colour map?</li>
+          </ol>
+        </div>
+        <div class="prompt" data-step="3" style="margin-top: 58px"><button class="copy" type="button">Copy</button><pre>Alex: 1 is ≫. 2: yes, the README conventions. 3: yes, Crameri batlow, square-root scale, contours at 25, 50, 100 and 200 meV.</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- example: what came back -->
+  <section class="slide" data-name="example-tex">
+    <h2 class="tape ink">What came back</h2><span class="ex">Example · team T00</span>
+    <div class="cols2" style="margin-top: 30px">
+      <div>
+        <figure class="shot" data-step="1"><span class="lab">alex/1040_dimer-exchange.tex, compiled</span><img src="media/t00-board-tex.png" alt="The transcription: the three dimer lines tagged K1, J(t,U) tagged C1, and the bubble diagram drawn with tikz-feynman, tagged F1"></figure>
+        <ul class="list small" data-step="2" style="margin-top: 18px">
+          <li><img src="../../assets/emoji/2705.svg" alt=""><span><strong>Check this!</strong> All three steps follow, by exact diagonalisation and the t/U series. Line 3 needs two facts <strong>not on the board</strong>: the triplet sits at E = 0, and the Heisenberg gap is J.</span></li>
+        </ul>
+      </div>
+      <figure class="shot" data-step="3"><span class="lab">Calculate this! · alex/figures/J_dimer.pdf</span><img src="media/t00-J-colour-map.png" alt="Colour map of J(t,U) in meV for t from 0.1 to 0.5 eV and U from 1 to 5 eV, with contours at 25, 50, 100 and 200 meV"><figcaption>J(t,U) from the board's formula, with a table of values in the PDF. It moved the contour labels off the frame after looking at its own figure.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- example: first result -->
+  <section class="slide" data-name="example-result">
+    <h2 class="tape ink">Their first result</h2><span class="ex">Example · team T00</span>
+    <div class="cols2 wide-right" style="margin-top: 30px">
+      <div>
+        <ul class="list small" style="margin-top: 0">
+          <li data-step="1"><img src="../../assets/emoji/1f9d1.svg" alt=""><span><strong>Sam</strong> wrote the ring code from the plan's track A brief: exact diagonalisation of rings of 4–10 sites. The dimer test passes.</span></li>
+          <li data-step="2"><img src="../../assets/emoji/1f4c8.svg" alt=""><span><strong>At U = 8t</strong>, 4t²/U is 4–6 % too high on the dimer and the 6-, 8- and 10-site rings: <strong>just what they expected</strong>.</span></li>
+          <li data-step="3"><img src="../../assets/emoji/2753.svg" alt=""><span>The <strong>4-site ring</strong> sits above 1. Sam's guess: ring exchange around the plaquette.</span></li>
+        </ul>
+        <div class="band ochre" data-step="4" style="font-size: 25px"><b>Then</b><code>/log-entry</code>, <code>/stage</code>, and on to the Check slides.</div>
+      </div>
+      <figure class="shot" data-step="1"><span class="lab">sam/figures/jeff_rings.pdf</span><img src="media/t00-first-result.png" alt="J_eff divided by 4t^2/U against U/t for the dimer and rings of 4, 6, 8 and 10 sites; the 4-site ring is above 1, the others approach 1 from below"></figure>
+    </div>
   </section>
 
   <!-- 7: install now -->

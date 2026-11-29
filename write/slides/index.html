@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en" class="present">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Write · Many-Body Intelligence</title>
+<meta name="description" content="Slides for the Write phase of Many-Body Intelligence 2026: the /write-note skill, and the worked example (made-up team T00, the Hubbard model).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- The board-to-latex slides, shown after Scope, in the style of welcome.html (the printed handout's palette:
+     paper, teal, ochre, rose). Emoji: Twemoji by Twitter / jdecked, CC-BY 4.0 (../../assets/emoji/).
+     Right / PageDown / space: next build or slide; left / PageUp: back; F: full screen; #n opens slide n;
+     ?all shows every slide whole. -->
+<style>
+:root {
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --ink: #141210;
+  --muted: #5a544d;
+  --rule: #d6cfc5;
+  --teal: #1d5e57;  --teal-bg: #e7f1ef;
+  --ochre: #a85513; --ochre-bg: #f9eddf;
+  --rose: #b83252;  --rose-bg: #fbe9ee;
+  --marker: #22304d;
+  --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #2a2724; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; overflow: hidden; width: 1600px; height: 900px; transform-origin: center;
+  background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.slide { position: absolute; inset: 0; padding: 54px 84px 40px; visibility: hidden; opacity: 0; transition: opacity .35s; }
+.slide.on { visibility: visible; opacity: 1; }
+.still .slide { transition: none; }
+
+/* titles: torn coloured tape */
+.tape { display: inline-block; color: #fff; font: 700 32px/1.2 var(--mono); letter-spacing: 0.06em; padding: 0.4em 1em;
+  margin: 0 0 0 -6px; text-transform: uppercase; background: var(--teal); }
+.tape.ochre { background: var(--ochre); } .tape.rose { background: var(--rose); } .tape.ink { background: var(--ink); }
+.sub { font-size: 28px; color: var(--muted); margin: 22px 0 0; line-height: 1.4; }
+.sub strong { color: var(--ink); }
+img.em { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+code { font-family: var(--mono); font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 0 0.3em; color: var(--ink); white-space: nowrap; }
+
+/* a box to remember */
+.band { margin-top: 40px; padding: 24px 32px; font-size: 29px; line-height: 1.4; background: var(--rose-bg); border-left: 7px solid var(--rose); }
+.band.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+.band.ochre { background: var(--ochre-bg); border-left-color: var(--ochre); }
+.band b { font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase; font-size: 24px; margin-right: 12px; color: var(--rose); }
+.band.teal b { color: var(--teal); } .band.ochre b { color: var(--ochre); }
+
+/* title slide */
+.title-row { display: flex; justify-content: center; align-items: flex-end; gap: 48px; margin-top: 30px; }
+h1.tape { font-size: 44px; white-space: nowrap; background: var(--ink); }
+.logo { flex: none; width: 380px; overflow: hidden; font: 600 4.222px/1.1 var(--mono); color: var(--ink); white-space: pre; user-select: none; }
+.logo .f1 { opacity: 0.55; } .logo .f2 { opacity: 0.28; } .logo .sea { color: var(--teal); }
+.welcome-line { text-align: center; font-size: 34px; margin: 34px 0 0; }
+.welcome-line strong { color: var(--rose); }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 56px 0 0; }
+.agenda div { background: var(--card); padding: 24px 26px; font-size: 27px; line-height: 1.35; border-top: 7px solid var(--teal); box-shadow: 0 2px 0 var(--rule); }
+.agenda div:nth-child(2) { border-top-color: var(--ochre); } .agenda div:nth-child(3) { border-top-color: var(--rose); } .agenda div:nth-child(4) { border-top-color: var(--ink); }
+.agenda img { width: 56px; height: 56px; display: block; margin-bottom: 10px; }
+footer.org { position: absolute; left: 84px; bottom: 40px; font-size: 19px; color: var(--muted); }
+footer.org span { color: var(--ink); }
+
+ol.steps { list-style: none; counter-reset: s; margin: 34px 0 0; padding: 0; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 66px 1fr; gap: 10px; font-size: 31px; line-height: 1.4; margin: 0 0 28px; color: var(--muted); }
+ol.steps > li::before { content: counter(s); font: 700 25px var(--mono); color: #fff; background: var(--teal); width: 48px; height: 48px; display: grid; place-items: center; }
+ol.steps strong { color: var(--ink); }
+ol.steps .note { display: block; font-size: 24px; color: var(--muted); margin-top: 2px; }
+
+/* laptops closed: two ways of working */
+.versus { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; margin-top: 34px; }
+.side { background: var(--card); padding: 28px 34px; box-shadow: 0 2px 0 var(--rule); min-height: 230px; }
+.side.no { opacity: 0.75; border-top: 7px solid var(--rule); }
+.side.yes { border-top: 7px solid var(--teal); background: var(--teal-bg); }
+.side .ems { height: 70px; } .side .ems img { width: 64px; height: 64px; margin-right: 8px; }
+.side b { display: block; font-size: 28px; margin: 10px 0 4px; }
+.side span { font-size: 25px; color: var(--muted); line-height: 1.4; }
+.side span strong { color: var(--ink); }
+.arrow { text-align: center; font: 700 52px var(--mono); color: var(--teal); }
+
+ul.list { list-style: none; padding: 0; margin: 28px 0 0; }
+ul.list li { display: grid; grid-template-columns: 60px 1fr; font-size: 28px; line-height: 1.4; margin: 0 0 22px; color: var(--muted); }
+ul.list li img { width: 42px; height: 42px; margin-top: 2px; }
+ul.list strong { color: var(--ink); }
+ul.list strong.rose { color: var(--rose); }
+
+/* prompt to copy */
+.prompt { position: relative; margin-top: 60px; background: var(--ink); color: #f1ece4; padding: 26px 32px; }
+.prompt pre { margin: 0; font: 25px/1.45 var(--mono); white-space: pre-wrap; }
+.prompt pre i { font-style: normal; color: #ff9db3; }
+.copy { position: absolute; right: 0; top: -42px; font: 600 16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--ink); color: #fff; border: 0; padding: 0.45em 0.9em; cursor: pointer; }
+.copy:hover { background: var(--rose); }
+
+/* the whiteboard */
+.board-row { display: grid; grid-template-columns: 860px 1fr; gap: 40px; align-items: start; margin-top: 30px; }
+.board { background: #fff; border: 12px solid #e5e1db; outline: 1px solid var(--rule); box-shadow: 0 3px 0 var(--rule); }
+.board svg { display: block; width: 100%; }
+.board .hand { fill: var(--marker); font-family: var(--hand); font-weight: 500; }
+.board .hand.dim { fill: var(--muted); }
+.board .cmd { font-family: var(--hand); font-weight: 700; }
+.board .loop, .board .arw { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.board .line { fill: none; stroke: var(--marker); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.c-teal { stroke: var(--teal); fill: var(--teal); } .c-ochre { stroke: var(--ochre); fill: var(--ochre); } .c-rose { stroke: var(--rose); fill: var(--rose); }
+text.c-teal, text.c-ochre, text.c-rose { stroke: none; }
+.cmds { display: grid; gap: 18px; }
+.cmds div { background: var(--card); box-shadow: 0 2px 0 var(--rule); border-left: 7px solid var(--teal); padding: 14px 22px 16px; font-size: 22px; line-height: 1.4; color: var(--muted); }
+.cmds div.ochre { border-left-color: var(--ochre); } .cmds div.rose { border-left-color: var(--rose); }
+.cmds b { display: block; font: 700 36px/1.1 var(--hand); color: var(--teal); margin-bottom: 4px; }
+.cmds .ochre b { color: var(--ochre); } .cmds .rose b { color: var(--rose); }
+.cmds strong { color: var(--ink); }
+.cmds canvas.jmap { display: block; width: 480px; height: 176px; margin-top: 12px; }
+.cmds p.plain { margin: 6px 0 0; font-size: 22px; line-height: 1.4; color: var(--muted); }
+
+/* it asks */
+.two { display: grid; grid-template-columns: 1fr 680px; gap: 50px; align-items: start; margin-top: 30px; }
+.two ul.list { margin-top: 4px; }
+.two .band { margin-top: 20px; font-size: 26px; }
+.latex { background: var(--card); box-shadow: 0 2px 0 var(--rule); padding: 18px 28px 20px; font: italic 32px/1.35 "Latin Modern Roman", "CMU Serif", Georgia, serif; white-space: nowrap; }
+.latex .lab, .reply .lab { display: block; font: 700 16px var(--mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.unclear { display: inline-block; font: 700 16px var(--mono); font-style: normal; color: var(--rose); border: 2px solid var(--rose); padding: 0 4px; vertical-align: 15px; margin-left: 2px; }
+.reply { margin-top: 20px; background: var(--card); box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--rose); padding: 18px 28px 20px; }
+.reply .lab { color: var(--rose); }
+.reply ol { margin: 0; padding-left: 30px; font-size: 22px; line-height: 1.4; color: var(--ink); }
+.reply li { margin-bottom: 6px; }
+.reply .unclear { font-size: 14px; vertical-align: 2px; }
+.two .prompt { margin-top: 58px; }
+.two .prompt pre { font-size: 21px; }
+
+/* builds (<html class="present">): data-step="k" comes in at click k */
+.present [data-step] { transition: opacity .45s, transform .45s; }
+.present [data-step].later { opacity: 0; transform: translateY(14px); }
+.present svg [data-step].later { transform: none; }
+.present .noanim [data-step] { transition: none !important; }
+
+.nav { position: absolute; right: 26px; bottom: 16px; display: flex; align-items: center; gap: 8px; font: 15px var(--mono); color: var(--muted); z-index: 5; }
+.nav button { font: 600 18px var(--mono); background: none; border: 1px solid var(--rule); color: var(--muted); width: 38px; height: 34px; cursor: pointer; }
+.nav button:hover { color: var(--ink); border-color: var(--ink); }
+.nav .home { margin-right: 14px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* tiles, as on the welcome slides */
+.tiles { display: grid; gap: 30px; margin-top: 44px; }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tiles.c2 { grid-template-columns: repeat(2, 1fr); }
+.tile { background: var(--card); border-top: 7px solid var(--teal); padding: 28px 30px 30px; box-shadow: 0 2px 0 var(--rule);
+  display: grid; grid-template-columns: 84px 1fr; gap: 0 22px; align-items: start; }
+.tile.ochre { border-top-color: var(--ochre); } .tile.rose { border-top-color: var(--rose); } .tile.ink { border-top-color: var(--ink); }
+.tile > img { width: 76px; height: 76px; grid-row: span 2; }
+.tile b { font: 700 28px/1.25 var(--sans); }
+.tile span { font-size: 23px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.tile span strong { color: var(--ink); }
+.tile.fill-ochre { background: var(--ochre-bg); } .tile.fill-teal { background: var(--teal-bg); } .tile.fill-rose { background: var(--rose-bg); }
+
+/* the worked example: team T00 */
+.ex { display: inline-block; margin: 0 0 0 14px; vertical-align: 6px; font: 700 17px var(--mono); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--rose); border: 2px solid var(--rose); padding: 3px 10px; }
+.ex-note { font-size: 21px; color: var(--muted); margin: 14px 0 0; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; align-items: start; }
+.cols2.wide-left { grid-template-columns: 1.25fr 0.75fr; }
+.cols2.wide-right { grid-template-columns: 0.8fr 1.2fr; }
+.excerpt { background: var(--card); box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--ink); padding: 16px 24px 18px;
+  font: 18px/1.5 var(--mono); white-space: pre-wrap; color: var(--ink); margin: 0; }
+.excerpt .lab, .shot .lab { display: block; font: 700 15px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; white-space: normal; }
+.excerpt b { font-weight: 700; }
+.excerpt .dim { color: var(--muted); }
+.excerpt .hl { background: var(--rose-bg); color: var(--rose); font-weight: 700; }
+.excerpt.teal { border-top-color: var(--teal); } .excerpt.ochre { border-top-color: var(--ochre); } .excerpt.rose { border-top-color: var(--rose); }
+.shot { background: #fff; box-shadow: 0 2px 0 var(--rule); padding: 12px 14px 14px; margin: 0; }
+.shot img { display: block; width: 100%; }
+.shot figcaption { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 20px; background: var(--card); box-shadow: 0 2px 0 var(--rule); }
+table.tbl th { font: 700 14px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--rule); }
+table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.35; }
+table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { color: var(--rose); font-weight: 700; }
+.small { font-size: 21px; }
+
+/* tiles, as on the welcome slides */
+.tiles { display: grid; gap: 30px; margin-top: 44px; }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tiles.c2 { grid-template-columns: repeat(2, 1fr); }
+.tile { background: var(--card); border-top: 7px solid var(--teal); padding: 28px 30px 30px; box-shadow: 0 2px 0 var(--rule);
+  display: grid; grid-template-columns: 84px 1fr; gap: 0 22px; align-items: start; }
+.tile.ochre { border-top-color: var(--ochre); } .tile.rose { border-top-color: var(--rose); } .tile.ink { border-top-color: var(--ink); }
+.tile > img { width: 76px; height: 76px; grid-row: span 2; }
+.tile b { font: 700 28px/1.25 var(--sans); }
+.tile span { font-size: 23px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.tile span strong { color: var(--ink); }
+.tile.fill-ochre { background: var(--ochre-bg); } .tile.fill-teal { background: var(--teal-bg); } .tile.fill-rose { background: var(--rose-bg); }
+
+/* the worked example: team T00 */
+.ex { display: inline-block; margin: 0 0 0 14px; vertical-align: 6px; font: 700 17px var(--mono); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--rose); border: 2px solid var(--rose); padding: 3px 10px; }
+.ex-note { font-size: 21px; color: var(--muted); margin: 14px 0 0; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; align-items: start; }
+.cols2.wide-left { grid-template-columns: 1.25fr 0.75fr; }
+.cols2.wide-right { grid-template-columns: 0.8fr 1.2fr; }
+.excerpt { background: var(--card); box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--ink); padding: 16px 24px 18px;
+  font: 18px/1.5 var(--mono); white-space: pre-wrap; color: var(--ink); margin: 0; }
+.excerpt .lab, .shot .lab { display: block; font: 700 15px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; white-space: normal; }
+.excerpt b { font-weight: 700; }
+.excerpt .dim { color: var(--muted); }
+.excerpt .hl { background: var(--rose-bg); color: var(--rose); font-weight: 700; }
+.excerpt.teal { border-top-color: var(--teal); } .excerpt.ochre { border-top-color: var(--ochre); } .excerpt.rose { border-top-color: var(--rose); }
+.shot { background: #fff; box-shadow: 0 2px 0 var(--rule); padding: 12px 14px 14px; margin: 0; }
+.shot img { display: block; width: 100%; }
+.shot figcaption { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+table.tbl { border-collapse: collapse; width: 100%; font-size: 20px; background: var(--card); box-shadow: 0 2px 0 var(--rule); }
+table.tbl th { font: 700 14px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--rule); }
+table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.35; }
+table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { color: var(--rose); font-weight: 700; }
+.small { font-size: 21px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- 1: title -->
+  <section class="slide" data-name="title">
+    <div class="title-row">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <h1 class="tape">Write: two pages, PRL-style</h1>
+    </div>
+    <p class="welcome-line" data-step="1">The note is <strong>an argument</strong>, not a log.</p>
+    <div class="agenda">
+      <div data-step="2"><img src="../../assets/emoji/1f4dd.svg" alt=""><strong>A two-page letter</strong> under the eight headings</div>
+      <div data-step="3"><img src="../../assets/emoji/2705.svg" alt=""><strong>Built on what you checked</strong></div>
+      <div data-step="4"><img src="../../assets/emoji/1f517.svg" alt=""><strong>Every number traced</strong> to a script or a paper</div>
+      <div data-step="5"><img src="../../assets/emoji/1f9d1-200d-1f91d-200d-1f9d1.svg" alt=""><strong>You decide</strong> what it claims</div>
+    </div>
+    <footer class="org">Many-Body Intelligence 2026 · <span>Write</span></footer>
+  </section>
+
+  <!-- 2: where each section comes from -->
+  <section class="slide" data-name="sources">
+    <h2 class="tape">Where each section comes from</h2>
+    <table class="tbl" style="margin-top: 34px; font-size: 22px">
+      <tr><th>Section</th><th>Source</th></tr>
+      <tr data-step="1"><td>Title and abstract</td><td>Your main result, as a claim</td></tr>
+      <tr data-step="1"><td>2 · Question history</td><td>Copied unchanged from <code>README.md</code></td></tr>
+      <tr data-step="2"><td>3 · Approach and methods</td><td>Your code, the parameters with their sources, the conventions</td></tr>
+      <tr data-step="2"><td>4 · Main result</td><td><code>note/results.md</code> from the Check stage; one figure; what was checked and what not</td></tr>
+      <tr data-step="3"><td>5 · Checks table</td><td>Table I, copied unchanged from <code>checks/checks.md</code></td></tr>
+      <tr data-step="3"><td>6 · How AI was used</td><td>Your log entries in <code>log/P##.md</code>, and only those</td></tr>
+      <tr data-step="4"><td>7 · What would come next</td><td>The stretch goal, the fallback not taken, the open question</td></tr>
+      <tr data-step="4"><td>8 · Requested treatment</td><td>Copied from <code>CONTRIBUTIONS.md</code>, which you fill in</td></tr>
+    </table>
+  </section>
+
+  <!-- 3: running it -->
+  <section class="slide" data-name="run">
+    <h2 class="tape rose">Running it</h2>
+    <p class="sub">After Check, with <code>note/results.md</code> and your checks table committed:</p>
+    <div class="prompt" data-step="1" style="margin-top: 56px"><button class="copy" type="button">Copy</button><pre>Use /write-note. Our main result is <i>one sentence</i>.</pre></div>
+    <ul class="list" style="margin-top: 32px">
+      <li data-step="2"><img src="../../assets/emoji/1f4dd.svg" alt=""><span>It writes <code>note/note.tex</code>, builds the two-page <code>note/note.pdf</code> and traces every number in <code>note/provenance.md</code>. <strong>You edit.</strong></span></li>
+      <li data-step="3"><img src="../../assets/emoji/1f4bb.svg" alt=""><span>No LaTeX on your laptop? It still writes the <code>.tex</code>: compile it on <strong>Overleaf</strong>.</span></li>
+    </ul>
+    <div class="band ochre" data-step="4" style="margin-top: 12px"><b>Then</b>fill in the question-history lines and <code>CONTRIBUTIONS.md</code> yourselves; everyone runs <code>/log-check</code>.</div>
+  </section>
+
+  <!-- 4: what stays yours -->
+  <section class="slide" data-name="yours">
+    <h2 class="tape ochre">What stays yours</h2>
+    <div class="tiles c3" style="margin-top: 40px">
+      <div class="tile ochre" data-step="1"><img src="../../assets/emoji/1f3af.svg" alt=""><b>The question history</b><span>Copied from your README. It never writes a Q1 or Q2 for you.</span></div>
+      <div class="tile" data-step="2"><img src="../../assets/emoji/1f4cb.svg" alt=""><b>The checks table</b><span>Copied cell by cell. It adds no rows of its own.</span></div>
+      <div class="tile rose" data-step="3"><img src="../../assets/emoji/1f91d.svg" alt=""><b>Section 8</b><span>Your requested treatment, from <code>CONTRIBUTIONS.md</code>.</span></div>
+    </div>
+    <div class="band" data-step="4"><b>Honest by design</b>Section 6 says only what your log entries say, and an unchecked result is never presented as checked.</div>
+  </section>
+
+  <!-- 5: example, the note -->
+  <section class="slide" data-name="example-note">
+    <h2 class="tape ink">Their two pages</h2><span class="ex">Example · team T00</span>
+    <div class="cols2" style="margin-top: 22px; grid-template-columns: 1fr 1fr 0.9fr; gap: 26px">
+      <figure class="shot" data-step="1" style="padding: 8px"><img src="media/t00-note-p1.jpg" alt="Page 1 of team T00's note: title, abstract, the figure, sections 1 to 4"></figure>
+      <figure class="shot" data-step="1" style="padding: 8px"><img src="media/t00-note-p2.jpg" alt="Page 2: Table I, the checks table, sections 5 to 8 and the references"></figure>
+      <ul class="list small" style="margin-top: 0">
+        <li data-step="2"><img src="../../assets/emoji/1f3af.svg" alt=""><span><strong>The title is the result:</strong> "4t²/U holds to 10 % from U ≈ 6.5t in the Hubbard chain, 17t on a four-site ring".</span></li>
+        <li data-step="3"><img src="../../assets/emoji/1f4cb.svg" alt=""><span><strong>Table I</strong> is their checks table, unchanged, with the three "fails, then holds".</span></li>
+        <li data-step="4"><img src="../../assets/emoji/1f916.svg" alt=""><span><strong>Section 6</strong>, from their eleven log entries: the missing sign, and the invented reference a person dropped.</span></li>
+      </ul>
+        <p class="ex-note" data-step="4" style="margin-top: 0">Open their note: <a href="media/t00-note.pdf" target="_blank" rel="noopener">t00-note.pdf</a></p>
+    </div>
+  </section>
+
+  <!-- 6: example, what it changed and what it left -->
+  <section class="slide" data-name="example-reply">
+    <h2 class="tape ink">What it changed, what it left to them</h2><span class="ex">Example · team T00</span>
+    <div class="cols2" style="margin-top: 28px">
+      <pre class="excerpt teal" data-step="1"><span class="lab">Its reply · the main result</span>I changed three things in your sentence
+to match the data:
+<b>10-site ring:</b> inside the 10 % band over
+  the whole range from 4t, not only from 6–7t.
+<b>4-site ring:</b> enters the band at about
+  17t, between the grid points 16t and 20t.
+<b>Alternation:</b> holds up to 10t. From 12t on,
+  the 8-site ring is above the chain, by at
+  most 0.002.</pre>
+      <div>
+        <pre class="excerpt ochre" data-step="2" style="margin: 0"><span class="lab">Its reply · still yours to supply</span>Affiliations: the author block has none.
+Whether you're happy with the corrected
+  main result.
+Section 6 doesn't include this Write
+  session yet, because it isn't logged.</pre>
+        <pre class="excerpt" data-step="3" style="margin-top: 20px"><span class="lab">note/provenance.md · one row of many</span>4-site ring needs U ≈ 17t
+  (16.7t by interpolation; 0.893 at 16t,
+  0.929 at 20t) · code/fig_jeff.py · re-run</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-name="install">
+    <h2 class="tape">Install it (30 seconds)</h2>
+    <ol class="steps" style="margin-top: 40px">
+      <li data-step="1"><span>Open <strong>manybodyintelligence2026.github.io/write</strong> and click <strong>Download the skill (.zip)</strong></span></li>
+      <li data-step="2"><span>Paste this into Claude Code:</span></li>
+    </ol>
+    <div class="prompt" data-step="2" style="margin-top: 46px"><button class="copy" type="button">Copy</button><pre>Unzip ~/Downloads/mbi2026-write-skill.zip and install the write-note skill into my personal ~/.claude/skills/ folder. Do not modify this repo's .claude/ folder.</pre></div>
+    <div class="band teal" data-step="3"><b>Done when</b><code>/write-note</code> shows up when you type <code>/</code> in a new Claude Code session.</div>
+    <div class="band ochre" data-step="4" style="margin-top: 18px"><b>Needs</b>LaTeX with revtex4-2 for the PDF, or Overleaf.</div>
+  </section>
+
+  <div class="nav"><a href="../" class="home">Write</a><button type="button" id="prev" aria-label="Previous">&lt;</button><span id="count"></span><button type="button" id="next" aria-label="Next">&gt;</button></div>
+</div>
+
+<script src="../../assets/wordart.js"></script>
+<script src="../../assets/mbi-logo.js"></script>
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage");
+  function fit() { stage.style.transform = "translate(-50%, -50%) scale(" + Math.min(innerWidth / 1600, innerHeight / 900) + ")"; }
+  fit(); addEventListener("resize", fit);
+
+  // torn tape edges, as on the website
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  document.querySelectorAll(".tape").forEach(function (el, i) {
+    var r = rng(17 + i), pts = [], n = 14, j = 5;
+    for (var k = 0; k <= n; k++) pts.push((k / n * 100).toFixed(1) + "% " + (r() * j).toFixed(1) + "%");
+    for (var k = 1; k < 4; k++) pts.push((100 - r() * 1.2).toFixed(1) + "% " + (k * 25).toFixed(1) + "%");
+    for (var k = n; k >= 0; k--) pts.push((k / n * 100).toFixed(1) + "% " + (100 - r() * j).toFixed(1) + "%");
+    for (var k = 3; k > 0; k--) pts.push((r() * 1.2).toFixed(1) + "% " + (k * 25).toFixed(1) + "%");
+    el.style.clipPath = "polygon(" + pts.join(",") + ")";
+  });
+
+  // the Calculate this! result: J(t,U) = sqrt(U^2/4 + 4t^2) - U/2 in meV (Hubbard dimer, singlet-triplet gap),
+  // Crameri batlow on a square-root scale, with the contours J = 25, 50, 100, 200 meV
+  (function drawJ() {
+    var cv = document.getElementById("jmap");
+    if (!cv) return;
+    var W = 480, H = 176, dpr = 2, c = cv.getContext("2d");
+    cv.width = W * dpr; cv.height = H * dpr; c.scale(dpr, dpr);
+    var L = 50, T = 6, PW = 310, PH = 134, t0 = 0.1, t1 = 0.5, U0 = 1, U1 = 5;
+    var SANS = "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif", MATH = "italic 15px Georgia, 'Times New Roman', serif";
+    function J(t, U) { return 1000 * (Math.sqrt(U * U / 4 + 4 * t * t) - U / 2); }
+    var jmax = J(t1, U0);
+    var BAT = [[1, 25, 89], [16, 63, 96], [28, 90, 98], [60, 109, 86], [104, 123, 62], [157, 137, 43], [210, 147, 67], [248, 161, 125], [250, 204, 250]];
+    function col(v) {
+      var x = Math.max(0, Math.min(1, v)) * (BAT.length - 1), i = Math.min(BAT.length - 2, Math.floor(x)), f = x - i;
+      return BAT[i].map(function (a, k) { return Math.round(a + (BAT[i + 1][k] - a) * f); });
+    }
+    function sc(j) { return Math.sqrt(j / jmax); }
+    var img = c.createImageData(PW * dpr, PH * dpr);
+    for (var py = 0; py < PH * dpr; py++) {
+      var U = U1 - (U1 - U0) * (py + 0.5) / (PH * dpr);
+      for (var px = 0; px < PW * dpr; px++) {
+        var t = t0 + (t1 - t0) * (px + 0.5) / (PW * dpr), rgb = col(sc(J(t, U))), k = 4 * (py * PW * dpr + px);
+        img.data[k] = rgb[0]; img.data[k + 1] = rgb[1]; img.data[k + 2] = rgb[2]; img.data[k + 3] = 255;
+      }
+    }
+    c.putImageData(img, L * dpr, T * dpr);
+    function X(t) { return L + PW * (t - t0) / (t1 - t0); }
+    function Y(U) { return T + PH * (U1 - U) / (U1 - U0); }
+    // contours J = j (in eV): U = (4t^2 - j^2) / j
+    c.save(); c.beginPath(); c.rect(L, T, PW, PH); c.clip();
+    c.strokeStyle = "rgba(255,255,255,0.85)"; c.lineWidth = 1.2; c.fillStyle = "#fff"; c.font = "500 11px " + SANS;
+    [25, 50, 100, 200].forEach(function (jm) {
+      var j = jm / 1000, first = true, lab = null;
+      c.beginPath();
+      for (var t = t0; t <= t1 + 1e-9; t += 0.002) {
+        var U = (4 * t * t - j * j) / j;
+        if (U < U0 - 0.2 || U > U1 + 0.2) { first = true; continue; }
+        if (first) c.moveTo(X(t), Y(U)); else c.lineTo(X(t), Y(U));
+        first = false;
+        if (U <= U1 && U >= U0 + 0.4) lab = [X(t), Y(U)];
+      }
+      c.stroke();
+      if (lab) c.fillText(String(jm), lab[0] - 22, lab[1] + 13);
+    });
+    c.restore();
+    // axes and colour bar
+    c.strokeStyle = "#5a544d"; c.fillStyle = "#141210"; c.lineWidth = 1;
+    c.strokeRect(L + 0.5, T + 0.5, PW, PH);
+    c.font = "13px " + SANS; c.textAlign = "center";
+    [0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (t) { c.beginPath(); c.moveTo(X(t), T + PH); c.lineTo(X(t), T + PH + 4); c.stroke(); c.fillText(t.toFixed(1), X(t), T + PH + 17); });
+    c.textAlign = "right";
+    [1, 2, 3, 4, 5].forEach(function (U) { c.beginPath(); c.moveTo(L - 4, Y(U)); c.lineTo(L, Y(U)); c.stroke(); c.fillText(String(U), L - 7, Y(U) + 4); });
+    c.textAlign = "center"; c.font = MATH;
+    c.fillText("t (eV)", L + PW / 2, H - 3);
+    c.save(); c.translate(15, T + PH / 2); c.rotate(-Math.PI / 2); c.fillText("U (eV)", 0, 0); c.restore();
+    var BX = L + PW + 18, BW = 12;
+    for (var i = 0; i < PH; i++) { var q = col(1 - i / PH); c.fillStyle = "rgb(" + q[0] + "," + q[1] + "," + q[2] + ")"; c.fillRect(BX, T + i, BW, 1); }
+    c.strokeRect(BX + 0.5, T + 0.5, BW, PH);
+    c.fillStyle = "#141210"; c.textAlign = "left"; c.font = "13px " + SANS;
+    [0, 25, 100, 200, 400, 600].forEach(function (jm) { if (jm > jmax) return; var y = T + PH * (1 - sc(jm)); c.beginPath(); c.moveTo(BX + BW, y); c.lineTo(BX + BW + 4, y); c.stroke(); c.fillText(String(jm), BX + BW + 7, y + 4); });
+    c.font = MATH; c.fillText("J (meV)", BX - 6, H - 3);
+  })();
+
+  // hand-drawn circles on the board: a wobbly ellipse that goes round a little more than once
+  document.querySelectorAll(".board .loop").forEach(function (p) {
+    var v = p.getAttribute("data-e").split(" ").map(Number), cx = v[0], cy = v[1], rx = v[2], ry = v[3], r = rng(v[4]);
+    var n = 30, a0 = -2.4 + r() * 0.6, pts = [];
+    for (var i = 0; i <= n; i++) {
+      var a = a0 + 2 * Math.PI * 1.05 * i / n, k = 1 + (r() - 0.5) * 0.03 + 0.025 * i / n;
+      pts.push([cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)]);
+    }
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += " Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
+    }
+    p.setAttribute("d", d);
+  });
+
+  // the logo on the title: plays once, then stands still
+  var logoHandle = null, logoStop = null;
+  function startLogo() {
+    if (!window.WordArt || !window.MBILogo) return;
+    logoHandle = WordArt.mount(document.getElementById("logo"), { cols: 150, rows: 46, edge: 0.9, staticTime: MBILogo.settled, build: MBILogo.build("open") });
+    playLogo();
+  }
+  function playLogo() {
+    if (!logoHandle) return;
+    clearTimeout(logoStop); logoHandle.restart();
+    logoStop = setTimeout(function () { logoHandle.pause(); }, (MBILogo.settled + 0.5) * 1000);
+  }
+
+  // slides and builds
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var cur = 0, step = 0, count = document.getElementById("count");
+  if (/[?&]all\b/.test(location.search)) { document.documentElement.classList.remove("present"); document.documentElement.classList.add("still"); }
+  var present = document.documentElement.classList.contains("present");
+  function stepsOf(i) {
+    var n = 0;
+    if (present) slides[i].querySelectorAll("[data-step]").forEach(function (el) { n = Math.max(n, +el.getAttribute("data-step")); });
+    return n;
+  }
+  function render(entering) {
+    slides.forEach(function (s, i) { s.classList.toggle("on", i === cur); });
+    if (present) {
+      var sl = slides[cur];
+      if (entering) sl.classList.add("noanim");
+      sl.querySelectorAll("[data-step]").forEach(function (el) { el.classList.toggle("later", +el.getAttribute("data-step") > step); });
+      if (entering) { void sl.offsetWidth; sl.classList.remove("noanim"); }
+    }
+    if (entering && slides[cur].getAttribute("data-name") === "title") playLogo();
+    count.textContent = (cur + 1) + " / " + slides.length;
+    history.replaceState(null, "", location.search + "#" + (cur + 1));
+  }
+  function go(i, back) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    cur = i; step = back ? stepsOf(i) : 0; render(true);
+  }
+  function next() { if (step < stepsOf(cur)) { step++; render(false); } else go(cur + 1); }
+  function prev() { if (step > 0) { step--; render(false); } else go(cur - 1, true); }
+  addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); next(); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); prev(); }
+    else if (k === "Home") go(0);
+    else if (k === "End") go(slides.length - 1);
+    else if (k === "f" || k === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  document.getElementById("next").addEventListener("click", next);
+  document.getElementById("prev").addEventListener("click", prev);
+
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.parentNode.querySelector("pre").innerText;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+        b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+      }, function () {
+        var r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector("pre"));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Ctrl+C";
+      });
+    });
+  });
+
+  var start = parseInt(location.hash.slice(1), 10);
+  cur = isNaN(start) ? 0 : Math.max(0, Math.min(slides.length - 1, start - 1));
+  var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(function () { startLogo(); render(true); });
+  render(false);
+})();
+</script>
+</body>
+</html>
