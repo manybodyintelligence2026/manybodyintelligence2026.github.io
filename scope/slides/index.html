@@ -214,6 +214,17 @@ table.tbl th { font: 700 14px var(--mono); letter-spacing: 0.06em; text-transfor
 table.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.35; }
 table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { color: var(--rose); font-weight: 700; }
 .small { font-size: 21px; }
+
+/* three cards side by side (the plan) */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+.pc3 { background: var(--card); box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--teal); padding: 22px 24px 20px; }
+.pc3.ochre { border-top-color: var(--ochre); } .pc3.rose { border-top-color: var(--rose); }
+.pc3 h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 700 25px/1.2 var(--sans); }
+.pc3 h3 img { width: 44px; height: 44px; }
+.pc3 dl { margin: 0; }
+.pc3 dt { font: 700 15px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+.pc3 dt:first-child { margin-top: 0; }
+.pc3 dd { margin: 3px 0 0; font-size: 21px; line-height: 1.35; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -294,26 +305,35 @@ table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { col
 
   <!-- 6: example, the plan -->
   <section class="slide" data-name="example-plan">
-    <h2 class="tape ink">Their plan.md</h2><span class="ex">Example · team T00</span>
-    <div class="cols2" style="margin-top: 30px">
-      <pre class="excerpt ochre" data-step="1"><span class="lab">plan.md · Done</span><b>Minimum</b> (end of First result): J_eff/(4t²/U)
-  vs U/t, dimer (exact) and 4-site ring (ED).
-<b>Target</b> (before Check): rings of 4–10 sites,
-  exact infinite chain, U/t of 10 % deviation,
-  t⁴/U³ curves.
-<b>Stretch</b> (only after Check): 10-site square
-  cluster (cuprate geometry), ring exchange.</pre>
-      <table class="tbl" data-step="2">
-        <tr><th>Track</th><th>Who</th><th>Output</th></tr>
-        <tr><td>A · Hubbard + Heisenberg ED</td><td>Sam</td><td>J_eff vs U, all rings</td></tr>
-        <tr><td>B · Analytics</td><td>Alex</td><td>dimer series, t⁴/U³ coefficients</td></tr>
-        <tr><td>C · Literature, chain, check code</td><td>Kim</td><td>references, chain curve, second ED</td></tr>
-      </table>
+    <h2 class="tape ink">Their plan, on one screen</h2><span class="ex">Example · team T00</span>
+    <p class="ex-note">Their <code>plan.md</code> answers three questions. In plain words:</p>
+    <div class="cards3">
+      <div class="pc3 ochre" data-step="1">
+        <h3><img src="../../assets/emoji/1f3af.svg" alt="">What counts as done</h3>
+        <dl>
+          <dt>Minimum · by First result</dt><dd>The dimer and the 4-site ring</dd>
+          <dt>Target · before Check</dt><dd>Rings up to 10 sites, and the infinite chain</dd>
+          <dt>Stretch · only after Check</dt><dd>A 2D cluster, the cuprate geometry</dd>
+        </dl>
+      </div>
+      <div class="pc3" data-step="2">
+        <h3><img src="../../assets/emoji/1f9e9.svg" alt="">Who does what</h3>
+        <dl>
+          <dt>Sam · track A</dt><dd>Exact diagonalisation of the rings</dd>
+          <dt>Alex · track B</dt><dd>The dimer by hand, and the next order</dd>
+          <dt>Kim · track C</dt><dd>Literature, the infinite chain, a second code</dd>
+        </dl>
+      </div>
+      <div class="pc3 rose" data-step="3">
+        <h3><img src="../../assets/emoji/2705.svg" alt="">Checks, chosen now</h3>
+        <dl>
+          <dt>Limiting case</dt><dd>At U = 0 the code must give free fermions</dd>
+          <dt>Second method</dt><dd>An independent code must give the same gaps</dd>
+          <dt>Exact result</dt><dd>Larger rings must approach the exact infinite chain</dd>
+        </dl>
+      </div>
     </div>
-    <pre class="excerpt teal" data-step="3" style="margin-top: 24px"><span class="lab">plan.md · Checks for the Check stage (three of six)</span>U = 0, ED vs free fermions: expect agreement (Sam)
-Second code, 4 and 6 sites: expect the same gaps (Kim, second AI)
-Rings vs infinite chain: expect the difference to shrink with size (Kim)</pre>
-    <div class="band" data-step="4" style="margin-top: 22px"><b>They expected</b>4t²/U to be 5–10 % too high at U = 8t <strong>on every cluster</strong>. Confidence: 3.</div>
+    <div class="band" data-step="4"><b>Their prediction</b>written down before any result: 4t²/U is 5–10 % too high at U = 8t on every cluster. The Check slides test it.</div>
   </section>
 
   <section class="slide" data-name="install">
