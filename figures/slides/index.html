@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* Clean scientific presentation aesthetic:
    Consistent semantic colour coding across all 12 slides:
@@ -1298,6 +1299,58 @@
     .fx-hud .hot {
       color: var(--ember-1);
     }
+
+    /* ===== Welcome-deck look (handout palette, IBM Plex, torn coloured tape titles, emoji, cards) ===== */
+    :root {
+      --paper: #f7f4ee; --surface: #ffffff; --ink: #141210; --muted: #5a544d; --rule: #d6cfc5;
+      --error: #b83252; --error-tint: #fbe9ee; --rose: #b83252;
+      --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+    }
+    html, body { background: #2a2724; }
+    .stage { box-shadow: none; }
+    .slide { padding: 50px 76px 54px; }
+    .top { align-items: center; margin-bottom: 26px; }
+    .top-left { gap: 12px; }
+    .top h2 { display: inline-block; align-self: flex-start; background: var(--principles); color: #fff;
+      font: 700 24px/1.25 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.42em 0.95em; margin-left: -6px; }
+    .top h2.ochre { background: var(--aesthetics); } .top h2.rose { background: var(--rose); } .top h2.ink { background: var(--ink); }
+    .top h2 .c-p { color: #bfe6de; font-weight: 700; } .top h2 .c-a { color: #ffd3a6; font-weight: 700; }
+    .top h2 code { background: rgba(255,255,255,0.16); color: #fff; border: 0; text-transform: none; font-size: 0.95em;  white-space: nowrap; }
+    .sk-kicker { font: 700 15px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      display: flex; align-items: center; gap: 10px; }
+    .sk-kicker img.em { width: 34px; height: 34px; }
+    .sk-kicker code { text-transform: none; letter-spacing: 0; }
+    .top .sub { font-size: 17px; }
+    code { background: var(--surface); border: 1px solid var(--rule); border-radius: 0; }
+    .frame { border: 0; box-shadow: 0 2px 0 var(--rule); }
+    .theme-tag { font-family: var(--mono); letter-spacing: 0.04em; text-transform: uppercase; font-size: 14.5px; border-left-width: 5px; }
+    .btn-opt { font: 600 14px var(--mono); border-radius: 0; border-color: var(--rule); box-shadow: 0 2px 0 var(--rule); }
+    .btn-clean { font: 600 15px var(--mono); border-radius: 0; }
+    .pager { font: 15px var(--mono); opacity: 1; right: 26px; bottom: 16px; }
+    .pager button { border: 1px solid var(--rule); width: 38px; height: 34px; font: 600 18px var(--mono); color: var(--muted); }
+    .pager button:hover { border-color: var(--ink); }
+    .credit { font: 13px var(--sans); }
+    /* title slide */
+    .s1-meta { white-space: nowrap; font: 600 15px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .s1-title { display: inline-block; align-self: flex-start; background: var(--ink); color: #fff; font: 700 56px/1.15 var(--mono) !important;
+      letter-spacing: 0.04em !important; text-transform: uppercase; padding: 0.35em 0.7em !important; margin-left: -6px !important; }
+    .s1-sub .c-p, .s1-sub .c-a { font-weight: 700; }
+    /* roadmap: the five skills as cards */
+    .rm-goal { font-size: 22px; line-height: 1.45; }
+    .rm-row { background: var(--surface); border: 0 !important; border-left: 7px solid var(--principles) !important; box-shadow: 0 2px 0 var(--rule);
+      padding: 12px 22px !important; margin-bottom: 12px; align-items: center; }
+    .rm-row:nth-child(2) { border-left-color: var(--aesthetics) !important; } .rm-row:nth-child(3) { border-left-color: var(--rose) !important; }
+    .rm-row:nth-child(4) { border-left-color: var(--ink) !important; } .rm-row:nth-child(5) { border-left-color: #4a6fa5 !important; }
+    .rm-num { font: 700 14px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .rm-num img.em { width: 38px; height: 38px; }
+    .rm-cmd { font-family: var(--mono); font-weight: 700; }
+    .rm-foot { background: var(--aesthetics-tint); border: 0 !important; border-left: 7px solid var(--aesthetics) !important; padding: 16px 24px !important; }
+    /* getting started */
+    .gs-step { background: var(--surface); box-shadow: 0 2px 0 var(--rule); border: 0 !important; border-top: 7px solid var(--principles) !important; padding: 18px 24px !important; margin-bottom: 16px; }
+    .gs-step:nth-child(3) { border-top-color: var(--aesthetics) !important; }
+    .gs-step h3 { font-family: var(--sans); font-weight: 700; }
+    .gs-pack { background: var(--surface); box-shadow: 0 2px 0 var(--rule); border: 0 !important; border-top: 7px solid var(--ink) !important; }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 </head>
@@ -1747,31 +1800,6 @@
       </div>
     </section>
 
-    <!-- 10 · SKILL 4 (2/2): 6 NOV SEMINAR LIVE -->
-    <section class="slide" data-name="seminar">
-      <div class="top">
-        <div class="top-left">
-          <div class="sk-kicker">Skill 4 of 5 &middot; <code>/html-animation</code></div>
-          <h2>Examples of HTML animations from a seminar talk</h2>
-        </div>
-        <div class="btn-group" id="semTabs">
-          <button class="btn-opt p on" data-sem="../assets/seminar-demos/proto/01_liquid_solid.html">Liquid &rarr;
-            Solid</button>
-          <button class="btn-opt p"
-            data-sem="../assets/seminar-demos/proto/10_peierls_distortion.html?step=2">Peierls</button>
-          <button class="btn-opt p" data-sem="../assets/seminar-demos/proto/09_kohn.html">Kohn</button>
-          <button class="btn-opt p" data-sem="../assets/seminar-demos/proto/04_edge_pdw.html">Edge PDW</button>
-        </div>
-      </div>
-
-      <div class="sem-wrap">
-        <iframe id="semFrame" src="../assets/seminar-demos/proto/01_liquid_solid.html"
-          title="Live 6 Nov Seminar Animation"></iframe>
-      </div>
-      <div class="credit">P. Senarath Yapa, Uppsala Division Seminar (6 Nov 2026) &middot; <a
-          href="https://arxiv.org/abs/2609.04164" target="_blank" rel="noopener">arXiv:2609.04164</a></div>
-    </section>
-
     <!-- EXTRA · FRACTALS: FILM + LIVE EMBER FRACTALS (version: ember, physics-animations house style) -->
     <section class="slide" data-name="fractals">
       <div class="top">
@@ -1966,7 +1994,7 @@
     <div class="pager">
       <span class="dots" id="stepDots"></span>
       <button id="prevBtn">&larr;</button>
-      <span id="counter">1 / 13</span>
+      <span id="counter">1 / 12</span>
       <button id="nextBtn">&rarr;</button>
     </div>
   </div>
@@ -2316,7 +2344,7 @@
       const semFrame = document.getElementById("semFrame");
       function wakeSem() { try { semFrame.contentWindow.postMessage({ deck: true, type: "enter", dir: 1 }, "*"); } catch (_) { } }
       function sleepSem() { try { semFrame.contentWindow.postMessage({ deck: true, type: "leave" }, "*"); } catch (_) { } }
-      semFrame.addEventListener("load", () => { if (slides[cur].getAttribute("data-name") === "seminar") setTimeout(wakeSem, 80); });
+      if (semFrame) semFrame.addEventListener("load", () => { if (slides[cur].getAttribute("data-name") === "seminar") setTimeout(wakeSem, 80); });
       document.querySelectorAll("#semTabs .btn-opt").forEach(b => {
         b.onclick = () => {
           document.querySelectorAll("#semTabs .btn-opt").forEach(x => x.classList.remove("on"));
@@ -3198,6 +3226,31 @@ function alignedRows(words, gmax) {
     }
   </script>
 
+  <script>
+    /* Welcome-deck look: torn tape edges on titles, a colour per slide, an emoji per skill */
+    (function () {
+      function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      var COLS = ["", "ochre", "rose", "ink"];
+      document.querySelectorAll(".top h2, .s1-title").forEach(function (el, i) {
+        if (el.matches(".top h2") && COLS[i % 4]) el.classList.add(COLS[i % 4]);
+        var r = rng(17 + i), pts = [], n = 14, j = 5, k;
+        for (k = 0; k <= n; k++) pts.push((k / n * 100).toFixed(1) + "% " + (r() * j).toFixed(1) + "%");
+        for (k = 1; k < 4; k++) pts.push((100 - r() * 1.2).toFixed(1) + "% " + (k * 25).toFixed(1) + "%");
+        for (k = n; k >= 0; k--) pts.push((k / n * 100).toFixed(1) + "% " + (100 - r() * j).toFixed(1) + "%");
+        for (k = 3; k > 0; k--) pts.push((r() * 1.2).toFixed(1) + "% " + (k * 25).toFixed(1) + "%");
+        el.style.clipPath = "polygon(" + pts.join(",") + ")";
+      });
+      var EM = { 1: "1f3a8", 2: "270f", 3: "1f50d", 4: "1f4bb", 5: "1f9ca" };
+      function em(code) { var im = document.createElement("img"); im.className = "em"; im.alt = ""; im.src = "../../assets/emoji/" + code + ".svg"; return im; }
+      document.querySelectorAll(".sk-kicker").forEach(function (k) {
+        var m = k.textContent.match(/Skill (\d)/); k.insertBefore(em(m ? EM[m[1]] : "1f4a1"), k.firstChild);
+      });
+      document.querySelectorAll(".rm-num").forEach(function (k) {
+        var m = k.textContent.match(/Skill (\d)/); if (m) k.insertBefore(em(EM[m[1]]), k.firstChild);
+      });
+    })();
+  </script>
 </body>
 
 </html>
