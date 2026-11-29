@@ -1,6 +1,6 @@
 # MBI 2026 Scoping Skill
 
-One Claude Code skill for the **Scope** phase (Monday 30 November 2026, 09:15–10:15):
+One Claude Code skill for the **Scope** phase (Monday 30 November 2026, 09:30–10:15):
 `/scope-to-one-day` turns your team's research idea into a plan that fits the day, written twice in
 your team repository: `plan.md` for the people (decisions only, one screen) and `plan-ai.md` for the
 AI sessions (all the reasoning, numbers and references, with one brief per track).

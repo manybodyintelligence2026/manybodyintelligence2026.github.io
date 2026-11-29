@@ -9,7 +9,7 @@
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DURATION = 12, FPS = 10;
   // the day's phases (EVENT_PLAN.md), in hours after 09:00
-  var PHASES = [["Scope", 0.25], ["First attempt", 1.25], ["First result", 2.25], ["Lunch", 3.25], ["Check", 4],
+  var PHASES = [["Scope", 0.5], ["First attempt", 1.25], ["First result", 2.25], ["Lunch", 3.25], ["Check", 4],
     ["Make figures", 4.75], ["Write", 5.75], ["Talks", 6.5], ["Review", 7], ["Close", 7.5]];
   var FIKA = [1, 6];                         // fika at 10:00 and 15:00, on their own row
 
