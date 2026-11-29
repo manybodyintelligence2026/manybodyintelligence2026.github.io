@@ -8,185 +8,166 @@
 <meta name="description" content="Welcome slides for Many-Body Intelligence 2026, Monday 30 November: the survey, why we are doing this, the day, practicalities and getting your laptop ready.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- The welcome on the day as slides, in the printed handout's palette (paper, teal, ochre, rose).
+     Emoji: Twemoji by Twitter / jdecked, CC-BY 4.0 (assets/emoji/). Screenshots in assets/welcome/ are of the
+     cited pages. Right / PageDown / space: next build or slide; left / PageUp: back; F: full screen; #n opens slide n. -->
 <style>
-/* The welcome on the day as slides (built from onboarding.html), in the announcement slide's dark palette. The stage is 1600 x 900, scaled
-   to the window. Right / PageDown / space: next build or slide; left / PageUp: back; F: full screen; #n opens
-   slide n. Only what is being discussed moves, once: the logo on the title, the day on its slide, and each
-   connection in the diagram when it comes up. Each slide builds up click by click, and the day steps through
-   its phases. */
 :root {
-  --bg: #171513;
-  --ink: #e6e0d8;
-  --sepia: #d8cbbd;
-  --faded: #8a8178;
-  --ghost: #4d4741;
-  --rule: #34302c;
-  --paper: #e3ddd5;
-  --paper-deep: #1d1a18;
-  --paper-ink: #141210;
-  --paper-faded: #6f675e;
-  --paper-rule: #c9c1b7;
-  --mark: #e07890;
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --ink: #141210;
+  --muted: #5a544d;
+  --rule: #d6cfc5;
+  --teal: #1d5e57;  --teal-bg: #e7f1ef;
+  --ochre: #a85513; --ochre-bg: #f9eddf;
+  --rose: #b83252;  --rose-bg: #fbe9ee;
   --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #2a2724; overflow: hidden; }
 .stage { position: absolute; left: 50%; top: 50%; overflow: hidden; width: 1600px; height: 900px; transform-origin: center;
-  background: var(--bg); color: var(--ink); font-family: var(--mono); }
-
-/* one slide at a time; the others stay laid out (hidden), so the character art can measure itself */
-.slide { position: absolute; inset: 0; padding: 56px 90px 40px; visibility: hidden; opacity: 0; transition: opacity .35s; }
+  background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.slide { position: absolute; inset: 0; padding: 54px 84px 40px; visibility: hidden; opacity: 0; transition: opacity .35s; }
 .slide.on { visibility: visible; opacity: 1; }
-.tape { display: inline-block; background: var(--paper); color: var(--paper-ink); font-weight: 600; letter-spacing: 0.06em;
-  padding: 0.42em 1em; line-height: 1.2; margin: 0; text-transform: uppercase; }
-h2.tape { font-size: 30px; margin-left: -6px; }
-.sub { font-size: 25px; color: var(--sepia); margin: 22px 0 0; line-height: 1.45; }
-.sub strong, .big strong { color: var(--ink); font-weight: 600; }
-.mark { color: var(--mark); }
-.faded { color: var(--faded); }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* numbered steps */
-ol.steps { list-style: none; counter-reset: s; margin: 34px 0 0; padding: 0; }
-ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 58px 1fr; gap: 10px; font-size: 25px; line-height: 1.45;
-  margin: 0 0 20px; color: var(--sepia); }
-ol.steps > li::before { content: counter(s); font-weight: 600; color: var(--paper-ink); background: var(--paper); width: 40px; height: 40px;
-  display: grid; place-items: center; font-size: 22px; margin-top: 1px; }
-ol.steps strong { color: var(--ink); font-weight: 600; }
-ol.steps .note { display: block; font-size: 20px; color: var(--faded); margin-top: 4px; }
-.check { margin-top: 26px; font-size: 24px; display: inline-flex; align-items: baseline; gap: 14px; border: 1px dashed var(--mark);
-  padding: 0.55em 1em; color: var(--ink); }
-.check b { color: var(--mark); font-weight: 600; letter-spacing: 0.06em; }
-code { font-family: var(--mono); color: var(--ink); background: var(--paper-deep); padding: 0 0.3em; border: 1px solid var(--rule); }
+/* titles: torn coloured tape */
+.tape { display: inline-block; color: #fff; font: 700 32px/1.2 var(--mono); letter-spacing: 0.06em; padding: 0.4em 1em;
+  margin: 0 0 0 -6px; text-transform: uppercase; background: var(--teal); }
+.tape.ochre { background: var(--ochre); } .tape.rose { background: var(--rose); } .tape.ink { background: var(--ink); }
+.sub { font-size: 28px; color: var(--muted); margin: 22px 0 0; line-height: 1.4; }
+.sub strong { color: var(--ink); }
+img.em { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+code { font-family: var(--mono); font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 0 0.3em; color: var(--ink); }
+.pid { color: var(--rose); font-weight: 700; font-family: var(--mono); }
 
-/* two columns: text left, the diagram (small) right */
-.cols { display: grid; grid-template-columns: 1fr 600px; gap: 50px; align-items: start; margin-top: 30px; }
-.cols ol.steps { margin-top: 0; }
+/* tiles with a big emoji */
+.tiles { display: grid; gap: 30px; margin-top: 44px; }
+.tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tiles.c2 { grid-template-columns: repeat(2, 1fr); }
+.tile { background: var(--card); border-top: 7px solid var(--teal); padding: 30px 30px 32px; min-height: 200px; box-shadow: 0 2px 0 var(--rule);
+  display: grid; grid-template-columns: 84px 1fr; gap: 0 22px; align-items: start; }
+.tile.ochre { border-top-color: var(--ochre); } .tile.rose { border-top-color: var(--rose); } .tile.ink { border-top-color: var(--ink); }
+.tile > img { width: 80px; height: 80px; grid-row: span 2; }
+.tile b { font: 700 29px/1.25 var(--sans); }
+.tile span { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: 4px; }
+.tile span strong { color: var(--ink); }
+.tile.fill-ochre { background: var(--ochre-bg); } .tile.fill-teal { background: var(--teal-bg); } .tile.fill-rose { background: var(--rose-bg); }
 
-/* a prompt to copy */
-.prompt { position: relative; margin-top: 62px; background: var(--paper); color: var(--paper-ink); padding: 26px 32px 26px; }
-.prompt pre { margin: 0; font: 16.5px/1.45 var(--mono); white-space: pre-wrap; }
-.prompt pre i { font-style: normal; color: #a8324e; }
-.copy { position: absolute; right: 0; top: -44px; font: 600 16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--paper); color: var(--paper-ink); border: 0; padding: 0.45em 0.9em; cursor: pointer; }
-.copy:hover { background: var(--mark); }
+/* a box to remember */
+.band { margin-top: 40px; padding: 24px 32px; font-size: 29px; line-height: 1.4; background: var(--rose-bg); border-left: 7px solid var(--rose); }
+.band.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+.band.ochre { background: var(--ochre-bg); border-left-color: var(--ochre); }
+.band b { font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase; font-size: 24px; margin-right: 12px; color: var(--rose); }
+.band.teal b { color: var(--teal); } .band.ochre b { color: var(--ochre); }
 
 /* title slide */
 .title-row { display: flex; justify-content: center; align-items: flex-end; gap: 48px; margin-top: 30px; }
-h1.tape { font-size: 42px; white-space: nowrap; }
-.logo { flex: none; width: 380px; overflow: hidden; font: 600 4.222px/1.1 var(--mono); color: var(--sepia); white-space: pre; user-select: none; }
-.logo .f1 { opacity: 0.55; } .logo .f2 { opacity: 0.28; } .logo .sea { color: var(--faded); }
-.rule-line { display: flex; align-items: center; gap: 28px; white-space: nowrap; font-size: 28px; color: var(--sepia); margin: 30px 0 0; }
-.rule-line::before, .rule-line::after { content: ""; flex: 1; border-top: 1px solid var(--faded); }
-.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin: 70px 0 0; }
-.agenda div { border-top: 2px solid var(--ink); padding-top: 16px; font-size: 22px; line-height: 1.4; color: var(--sepia); }
-.agenda b { display: block; font-size: 15px; letter-spacing: 0.1em; color: var(--faded); margin-bottom: 8px; font-weight: 500; }
-.agenda strong { color: var(--ink); font-weight: 600; }
-footer.org { position: absolute; left: 90px; bottom: 40px; font-size: 18px; color: var(--faded); letter-spacing: 0.04em; }
-footer.org span { color: var(--sepia); }
+h1.tape { font-size: 44px; white-space: nowrap; background: var(--ink); }
+.logo { flex: none; width: 380px; overflow: hidden; font: 600 4.222px/1.1 var(--mono); color: var(--ink); white-space: pre; user-select: none; }
+.logo .f1 { opacity: 0.55; } .logo .f2 { opacity: 0.28; } .logo .sea { color: var(--teal); }
+.welcome-line { text-align: center; font-size: 34px; margin: 34px 0 0; }
+.welcome-line strong { color: var(--rose); }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 56px 0 0; }
+.agenda div { background: var(--card); padding: 24px 26px; font-size: 27px; line-height: 1.35; border-top: 7px solid var(--teal); box-shadow: 0 2px 0 var(--rule); }
+.agenda div:nth-child(2) { border-top-color: var(--ochre); } .agenda div:nth-child(3) { border-top-color: var(--rose); } .agenda div:nth-child(4) { border-top-color: var(--ink); }
+.agenda img { width: 56px; height: 56px; display: block; margin-bottom: 10px; }
+footer.org { position: absolute; left: 84px; bottom: 40px; font-size: 19px; color: var(--muted); }
+footer.org span { color: var(--ink); }
 
-/* the day in one picture (assets/journey.js), at the website's size, zoomed */
-.journey { width: 620px; zoom: 1.6; margin: 30px auto 0; --rule: #34302c; }
-.j-panels { display: flex; align-items: flex-start; gap: 0.3rem; }
-.j-panel { flex: 1 1 0; min-width: 0; text-align: center; transition: opacity .3s; }
-.j-panel.dim { opacity: 0.3; }
-.j-panel .tape { font-size: 10px; padding: 0.45em 0.7em; margin-bottom: 8px; }
-.j-arrow { flex: none; align-self: center; font-size: 14px; }
-.j-art { font: 600 8px/1.1 var(--mono); white-space: pre; color: var(--sepia); overflow: hidden; text-align: left; }
-.j-art .f1 { opacity: 0.55; } .j-art .f2 { opacity: 0.28; } .j-art .fd { color: var(--faded); }
-.j-mid { color: var(--ink); }
-.j-mid svg text { font-family: var(--mono); }
-.j-strip { position: relative; height: 90px; margin-top: 13px; }
-.j-line { position: absolute; left: 0; right: 0; top: 26px; border-top: 2px solid var(--ink); }
-.j-done { position: absolute; left: 0; top: 23px; height: 6px; background: var(--ink); }
-.j-tick { position: absolute; top: 19px; height: 13px; border-left: 1px solid var(--ink); }
-.j-lab { position: absolute; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faded);
-  transform: translateX(-50%); white-space: nowrap; }
-.j-lab.first { transform: translateX(-15%); } .j-lab.last { transform: translateX(-85%); }
-.j-lab.on { color: var(--ink); }
-.j-lab.up { top: 0; } .j-lab.dn { top: 35px; }
-.j-lab.fk { top: 70px; color: var(--mark); font-weight: 600; }
-.j-tick.fk { top: 18px; height: 15px; border-left: 3px solid var(--mark); margin-left: -1px; }
-.j-cur { position: absolute; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--mark); transform: translateX(-50%); }
-.j-end { position: absolute; top: 53px; font-size: 12px; color: var(--sepia); }
-.done-line { text-align: center; font-size: 27px; color: var(--sepia); margin-top: 6px; }
-.done-line strong { color: var(--ink); }
+/* survey */
+.qr-row { display: grid; grid-template-columns: 1fr 520px; gap: 60px; align-items: start; margin-top: 30px; }
+.qr { width: 520px; height: 520px; display: block; background: #fff; padding: 10px; box-shadow: 0 3px 0 var(--rule); }
+.url { font: 600 34px var(--mono); color: var(--teal); margin: 14px 0 0; }
+ol.steps { list-style: none; counter-reset: s; margin: 34px 0 0; padding: 0; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 66px 1fr; gap: 10px; font-size: 31px; line-height: 1.4; margin: 0 0 32px; color: var(--muted); }
+ol.steps > li::before { content: counter(s); font: 700 25px var(--mono); color: #fff; background: var(--teal); width: 48px; height: 48px; display: grid; place-items: center; }
+ol.steps strong { color: var(--ink); }
 
-/* code of conduct */
-.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; margin-top: 34px; }
-.rules div { border-left: 3px solid var(--mark); padding: 4px 0 4px 20px; font-size: 22px; line-height: 1.45; color: var(--sepia); }
-.rules strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
-.url { margin-top: 34px; font-size: 26px; }
+/* why: three sources */
+.sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
+.source { background: var(--card); box-shadow: 0 2px 0 var(--rule); display: flex; flex-direction: column; }
+.shot { height: 450px; overflow: hidden; border-bottom: 1px solid var(--rule); background: #fff; display: flex; flex-direction: column; }
+.shot img { width: 100%; display: block; }
+.shot.cover img { height: auto; }
+.shot.stack img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: center; border-bottom: 1px solid var(--rule); padding: 8px; }
+.source .who { font: 700 16px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 16px 22px 0; color: var(--teal); }
+.source:nth-child(2) .who { color: var(--ochre); } .source:nth-child(3) .who { color: var(--rose); }
+.source p { font-size: 22px; line-height: 1.4; margin: 6px 22px 20px; color: var(--muted); }
+.source p strong { color: var(--ink); }
 
-/* the folder for the brainstorm */
-.tree { font: 22px/1.55 var(--mono); color: var(--sepia); background: var(--paper-deep); border: 1px solid var(--rule); padding: 22px 28px; white-space: pre; }
-.tree b { color: var(--ink); font-weight: 600; }
+/* collaborate */
+.versus { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; margin-top: 34px; }
+.side { background: var(--card); padding: 28px 34px; box-shadow: 0 2px 0 var(--rule); min-height: 230px; }
+.side.no { opacity: 0.75; border-top: 7px solid var(--rule); }
+.side.yes { border-top: 7px solid var(--teal); background: var(--teal-bg); }
+.side .ems { height: 70px; } .side .ems img { width: 64px; height: 64px; margin-right: 8px; }
+.side b { display: block; font-size: 28px; margin: 10px 0 4px; }
+.side span { font-size: 25px; color: var(--muted); line-height: 1.4; }
+.side span strong { color: var(--ink); }
+.arrow { text-align: center; font: 700 52px var(--mono); color: var(--teal); }
+.meta-h { font: 700 21px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); margin: 40px 0 0; }
 
-/* the diagram: who talks to whom */
-.diagram { color: var(--ink); }
-.diagram svg { display: block; width: 100%; overflow: visible; }
-.diagram svg text { font-family: var(--mono); }
-.diagram .link { transition: opacity .4s; opacity: 0.22; }
-.diagram .link.on { opacity: 1; }
-.diagram.all .link { opacity: 1; }
-.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 18px; }
-.legend div { font-size: 21px; line-height: 1.4; color: var(--faded); transition: color .4s; border-top: 2px solid var(--ghost); padding-top: 12px; }
-.legend div.on { color: var(--sepia); border-top-color: var(--mark); }
-.legend b { display: block; color: inherit; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 18px; margin-bottom: 4px; }
-.legend div.on b { color: var(--mark); }
+/* the future */
+.then { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 34px; }
+.then div { background: var(--card); padding: 28px 30px; min-height: 290px; box-shadow: 0 2px 0 var(--rule); border-top: 7px solid var(--ink); }
+.then i { display: block; font: normal 700 17px var(--mono); letter-spacing: 0.08em; color: var(--muted); }
+.then b { display: block; font-size: 26px; margin: 6px 0 8px; }
+.then span { font-size: 24px; line-height: 1.4; color: var(--muted); }
+.question { margin: 60px auto 0; text-align: center; font: 600 40px/1.3 var(--sans); }
+.question em { font-style: normal; color: var(--rose); }
+.question img { width: 56px; height: 56px; vertical-align: -0.25em; margin: 0 8px; }
 
-/* before the 30th */
-.ticks { list-style: none; padding: 0; margin: 30px 0 0; font-size: 25px; line-height: 1.45; color: var(--sepia); }
-.ticks li { display: grid; grid-template-columns: 50px 1fr; margin: 0 0 16px; }
-.ticks li::before { content: ""; width: 26px; height: 26px; border: 2px solid var(--ink); margin-top: 6px; }
-.ticks strong { color: var(--ink); font-weight: 600; }
-.day { margin-top: 26px; display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; font-size: 23px; background: var(--paper);
-  color: var(--paper-ink); padding: 18px 30px; }
-.day .k { color: var(--paper-faded); text-transform: uppercase; letter-spacing: 0.08em; font-size: 18px; padding-top: 3px; }
+/* the day: as on the handout */
+.sched { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 30px; }
+.sched table { border-collapse: collapse; width: 100%; font-size: 25px; }
+.sched td { padding: 15px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.sched td.t { font: 700 25px var(--mono); color: var(--teal); width: 84px; }
+.sched td.i { width: 62px; } .sched td.i img { width: 44px; height: 44px; display: block; }
+.sched td.p { font-weight: 700; width: 215px; }
+.sched td.d { color: var(--muted); font-size: 21px; line-height: 1.3; }
+.sched tr.brk td { background: var(--ochre-bg); } .sched tr.brk td.t { color: var(--ochre); }
+.sched .moved { font: 600 14px var(--mono); color: var(--rose); display: block; }
+.handout { margin-top: 30px; font-size: 26px; color: var(--muted); }
+.handout img { width: 30px; height: 30px; vertical-align: -0.3em; margin-right: 8px; }
 
-/* builds (<html class="present">): an element with data-step="k" comes in at click k, so the eye follows one
-   thing at a time. Without the class every slide shows whole. */
+/* website screenshots */
+.pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 30px; }
+.page { background: var(--card); box-shadow: 0 2px 0 var(--rule); }
+.page img.s { width: 100%; height: 360px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--rule); }
+.page b { display: block; font-size: 23px; padding: 14px 18px 0; } .page b img { width: 30px; height: 30px; vertical-align: -0.3em; margin-right: 6px; }
+.page span { display: block; font-size: 20px; color: var(--muted); padding: 6px 18px 16px; line-height: 1.35; }
+
+/* prompt to copy */
+.prompt { position: relative; margin-top: 60px; background: var(--ink); color: #f1ece4; padding: 26px 32px; }
+.prompt pre { margin: 0; font: 25px/1.45 var(--mono); white-space: pre-wrap; }
+.prompt pre i { font-style: normal; color: #ff9db3; }
+.copy { position: absolute; right: 0; top: -42px; font: 600 16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--ink); color: #fff; border: 0; padding: 0.45em 0.9em; cursor: pointer; }
+.copy:hover { background: var(--rose); }
+
+/* teams */
+.teams { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 30px; }
+.teams div { background: var(--card); border-top: 7px solid var(--teal); padding: 18px 18px 20px; font-size: 21px; line-height: 1.75; box-shadow: 0 2px 0 var(--rule); }
+.teams div:nth-child(2) { border-top-color: var(--ochre); } .teams div:nth-child(3) { border-top-color: var(--rose); } .teams div:nth-child(4) { border-top-color: var(--ink); } .teams div:nth-child(5) { border-top-color: #4a6fa5; }
+.teams b { display: block; font: 700 18px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.teams code { display: inline-block; font-size: 15px; margin: 2px 0 8px; }
+
+ul.list { list-style: none; padding: 0; margin: 28px 0 0; }
+ul.list li { display: grid; grid-template-columns: 60px 1fr; font-size: 28px; line-height: 1.4; margin: 0 0 22px; color: var(--muted); }
+ul.list li img { width: 42px; height: 42px; margin-top: 2px; }
+ul.list strong { color: var(--ink); }
+
+/* builds (<html class="present">): data-step="k" comes in at click k */
 .present [data-step] { transition: opacity .45s, transform .45s; }
 .present [data-step].later { opacity: 0; transform: translateY(14px); }
-.present .noanim [data-step] { transition: none !important; }     /* arriving on a slide: hide its builds at once */
+.present .noanim [data-step] { transition: none !important; }
 
-/* the day, step by step: the caption under the picture says what happens at each phase */
-.day-cap { display: none; }
-.present .day-cap { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: baseline; width: 1060px; margin: 14px auto 0;
-  font-size: 27px; line-height: 1.45; color: var(--sepia); min-height: 120px; }
-.day-cap b { color: var(--mark); font-weight: 600; font-size: 28px; white-space: nowrap; }
-.day-cap strong { color: var(--ink); font-weight: 600; }
-.present .done-line { display: none; }
-
-/* navigation, bottom right */
-.nav { position: absolute; right: 26px; bottom: 18px; display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--faded); z-index: 5; }
-.nav button { font: 600 18px var(--mono); background: none; border: 1px solid var(--ghost); color: var(--faded); width: 38px; height: 34px; cursor: pointer; }
+.nav { position: absolute; right: 26px; bottom: 16px; display: flex; align-items: center; gap: 8px; font: 15px var(--mono); color: var(--muted); z-index: 5; }
+.nav button { font: 600 18px var(--mono); background: none; border: 1px solid var(--rule); color: var(--muted); width: 38px; height: 34px; cursor: pointer; }
 .nav button:hover { color: var(--ink); border-color: var(--ink); }
-.nav .home { margin-right: 14px; color: var(--faded); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
-.nav .home:hover { color: var(--ink); }
-.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 30px 0 10px; }
-.kind { border: 2px solid var(--sepia); padding: 22px 28px 20px; }
-.ticks.bullets li::before { width: 18px; height: 0; border: 0; border-top: 3px solid var(--mark); margin-top: 18px; }
-.kind-h { display: block; font-size: 26px; color: var(--ink); margin-bottom: 6px; }
-.kind p { font-size: 22px; line-height: 1.45; color: var(--sepia); margin: 0; }
-.kind strong { color: var(--ink); }
-.tree.log { font-size: 20px; white-space: pre-wrap; margin-top: 26px; }
-.draft-key { display: grid; grid-template-columns: 300px 1fr; gap: 10px 26px; margin-top: 26px; font-size: 22px; line-height: 1.4; color: var(--sepia); }
-.draft-key b { color: var(--ink); font-weight: 600; }
-.teams { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: 30px; }
-.teams code { display: block; width: max-content; font-size: 15px; margin: 2px 0 10px; }
-.pid { color: var(--mark); font-weight: 600; }
-.teams div { border-top: 2px solid var(--ink); padding-top: 10px; font-size: 18px; line-height: 1.55; color: var(--sepia); }
-.teams b { display: block; color: var(--ink); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 18px; margin-bottom: 4px; }
-.qr-row { display: grid; grid-template-columns: 1fr 400px; gap: 70px; align-items: start; margin-top: 40px; }
-.qr { width: 400px; height: 400px; display: block; background: #fff; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 34px; }
-.card { border: 2px solid var(--sepia); padding: 20px 24px; display: flex; flex-direction: column; }
-.card > b { font-size: 15px; letter-spacing: 0.1em; color: var(--mark); text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
-.card p { font-size: 20px; line-height: 1.45; color: var(--sepia); margin: 0; flex: 1; }
-.card strong { color: var(--ink); }
-.card i { font-style: normal; font-size: 15px; color: var(--faded); margin-top: 14px; word-break: break-all; }
+.nav .home { margin-right: 14px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -198,165 +179,210 @@ footer.org span { color: var(--sepia); }
       <div class="logo" id="logo" aria-hidden="true"></div>
       <h1 class="tape">MANY-BODY INTELLIGENCE 2026</h1>
     </div>
-    <p class="rule-line" data-step="1"><span>Welcome! <strong>Monday 30 November</strong>, Å4002</span></p>
+    <p class="welcome-line" data-step="1"><img class="em" src="assets/emoji/1f44b.svg" alt=""> <strong>Welcome!</strong> Monday 30 November, Å4002</p>
     <div class="agenda">
-      <div data-step="2"><b>01</b>A short <strong>survey</strong></div>
-      <div data-step="3"><b>02</b><strong>Why</strong> we're doing this</div>
-      <div data-step="4"><b>03</b><strong>The day</strong> and practicalities</div>
-      <div data-step="5"><b>04</b>Your laptop: <strong>ready to start</strong></div>
+      <div data-step="2"><img src="assets/emoji/1f4cb.svg" alt="">A short <strong>survey</strong></div>
+      <div data-step="3"><img src="assets/emoji/1f4a1.svg" alt=""><strong>Why</strong> we're doing this</div>
+      <div data-step="4"><img src="assets/emoji/1f5d3.svg" alt=""><strong>The day</strong> and practicalities</div>
+      <div data-step="5"><img src="assets/emoji/1f4bb.svg" alt="">Your laptop, <strong>ready to start</strong></div>
     </div>
     <footer class="org">Organisers: <span>Konstantinos Sourounis, Pramodh Senarath Yapa, Aksel Kobiałka and Alena Vishina</span></footer>
   </section>
 
-  <!-- the survey -->
+  <!-- 2: survey (also shown on its own screen for the first hour) -->
   <section class="slide" data-name="survey">
-    <h2 class="tape">Before we start: a short survey</h2>
+    <h2 class="tape rose">Before we start: a short survey</h2>
     <div class="qr-row">
       <div>
-        <p class="sub" style="margin-top: 0">Scan the code with your phone, or open:</p>
-        <p class="url" style="margin-top: 14px"><strong>form.menti.com/s/algrxvzryb6n</strong></p>
+        <p class="sub" style="margin-top: 10px">Scan the code with your phone, or open</p>
+        <p class="url">form.menti.com/s/algrxvzryb6n</p>
         <ol class="steps">
           <li><span>It asks for a <strong>code word</strong>: any phrase you like. It keeps the survey anonymous.</span></li>
           <li><span><strong>Write your code word down now.</strong> You need it again for the second survey at 16:30, so we can compare before and after.</span></li>
+          <li><span>It takes about <strong>10 minutes</strong>.</span></li>
         </ol>
-        <p class="sub faded">About 10 minutes.</p>
       </div>
       <img class="qr" src="assets/menti-before-qr.svg" alt="QR code for the survey at form.menti.com/s/algrxvzryb6n">
     </div>
   </section>
 
-  <!-- why -->
+  <!-- 3: why -->
   <section class="slide" data-name="why">
     <h2 class="tape">Why we're doing this</h2>
     <p class="sub">The way research is done is changing fast, in fields close to ours.</p>
-    <div class="cards">
-      <div class="card" data-step="1">
-        <b>Oct 2026 · 3D CFTs</b>
-        <span class="kind-h">An AI-chosen PRL</span>
-        <p>Herzog and Stergiou (King's College London) asked ChatGPT and Claude to pick a question, do the analysis and write a PRL. <strong>First draft: a couple of hours. Checking it: two weeks.</strong></p>
-        <i>arXiv:2610.33179</i>
+    <div class="sources">
+      <div class="source" data-step="1">
+        <div class="shot cover"><img src="assets/welcome/prl-herzog-stergiou.jpg" alt="Christopher Herzog's post about a paper on 3D conformal field theories carried out by AI agents"></div>
+        <div class="who">Herzog &amp; Stergiou · hep-th · Oct 2026</div>
+        <p>ChatGPT and Claude chose the question and wrote the first draft in <strong>a couple of hours</strong>. Checking it took <strong>two weeks</strong>. arXiv:2610.33179</p>
       </div>
-      <div class="card" data-step="2">
-        <b>Oct 2026 · DFT</b>
-        <span class="kind-h">Magnetic semiconductors</span>
-        <p>A team of Claude agents ran DFT (PBE+U, HSE06) and proposed two candidate room-temperature compensated-magnet semiconductors for spintronics. <strong>Predicted, not yet measured.</strong></p>
-        <i>vals.ai/blogs/room-temperature-magnetic-semiconductors</i>
+      <div class="source" data-step="2">
+        <div class="shot cover"><img src="assets/welcome/vals-magnets.jpg" alt="Vals AI blog post: Two Room-Temperature Antiferromagnetic Semiconductor Candidates"></div>
+        <div class="who">Vals AI · DFT · Oct 2026</div>
+        <p>A team of Claude agents ran DFT (PBE+U, HSE06) and proposed two room-temperature magnetic semiconductors. <strong>Predicted, not yet measured.</strong></p>
       </div>
-      <div class="card" data-step="3">
-        <b>2026 · everywhere</b>
-        <span class="kind-h">Hundreds of papers</span>
-        <p>OpenAI and Anthropic have put out <strong>hundreds of AI-assisted papers</strong> in the past months, many on topics very close to ours.</p>
+      <div class="source" data-step="3">
+        <div class="shot stack"><img src="assets/welcome/news-openai-math.jpg" alt="News headline: OpenAI releases findings on hundreds of math problems"><img src="assets/welcome/anthropic-nine-loops.jpg" alt="Anthropic research post: Yes, Claude can do Nine Loops"></div>
+        <div class="who">OpenAI &amp; Anthropic · 2026</div>
+        <p><strong>Hundreds of AI-assisted papers</strong> in the past months, many on topics very close to ours.</p>
       </div>
     </div>
-    <div class="check" data-step="4"><b>THE CATCH</b> AI output can look convincing and still be wrong. Checking it is the skill.</div>
   </section>
 
-  <!-- what to expect -->
+  <!-- 4: collaboration -->
+  <section class="slide" data-name="together">
+    <h2 class="tape rose">AI with your colleagues, not instead of them</h2>
+    <div class="versus">
+      <div class="side no" data-step="1">
+        <div class="ems"><img src="assets/emoji/1f9d1.svg" alt=""><img src="assets/emoji/1f916.svg" alt=""></div>
+        <b>Replacing collaborators</b>
+        <span>A lot of people now ask an AI what they used to ask a colleague.</span>
+      </div>
+      <div class="arrow" data-step="2">→</div>
+      <div class="side yes" data-step="2">
+        <div class="ems"><img src="assets/emoji/1f9d1-200d-1f91d-200d-1f9d1.svg" alt=""><img src="assets/emoji/1f916.svg" alt=""></div>
+        <b>Enabling collaboration</b>
+        <span>AI that makes it easier for people to work <strong>together</strong>: today, in teams from different groups.</span>
+      </div>
+    </div>
+    <p class="meta-h" data-step="3">This hackathon is an example of both points</p>
+    <div class="tiles c2" style="margin-top: 16px">
+      <div class="tile rose fill-rose" data-step="3"><img src="assets/emoji/1f50d.svg" alt=""><b>We had to check</b><span>We used Claude to research how to run a hackathon like this, and still had to <strong>check what it told us</strong>.</span></div>
+      <div class="tile fill-teal" data-step="4"><img src="assets/emoji/1f91d.svg" alt=""><b>It brought us together</b><span>Claude made it much easier for the <strong>four of us</strong> to collaborate and organise this day.</span></div>
+    </div>
+  </section>
+
+  <!-- 5: the future -->
+  <section class="slide" data-name="future">
+    <h2 class="tape ink">What could come next?</h2>
+    <p class="sub">Hard problems have been attacked by crowds before.</p>
+    <div class="then">
+      <div data-step="1"><i>2010 · P vs NP</i><b>A proof, checked by the crowd</b><span>A claimed proof that P ≠ NP was taken apart in about a week, in public, on mathematicians' blogs.</span></div>
+      <div data-step="2"><i>2024–25 · Equational Theories Project</i><b>Crowd + AI + Lean</b><span>Terence Tao's project: volunteers, AI tools and a proof checker settled over 22 million questions in algebra.</span></div>
+      <div data-step="3"><i>2023 · LK-99</i><b>Our field, on the internet</b><span>A claimed room-temperature superconductor: replications and DFT calculations appeared within days.</span></div>
+    </div>
+    <p class="question" data-step="4"><img src="assets/emoji/2753.svg" alt="">Crowdsourcing <em>room-temperature superconductivity</em>, with AI?</p>
+  </section>
+
+  <!-- 6: what to expect -->
   <section class="slide" data-name="expect">
-    <h2 class="tape">What to expect from today</h2>
-    <p class="sub">Probably not life-changing research. What you <strong>can</strong> expect to leave with:</p>
-    <ul class="ticks bullets" style="margin-top: 34px">
-      <li data-step="1"><span>A better feel for what these <strong>publicly available AI tools</strong> do well, and where they fail</span></li>
-      <li data-step="2"><span>Practice in <strong>checking</strong> what they give you</span></li>
-      <li data-step="3"><span>A sense of how a team <strong>splits the work</strong> when everyone has an assistant</span></li>
-      <li data-step="4"><span>New colleagues: <strong>work with the people at your table</strong>, not just with your assistant</span></li>
-    </ul>
+    <h2 class="tape ochre">What to expect from today</h2>
+    <p class="sub">Probably not life-changing research. But you can expect:</p>
+    <div class="tiles c3">
+      <div class="tile" data-step="1"><img src="assets/emoji/1f9e0.svg" alt=""><b>A feel for the tools</b><span>What publicly available AI does well, and where it fails</span></div>
+      <div class="tile rose" data-step="2"><img src="assets/emoji/1f50d.svg" alt=""><b>Practice in checking</b><span>A result counts only once someone has checked it</span></div>
+      <div class="tile ink" data-step="3"><img src="assets/emoji/1f9e9.svg" alt=""><b>Splitting the work</b><span>How a team works when everyone has an assistant</span></div>
+      <div class="tile" data-step="4"><img src="assets/emoji/1f91d.svg" alt=""><b>New colleagues</b><span>Work with the people at your table, <strong>not just your assistant</strong></span></div>
+      <div class="tile ochre fill-ochre" data-step="5"><img src="assets/emoji/1f355.svg" alt=""><b>Pizza</b><span>Lunch at <strong>12:15</strong>, here in Å4002</span></div>
+      <div class="tile ochre fill-ochre" data-step="5"><img src="assets/emoji/2615.svg" alt=""><b>Fika</b><span><strong>10:00</strong> sandwiches <img class="em" src="assets/emoji/1f96a.svg" alt=""> and <strong>15:00</strong> buns <img class="em" src="assets/emoji/1f950.svg" alt=""></span></div>
+    </div>
   </section>
 
-  <!-- the day -->
-  <section class="slide" data-name="day" data-present-steps="8">
+  <!-- 7: the day -->
+  <section class="slide" data-name="day">
     <h2 class="tape">The day</h2>
-    <div class="journey" id="journey" data-manual role="img" aria-label="A new idea, then a team working with Claude round a table, then the foundation of a paper, all between 09:00 and 17:00."></div>
-    <p class="day-cap" id="dayCap"><b></b><span></span></p>
-    <p class="done-line">By 17:00, each team has a <strong>2-page note</strong> and gives a <strong>5-minute talk</strong></p>
+    <div class="sched">
+      <table>
+        <tr><td class="t">09:00</td><td class="i"><img src="assets/emoji/1f44b.svg" alt=""></td><td class="p">Welcome</td><td class="d">Survey, these slides, laptops ready</td></tr>
+        <tr><td class="t">09:30</td><td class="i"><img src="assets/emoji/1f3af.svg" alt=""></td><td class="p">Scope<span class="moved">was 09:15</span></td><td class="d">Sharpen the question, plan &amp; split the work</td></tr>
+        <tr class="brk"><td class="t">10:00</td><td class="i"><img src="assets/emoji/2615.svg" alt=""></td><td class="p">Fika</td><td class="d">Coffee, tea &amp; sandwiches</td></tr>
+        <tr><td class="t">10:15</td><td class="i"><img src="assets/emoji/1f9ea.svg" alt=""></td><td class="p">First attempt</td><td class="d">A first derivation or calculation running</td></tr>
+        <tr><td class="t">11:15</td><td class="i"><img src="assets/emoji/1f4c8.svg" alt=""></td><td class="p">First result</td><td class="d">A rough result, or narrow the question</td></tr>
+        <tr class="brk"><td class="t">12:15</td><td class="i"><img src="assets/emoji/1f355.svg" alt=""></td><td class="p">Lunch</td><td class="d">Pizza in Å4002</td></tr>
+        <tr><td class="t">13:00</td><td class="i"><img src="assets/emoji/2705.svg" alt=""></td><td class="p">Check</td><td class="d">Independent cross-checks</td></tr>
+      </table>
+      <table>
+        <tr><td class="t">13:45</td><td class="i"><img src="assets/emoji/1f3a8.svg" alt=""></td><td class="p">Make figures</td><td class="d">Plots, schematics &amp; talk visuals</td></tr>
+        <tr><td class="t">14:45</td><td class="i"><img src="assets/emoji/1f4dd.svg" alt=""></td><td class="p">Write</td><td class="d">Two-page note, contributions, final log check</td></tr>
+        <tr class="brk"><td class="t">15:00</td><td class="i"><img src="assets/emoji/2615.svg" alt=""></td><td class="p">Fika</td><td class="d">Coffee, tea &amp; buns</td></tr>
+        <tr><td class="t">15:30</td><td class="i"><img src="assets/emoji/1f3a4.svg" alt=""></td><td class="p">Lightning talks</td><td class="d">5 minutes per team</td></tr>
+        <tr><td class="t">16:00</td><td class="i"><img src="assets/emoji/1f91d.svg" alt=""></td><td class="p">Peer review</td><td class="d">Referee another team's note</td></tr>
+        <tr><td class="t">16:30</td><td class="i"><img src="assets/emoji/1f3c6.svg" alt=""></td><td class="p">Close</td><td class="d">Second survey &amp; prizes, ends 17:00</td></tr>
+      </table>
+    </div>
+    <p class="handout"><img src="assets/emoji/1f4cb.svg" alt="">The schedule is also on the <strong>handout</strong> on your table.</p>
   </section>
 
-  <!-- practicalities -->
+  <!-- 8: practicalities -->
   <section class="slide" data-name="practical">
-    <h2 class="tape">Practicalities</h2>
-    <div class="rules">
-      <div data-step="1"><strong>Help</strong>Put your hand up, or post in <code>#technical-help</code> on Discord. We'll be walking around.</div>
-      <div data-step="1"><strong>Food</strong>Fika at 10:00 and 15:00, pizza at 12:15.</div>
-      <div data-step="2"><strong>Printer</strong>Right outside the room, if you want something on paper.</div>
-      <div data-step="2"><strong>Power and Wi-Fi</strong>Sockets and extension cords around the room. Wi-Fi: eduroam.</div>
-      <div data-step="3"><strong>Whiteboards</strong>Use them! And photograph them before you wipe them (next slide).</div>
-      <div data-step="3"><strong>Code of conduct</strong>No confidential data in AI tools. Check what the AI gives you.</div>
+    <h2 class="tape ochre">Practicalities</h2>
+    <div class="tiles c3">
+      <div class="tile rose" data-step="1"><img src="assets/emoji/1f64b.svg" alt=""><b>Help</b><span>Put your hand up, or post in <code>#technical-help</code> on Discord. We'll be walking around.</span></div>
+      <div class="tile" data-step="1"><img src="assets/emoji/1f5a8.svg" alt=""><b>Printer</b><span>Right outside the room, if you want something on paper.</span></div>
+      <div class="tile ochre" data-step="1"><img src="assets/emoji/1f50c.svg" alt=""><b>Power</b><span>Sockets and extension cords around the room.</span></div>
+      <div class="tile ink" data-step="2"><img src="assets/emoji/1f4f6.svg" alt=""><b>Wi-Fi</b><span><strong>eduroam</strong></span></div>
+      <div class="tile" data-step="2"><img src="assets/emoji/1f9e9.svg" alt=""><b>Whiteboards</b><span>Use them! And photograph them before you wipe them.</span></div>
+      <div class="tile rose" data-step="2"><img src="assets/emoji/1f512.svg" alt=""><b>Code of conduct</b><span>No confidential data in AI tools. Check what the AI gives you.</span></div>
     </div>
   </section>
 
-  <!-- photos -->
+  <!-- 9: photos -->
   <section class="slide" data-name="photos">
-    <h2 class="tape">Photos</h2>
-    <div class="kinds">
-      <div class="kind" data-step="1">
-        <span class="kind-h">Photos of the day</span>
-        <p><strong>Pramodh takes photos</strong> during the day. If you'd rather not be in them, just tell Pramodh.</p>
-      </div>
-      <div class="kind" data-step="2">
-        <span class="kind-h">Your whiteboards</span>
-        <p>At the end of each phase, photograph your <strong>whiteboards and paper</strong>, put the photos in <code>photos/</code> in your team's repository, then commit and push.</p>
-      </div>
+    <h2 class="tape rose">Photos</h2>
+    <div class="tiles c2" style="margin-top: 40px">
+      <div class="tile rose fill-rose" data-step="1"><img src="assets/emoji/1f4f8.svg" alt=""><b>Photos of the day</b><span><strong>Pramodh takes photos</strong> during the day. If you'd rather not be in them, just tell Pramodh.</span></div>
+      <div class="tile fill-teal" data-step="2"><img src="assets/emoji/1f9e9.svg" alt=""><b>Your whiteboards and paper</b><span>At the end of each phase, photograph them, put the photos in <code>photos/</code> in your team's repository, then commit and push.</span></div>
     </div>
-    <ul class="ticks bullets">
-      <li data-step="3"><span><strong>Why:</strong> they're the only record of the thinking that happens away from the screen, and very useful data for us.</span></li>
-      <li data-step="4"><span><strong>They stay private.</strong> Team repositories aren't public, so your research ideas stay yours.</span></li>
+    <ul class="list" style="margin-top: 40px">
+      <li data-step="3"><img src="assets/emoji/1f4a1.svg" alt=""><span><strong>Why:</strong> they're the only record of the thinking that happens away from the screen, and very useful data for us.</span></li>
+      <li data-step="4"><img src="assets/emoji/1f512.svg" alt=""><span><strong>They stay private.</strong> Team repositories aren't public, so your research ideas stay yours.</span></li>
     </ul>
   </section>
 
-  <!-- the website -->
+  <!-- 10: the website -->
   <section class="slide" data-name="website">
     <h2 class="tape">The website has help</h2>
-    <p class="sub">manybodyintelligence2026.github.io</p>
-    <div class="rules">
-      <div data-step="1"><strong>Common jargon</strong>A word you don't know, in a talk or from Claude? Look here first.</div>
-      <div data-step="1"><strong>Resources</strong>Guides, papers and tools for working with AI in research.</div>
-      <div data-step="2"><strong>The phase pages</strong>Scope, First attempt, Figures, Write: prompts and skills for each part of the day.</div>
-      <div data-step="2"><strong>FAQ</strong>Practical questions about the day.</div>
+    <p class="sub"><strong>manybodyintelligence2026.github.io</strong> · QR codes for Resources and Jargon are on your handout</p>
+    <div class="pages">
+      <div class="page" data-step="1"><img class="s" src="assets/welcome/site-jargon.jpg" alt="The Common jargon page"><b><img src="assets/emoji/1f4d6.svg" alt="">Common jargon</b><span>A word you don't know, in a talk or from Claude? <strong>Look here first.</strong></span></div>
+      <div class="page" data-step="2"><img class="s" src="assets/welcome/site-resources.jpg" alt="The Resources page"><b><img src="assets/emoji/1f4da.svg" alt="">Resources</b><span>Guides, skills and slides for each phase of the day</span></div>
+      <div class="page" data-step="3"><img class="s" src="assets/welcome/site-scope.jpg" alt="The Scope phase page"><b><img src="assets/emoji/1f3af.svg" alt="">Phase pages</b><span>Scope, First attempt, Figures, Write: prompts and skills</span></div>
+      <div class="page" data-step="4"><img class="s" src="assets/welcome/site-faq.jpg" alt="The FAQ page"><b><img src="assets/emoji/2753.svg" alt="">FAQ</b><span>Practical questions about the day</span></div>
     </div>
-    <div class="check" data-step="3"><b>WHY LOOK FIRST?</b> Claude can explain jargon too, but every question spends tokens.</div>
+    <div class="band" data-step="5"><b>Why look first?</b>Claude can explain jargon too, but every question spends tokens.</div>
   </section>
 
-  <!-- tokens -->
+  <!-- 11: tokens -->
   <section class="slide" data-name="tokens">
-    <h2 class="tape">Tokens: check yours now</h2>
+    <h2 class="tape ink">Tokens: check yours now</h2>
     <p class="sub">Your Claude plan has a usage limit that <strong>resets every 5 hours</strong>. Today is long, so find out where you stand. In Claude Code, send:</p>
-    <div class="prompt" style="margin-top: 56px"><button class="copy" type="button">Copy</button><pre>/usage</pre></div>
-    <div class="check" data-step="1"><b>DONE WHEN</b> you know how much you've used, and <strong>when your limit resets</strong>.</div>
-    <ul class="ticks bullets" style="margin-top: 26px">
-      <li data-step="2"><span><strong>Save tokens:</strong> a new session for each task; point Claude to the section you need, not whole PDFs; jargon page before Claude.</span></li>
-      <li data-step="3"><span><strong>Run out?</strong> Pair up with a teammate, do the checks by hand, and tell us.</span></li>
+    <div class="prompt" style="margin-top: 58px"><button class="copy" type="button">Copy</button><pre>/usage</pre></div>
+    <div class="band teal" data-step="1"><b>Done when</b>you know how much you've used, and <strong>when your limit resets</strong>.</div>
+    <ul class="list">
+      <li data-step="2"><img src="assets/emoji/23f3.svg" alt=""><span><strong>Save tokens:</strong> a new session for each task; point Claude to the section you need, not whole PDFs; jargon page before Claude.</span></li>
+      <li data-step="3"><img src="assets/emoji/1f91d.svg" alt=""><span><strong>Run out?</strong> Pair up with a teammate, do the checks by hand, and tell us.</span></li>
     </ul>
   </section>
 
-  <!-- the teams -->
+  <!-- 12: the teams -->
   <section class="slide" data-name="teams">
-    <h2 class="tape">The teams</h2>
-    <p class="sub">The <span class="pid">P</span>-number next to your name is your <strong>participant ID</strong>. You need it on the next slide.</p>
+    <h2 class="tape ochre">The teams</h2>
+    <p class="sub">The <span class="pid">P</span>-number next to your name is your <strong>participant ID</strong>. You need it on the next slide. It's also on your <strong>handout</strong>.</p>
     <div class="teams">
-      <div><b>Team 1 · T01</b><code>team1</code><span class="pid">P11</span> Martin Osmera<br><span class="pid">P12</span> Dominik Florjan<br><span class="pid">P13</span> Wojciech Marciniak<br><span class="pid">P14</span> Zuxian He<br><span class="pid">P15</span> Philipp Rieger</div>
-      <div><b>Team 2 · T02</b><code>team2</code><span class="pid">P21</span> Kuldeep Kargeti<br><span class="pid">P22</span> Prathibha Chandrashekhar<br><span class="pid">P23</span> Sushanth Varada<br><span class="pid">P24</span> Subhadip Santra<br><span class="pid">P25</span> Lucas Baldo Mesa Casa</div>
-      <div><b>Team 3 · T03</b><code>team3</code><span class="pid">P31</span> Pamela Costa Carvalho<br><span class="pid">P32</span> Robin Hu<br><span class="pid">P33</span> Nastaran Salehi<br><span class="pid">P34</span> Atefe Nayamadi Mahmoodabadi<br><span class="pid">P35</span> Thomas Bernat</div>
-      <div><b>Team 4 · T04</b><code>team4</code><span class="pid">P41</span> Zeyneb Bordjiba<br><span class="pid">P42</span> Alejandro Jimeno-Pozo<br><span class="pid">P43</span> Quentin Marsal<br><span class="pid">P44</span> Tara af Forselles<br><span class="pid">P45</span> Luca Mikadze</div>
-      <div><b>Team 5 · T05</b><code>team5</code><span class="pid">P51</span> Markus Weißenhofer<br><span class="pid">P52</span> Biplab Sanyal<br><span class="pid">P53</span> Md Junaid Afsar Jami<br><span class="pid">P54</span> Jannes van Poppelen<br><span class="pid">P55</span> Håvard Falch<br><span class="pid">P56</span> Patrik Thunström</div>
+      <div><b>Team 1 · T01</b><code>team1</code><br><span class="pid">P11</span> Martin Osmera<br><span class="pid">P12</span> Dominik Florjan<br><span class="pid">P13</span> Wojciech Marciniak<br><span class="pid">P14</span> Zuxian He<br><span class="pid">P15</span> Philipp Rieger</div>
+      <div><b>Team 2 · T02</b><code>team2</code><br><span class="pid">P21</span> Kuldeep Kargeti<br><span class="pid">P22</span> Prathibha Chandrashekhar<br><span class="pid">P23</span> Sushanth Varada<br><span class="pid">P24</span> Subhadip Santra<br><span class="pid">P25</span> Lucas Baldo Mesa Casa</div>
+      <div><b>Team 3 · T03</b><code>team3</code><br><span class="pid">P31</span> Pamela Costa Carvalho<br><span class="pid">P32</span> Robin Hu<br><span class="pid">P33</span> Nastaran Salehi<br><span class="pid">P34</span> Atefe Nayamadi Mahmoodabadi<br><span class="pid">P35</span> Thomas Bernat</div>
+      <div><b>Team 4 · T04</b><code>team4</code><br><span class="pid">P41</span> Zeyneb Bordjiba<br><span class="pid">P42</span> Alejandro Jimeno-Pozo<br><span class="pid">P43</span> Quentin Marsal<br><span class="pid">P44</span> Tara af Forselles<br><span class="pid">P45</span> Luca Mikadze</div>
+      <div><b>Team 5 · T05</b><code>team5</code><br><span class="pid">P51</span> Markus Weißenhofer<br><span class="pid">P52</span> Biplab Sanyal<br><span class="pid">P53</span> Md Junaid Afsar Jami<br><span class="pid">P54</span> Jannes van Poppelen<br><span class="pid">P55</span> Håvard Falch<br><span class="pid">P56</span> Patrik Thunström</div>
     </div>
   </section>
 
-  <!-- get ready -->
+  <!-- 13: get ready -->
   <section class="slide" data-name="ready">
     <h2 class="tape">Get your repository ready</h2>
     <p class="sub">Open Claude Code in your <strong>team's folder</strong> (<code>MBI-2026/teamN</code>). Fill in your participant ID and your choice, and send:</p>
     <div class="prompt"><button class="copy" type="button">Copy</button><pre>Run git pull, then run sh scripts/setup --pid <i>P##</i> --transcripts <i>yes or no</i></pre></div>
-    <ul class="ticks bullets" style="margin-top: 30px">
-      <li data-step="1"><span><strong>Transcripts yes:</strong> your Claude Code sessions in this folder are uploaded to your team's private repository, for your team and the organisers. Used anonymised in the joint paper.</span></li>
-      <li data-step="1"><span><strong>Transcripts no:</strong> nothing is uploaded, and your log entries are the only record. Either choice is fine.</span></li>
+    <ul class="list" style="margin-top: 30px">
+      <li data-step="1"><img src="assets/emoji/2705.svg" alt=""><span><strong>Transcripts yes:</strong> your Claude Code sessions in this folder are uploaded to your team's private repository, for your team and the organisers. Used anonymised in the joint paper.</span></li>
+      <li data-step="1"><img src="assets/emoji/274c.svg" alt=""><span><strong>Transcripts no:</strong> nothing is uploaded, and your log entries are the only record. Either choice is fine.</span></li>
     </ul>
-    <div class="check" data-step="2"><b>DONE WHEN</b> Claude reports "Saved for this clone: participant P##".</div>
-    <p class="sub" data-step="3">Never finished the setup guide? Come to the <strong>help corner</strong>, so the room can carry on.</p>
+    <div class="band teal" data-step="2"><b>Done when</b>Claude reports "Saved for this clone: participant P##".</div>
+    <p class="sub" data-step="3" style="font-size: 24px">Never finished the setup guide? Come to the <strong>help corner</strong>, so the room can carry on.</p>
   </section>
 
-  <!-- the log -->
+  <!-- 14: the log -->
   <section class="slide" data-name="log">
-    <h2 class="tape">Keeping the log</h2>
+    <h2 class="tape rose">Keeping the log</h2>
     <p class="sub"><strong>Kostis shows it live</strong> on his screen. In short:</p>
     <ol class="steps">
       <li data-step="1"><span><strong>After each task</strong>, worked or not: <code>/log-entry</code>. Claude drafts what you asked and what came back.</span></li>
@@ -364,10 +390,10 @@ footer.org span { color: var(--sepia); }
       <li data-step="3"><span><strong>Worked without AI</strong> for 15 minutes or more? <code>/log-entry no-ai</code></span></li>
       <li data-step="4"><span><strong>End of the Write phase:</strong> <code>/log-check</code> finds anything you forgot.</span></li>
     </ol>
-    <div class="check" data-step="5"><b>WHY</b> We're writing a paper about how AI was used today. A logged failure is as useful as a success.</div>
+    <div class="band" data-step="5"><b>Why</b>We're writing a paper about how AI was used today. A logged failure is as useful as a success.</div>
   </section>
 
-  <!-- go -->
+  <!-- 15: go -->
   <section class="slide" data-name="go">
     <h2 class="tape">Next: Scope, 09:30–10:15</h2>
     <ol class="steps" style="margin-top: 40px">
@@ -376,7 +402,7 @@ footer.org span { color: var(--sepia); }
       <li data-step="3"><span>By 10:15: a <strong>sharpened question</strong>, what "done" means today, and the tasks split</span></li>
       <li data-step="4"><span>When your team moves on to the next phase, one person types <code>/stage</code> in Claude Code</span></li>
     </ol>
-    <div class="check" data-step="5"><b>THEN</b> photograph the whiteboard, and log the task.</div>
+    <div class="band ochre" data-step="5"><b>Then</b>photograph the whiteboard, and log the task.</div>
   </section>
 
   <div class="nav"><a href="index.html" class="home">Website</a><button type="button" id="prev" aria-label="Previous">&lt;</button><span id="count"></span><button type="button" id="next" aria-label="Next">&gt;</button></div>
@@ -384,7 +410,6 @@ footer.org span { color: var(--sepia); }
 
 <script src="assets/wordart.js"></script>
 <script src="assets/mbi-logo.js"></script>
-<script src="assets/journey.js"></script>
 <script>
 (function () {
   "use strict";
@@ -410,90 +435,11 @@ footer.org span { color: var(--sepia); }
     el.style.clipPath = "polygon(" + pts.join(",") + ")";
   });
 
-  // ---- the diagram: organisers <-> team (Discord), each person <-> their Claude (Claude), the Claudes <-> the
-  // team's repository (GitHub). Each connection lights up and sends a few dots along itself, once, when it is
-  // being discussed; the rest stays still.
-  function person(x, y, r) {
-    return '<g transform="translate(' + x + " " + y + ')" fill="none" stroke="currentColor" stroke-width="2">' +
-      '<circle cx="0" cy="' + (-r * 0.55) + '" r="' + (r * 0.42) + '"/><path d="M' + (-r * 0.85) + " " + (r * 0.75) + " Q" + (-r * 0.8) + " " + (r * 0.05) +
-      " 0 " + (r * 0.05) + " Q" + (r * 0.8) + " " + (r * 0.05) + " " + (r * 0.85) + " " + (r * 0.75) + '"/></g>';
-  }
-  function laptop(x, y) {
-    return '<g transform="translate(' + x + " " + y + ')"><rect x="-24" y="-19" width="48" height="31" rx="3" fill="var(--paper-deep)" stroke="var(--mark)" stroke-width="2"/>' +
-      '<text x="-14" y="2" font-size="14" fill="var(--mark)">&gt;_</text><path d="M-30 16 H30" stroke="var(--mark)" stroke-width="2"/></g>';
-  }
-  var TEAM = [430, 545, 660], ORG = [70, 135, 200, 265];
-  var PATHS = {
-    discord: ["M300 160 L395 160"],
-    claude: TEAM.map(function (x) { return "M" + x + " 200 L" + x + " 262"; }),
-    github: TEAM.map(function (x, i) { return "M" + x + " 318 C" + x + " 372 760 " + (372 - 8 * i) + " 830 " + (322 + 6 * i); })   // fan out below the laptops
-  };
-  function diagram(el) {
-    var link = function (k, color) {
-      return '<g class="link" data-link="' + k + '">' + PATHS[k].map(function (d, i) {
-        return '<path id="' + el.id + k + i + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5"' + (k === "discord" ? ' stroke-dasharray="7 6"' : "") + "/>";
-      }).join("") + "</g>";
-    };
-    el.innerHTML = '<svg viewBox="0 0 1000 390">' +
-      ORG.map(function (x) { return person(x, 160, 34); }).join("") +
-      '<text x="167" y="235" text-anchor="middle" font-size="19" fill="var(--faded)" letter-spacing="2">ORGANISERS</text>' +
-      TEAM.map(function (x) { return person(x, 160, 34); }).join("") +
-      '<text x="545" y="88" text-anchor="middle" font-size="19" fill="var(--faded)" letter-spacing="2">YOUR TEAM</text>' +
-      TEAM.map(function (x) { return laptop(x, 300); }).join("") +
-      '<text x="385" y="300" text-anchor="end" font-size="19" fill="var(--mark)" letter-spacing="2">CLAUDE,</text>' +
-      '<text x="385" y="324" text-anchor="end" font-size="19" fill="var(--mark)" letter-spacing="2">ONE EACH</text>' +
-      '<g transform="translate(830 300)"><path d="M0 -38 H42 L54 -26 H120 V40 H0 Z" fill="var(--paper)"/>' +
-      '<text x="60" y="8" text-anchor="middle" font-size="17" fill="var(--paper-ink)" font-weight="600">repo</text></g>' +
-      '<text x="890" y="88" text-anchor="middle" font-size="19" fill="var(--faded)" letter-spacing="2">GITHUB</text>' +
-      '<text x="890" y="112" text-anchor="middle" font-size="15" fill="var(--faded)">your team\'s</text>' +
-      link("discord", "currentColor") + link("claude", "var(--mark)") + link("github", "currentColor") +
-      '<g class="dots"></g></svg>';
-    return {
-      // light one connection (or none); with go, send dots along it once
-      show: function (k, go) {
-        el.querySelectorAll(".link").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-link") === k); });
-        var dots = el.querySelector(".dots");
-        dots.innerHTML = "";
-        if (!k || !go || reduce) return;
-        PATHS[k].forEach(function (d, i) {
-          var id = el.id + k + i, col = k === "claude" ? "var(--mark)" : "currentColor";
-          [["0;1", 0], ["1;0", 0.35]].forEach(function (dir, j) {   // both ways
-            dots.insertAdjacentHTML("beforeend", '<circle r="6" fill="' + col + '" opacity="0"><animateMotion dur="1.3s" begin="indefinite" ' +
-              'keyPoints="' + dir[0] + '" keyTimes="0;1" calcMode="linear" fill="freeze"><mpath href="#' + id + '"/></animateMotion>' +
-              '<set attributeName="opacity" to="1" begin="indefinite"/></circle>');
-            var c = dots.lastChild, delay = (dir[1] + 0.15 * i) * 1000;
-            setTimeout(function () {
-              c.querySelector("set").beginElement(); c.querySelector("animateMotion").beginElement();
-              setTimeout(function () { c.remove(); }, 1350);
-            }, 200 + delay);
-          });
-        });
-      }
-    };
-  }
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var diagEl = document.getElementById("diag"), main = null, minis = {};
-  if (diagEl) { diagEl.id = "d0"; main = diagram(diagEl); }
-  document.querySelectorAll(".diagram.mini").forEach(function (el, i) { el.id = "m" + i; minis[el.getAttribute("data-show")] = diagram(el); });
-  var ORDER = ["discord", "claude", "github"];
-  // the day, one phase per click: [where the clock stops (the phase's end), in hours after 09:00; the phase; what happens]
-  var DAY = [
-    [0.5, "09:00–09:30", "<strong>Welcome.</strong> The survey, these slides, and your laptop ready to start."],
-    [1.25, "09:30–10:15", "<strong>Scope.</strong> Sharpen the question, check the literature, decide what &ldquo;done&rdquo; means today, and split the tasks. <span class=\"mark\">Fika at 10:00.</span>"],
-    [2.25, "10:15–11:15", "<strong>First attempt.</strong> Get a first derivation or calculation running."],
-    [3.25, "11:15–12:15", "<strong>First result</strong>, however rough. If there isn't one, narrow the question. Lunch at 12:15."],
-    [4.75, "13:00–13:45", "<strong>Check.</strong> Cross-check each other's results, so you know which ones hold up."],
-    [5.75, "13:45–14:45", "<strong>Make figures.</strong> Figures, animations and slides for your talk."],
-    [6.5, "14:45–15:30", "<strong>Write</strong> the 2-page note, including how you used AI. <span class=\"mark\">Fika at 15:00.</span>"],
-    [7, "15:30–16:00", "<strong>Talks.</strong> Five minutes per team."],
-    [8, "16:00–17:00", "<strong>Peer review</strong> (16:00–16:30): swap notes and fill in the referee form. <strong>Close</strong> (16:30–17:00): final transcripts, the second survey and prizes."]
-  ];
-
-  // ---- the logo on the title: plays once, then stands still
+  // the logo on the title: plays once, then stands still
   var logoHandle = null, logoStop = null;
   function startLogo() {
-    var logo = document.getElementById("logo");
-    logoHandle = WordArt.mount(logo, { cols: 150, rows: 46, edge: 0.9, staticTime: MBILogo.settled, build: MBILogo.build("open") });
+    if (!window.WordArt || !window.MBILogo) return;
+    logoHandle = WordArt.mount(document.getElementById("logo"), { cols: 150, rows: 46, edge: 0.9, staticTime: MBILogo.settled, build: MBILogo.build("open") });
     playLogo();
   }
   function playLogo() {
@@ -502,16 +448,13 @@ footer.org span { color: var(--sepia); }
     logoStop = setTimeout(function () { logoHandle.pause(); }, (MBILogo.settled + 0.5) * 1000);
   }
 
-  // ---- slides and builds
+  // slides and builds
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var cur = 0, step = 0, count = document.getElementById("count");
   var present = document.documentElement.classList.contains("present");
   function stepsOf(i) {
-    var n = +slides[i].getAttribute("data-steps") || 0;
-    if (present) {
-      n = Math.max(n, +slides[i].getAttribute("data-present-steps") || 0);
-      slides[i].querySelectorAll("[data-step]").forEach(function (el) { n = Math.max(n, +el.getAttribute("data-step")); });
-    }
+    var n = 0;
+    if (present) slides[i].querySelectorAll("[data-step]").forEach(function (el) { n = Math.max(n, +el.getAttribute("data-step")); });
     return n;
   }
   function render(entering) {
@@ -522,22 +465,7 @@ footer.org span { color: var(--sepia); }
       sl.querySelectorAll("[data-step]").forEach(function (el) { el.classList.toggle("later", +el.getAttribute("data-step") > step); });
       if (entering) { void sl.offsetWidth; sl.classList.remove("noanim"); }
     }
-    var name = slides[cur].getAttribute("data-name");
-    if (name === "day" && present && window.Journey) {        // one phase of the day per click
-      var d = DAY[step], cap = document.getElementById("dayCap");
-      Journey.seek(d[0] / 8, entering);
-      cap.firstChild.textContent = d[1]; cap.lastChild.innerHTML = d[2];
-    }
-    if (name === "connections") {
-      var k = step ? ORDER[step - 1] : null;
-      main.show(k, true);
-      slides[cur].querySelectorAll(".legend div").forEach(function (d) { d.classList.toggle("on", d.getAttribute("data-link") === k); });
-    }
-    if (entering) {
-      if (name === "title") playLogo();
-      if (name === "day" && window.Journey && !present) Journey.play();
-      if (minis[name]) minis[name].show(name, true);
-    }
+    if (entering && slides[cur].getAttribute("data-name") === "title") playLogo();
     count.textContent = (cur + 1) + " / " + slides.length;
     history.replaceState(null, "", "#" + (cur + 1));
   }
@@ -559,7 +487,6 @@ footer.org span { color: var(--sepia); }
   document.getElementById("next").addEventListener("click", next);
   document.getElementById("prev").addEventListener("click", prev);
 
-  // ---- copy buttons
   document.querySelectorAll(".copy").forEach(function (b) {
     b.addEventListener("click", function () {
       var text = b.parentNode.querySelector("pre").innerText;
