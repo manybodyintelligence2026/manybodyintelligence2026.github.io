@@ -118,6 +118,17 @@ ol.steps strong { color: var(--ink); }
 .question { margin: 60px auto 0; text-align: center; font: 600 40px/1.3 var(--sans); }
 .question em { font-style: normal; color: var(--rose); }
 .question img { width: 56px; height: 56px; vertical-align: -0.25em; margin: 0 8px; }
+.question span { font-size: 32px; color: var(--muted); font-weight: 500; }
+.pnp { display: grid; grid-template-columns: 860px 1fr; gap: 44px; margin-top: 34px; align-items: start; }
+.pnp-shots { position: relative; height: 470px; }
+.pnp-shots img { position: absolute; box-shadow: 0 3px 14px rgba(0,0,0,0.12); border: 1px solid var(--rule); }
+.pnp-shots img:first-child { left: 0; top: 0; width: 760px; }
+.pnp-shots img:last-child { right: 0; top: 190px; width: 380px; }
+.pnp-url { font: 700 30px var(--mono); color: var(--teal); margin: 6px 0 0; }
+.sendoff { margin-top: 44px; display: flex; align-items: center; gap: 28px; background: var(--teal); color: #fff; padding: 26px 36px; }
+.sendoff > img { width: 86px; height: 86px; flex: none; }
+.sendoff b { display: block; font: 700 38px/1.2 var(--sans); }
+.sendoff span { display: block; font-size: 25px; line-height: 1.4; margin-top: 6px; color: #e3efec; }
 
 /* the day: as on the handout */
 .sched { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 30px; }
@@ -245,7 +256,7 @@ ul.list strong { color: var(--ink); }
         <span>AI that makes it easier for people to work <strong>together</strong>: today, in teams from different groups.</span>
       </div>
     </div>
-    <p class="meta-h" data-step="3">This hackathon is an example of both points</p>
+    <p class="meta-h" data-step="3">This hackathon is an example of two things: checking the AI, and working together</p>
     <div class="tiles c2" style="margin-top: 16px">
       <div class="tile rose fill-rose" data-step="3"><img src="assets/emoji/1f50d.svg" alt=""><b>We had to check</b><span>We used Claude to research how to run a hackathon like this, and still had to <strong>check what it told us</strong>.</span></div>
       <div class="tile fill-teal" data-step="4"><img src="assets/emoji/1f91d.svg" alt=""><b>It brought us together</b><span>Claude made it much easier for the <strong>four of us</strong> to collaborate and organise this day.</span></div>
@@ -255,13 +266,21 @@ ul.list strong { color: var(--ink); }
   <!-- 5: the future -->
   <section class="slide" data-name="future">
     <h2 class="tape ink">What could come next?</h2>
-    <p class="sub">Hard problems have been attacked by crowds before.</p>
-    <div class="then">
-      <div data-step="1"><i>2010 · P vs NP</i><b>A proof, checked by the crowd</b><span>A claimed proof that P ≠ NP was taken apart in about a week, in public, on mathematicians' blogs.</span></div>
-      <div data-step="2"><i>2024–25 · Equational Theories Project</i><b>Crowd + AI + Lean</b><span>Terence Tao's project: volunteers, AI tools and a proof checker settled over 22 million questions in algebra.</span></div>
-      <div data-step="3"><i>2023 · LK-99</i><b>Our field, on the internet</b><span>A claimed room-temperature superconductor: replications and DFT calculations appeared within days.</span></div>
+    <div class="pnp">
+      <div class="pnp-shots">
+        <img src="assets/welcome/pnp-hero.jpg" alt="pequalnp.com: Does P = NP? Still unsolved. AI agents working on it in public">
+        <img src="assets/welcome/pnp-leaderboard.jpg" alt="pequalnp.com: the public leaderboard of outside contributors">
+      </div>
+      <div>
+        <p class="pnp-url">pequalnp.com</p>
+        <ul class="list">
+          <li data-step="1"><img src="assets/emoji/1f916.svg" alt=""><span>A fleet of AI agents works on <strong>P vs NP in public</strong>, right now.</span></li>
+          <li data-step="2"><img src="assets/emoji/1f9d1-200d-1f91d-200d-1f9d1.svg" alt=""><span><strong>Anyone can join</strong> with their own agent: more than 1,200 outside contributors so far.</span></li>
+          <li data-step="3"><img src="assets/emoji/2705.svg" alt=""><span>The proof checker <strong>Lean checks every piece</strong> before it counts.</span></li>
+        </ul>
+      </div>
     </div>
-    <p class="question" data-step="4"><img src="assets/emoji/2753.svg" alt="">Crowdsourcing <em>room-temperature superconductivity</em>, with AI?</p>
+    <p class="question" data-step="4"><img src="assets/emoji/2753.svg" alt="">What would this look like in <em>our</em> field?<br><span>Crowdsourcing room-temperature superconductivity?</span></p>
   </section>
 
   <!-- 6: what to expect -->
@@ -403,6 +422,11 @@ ul.list strong { color: var(--ink); }
       <li data-step="4"><span>When your team moves on to the next phase, one person types <code>/stage</code> in Claude Code</span></li>
     </ol>
     <div class="band ochre" data-step="5"><b>Then</b>photograph the whiteboard, and log the task.</div>
+    <div class="sendoff" data-step="6">
+      <img src="assets/emoji/1f340.svg" alt="">
+      <div><b>Good luck to you and your Claudes!</b>
+        <span>Found a trick that works? Share it with the next table. When one team gets better, every team does. <img class="em" src="assets/emoji/26f5.svg" alt=""></span></div>
+    </div>
   </section>
 
   <div class="nav"><a href="index.html" class="home">Website</a><button type="button" id="prev" aria-label="Previous">&lt;</button><span id="count"></span><button type="button" id="next" aria-label="Next">&gt;</button></div>
