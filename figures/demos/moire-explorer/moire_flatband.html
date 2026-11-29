@@ -139,8 +139,9 @@
     }
   }
 
+  function hostScale() { try { const fe = window.frameElement; if (!fe) return 1; const r = fe.getBoundingClientRect(); return (r.width / (fe.offsetWidth || r.width)) || 1; } catch (e) { return 1; } }
   function resize(cv) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min((window.devicePixelRatio || 1) * hostScale(), 3);
     const w = Math.max(200, cv.clientWidth);
     const h = Math.max(200, cv.clientHeight);
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
@@ -447,6 +448,8 @@
   };
 
   window.addEventListener("resize", render);
+  let lastHS = hostScale();
+  setInterval(() => { const k = hostScale(); if (Math.abs(k - lastHS) > 0.01) { lastHS = k; render(); } }, 800);
 
   let last = performance.now();
   function loop(now) {

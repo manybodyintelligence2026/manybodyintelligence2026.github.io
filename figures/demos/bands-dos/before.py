@@ -119,7 +119,7 @@ def main() -> None:
     fig.subplots_adjust(left=0.08, right=0.96, bottom=0.14, top=0.86, wspace=0.28)
 
     out = HERE / "before.png"
-    fig.savefig(out, dpi=300)
+    fig.savefig(out, dpi=450)
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes)")
 

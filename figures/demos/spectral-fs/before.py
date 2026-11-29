@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 MM = 1.0 / 25.4
 
 
-def synthesize_spectral_and_fs():
+def synthesize_spectral_and_fs(n=90, nw=240, nk2=180):
     """Correlated 2D metal spectral function A(k, w) + 2D Fermi surface (DMFT/ARPES model)."""
     t, tp, mu = 0.52, -0.15, -0.22
     Z = 0.52
@@ -30,7 +30,6 @@ def synthesize_spectral_and_fs():
         a_inc = 0.18 * np.exp(-0.5 * ((w + 1.38 - 0.22 * eps_val) / 0.34) ** 2)
         return a_qp + a_inc
 
-    n = 90
     s1 = np.linspace(0, 1, n, endpoint=False)
     s2 = np.linspace(1, 2, n, endpoint=False)
     s3 = np.linspace(2, 3, n + 1)
@@ -38,15 +37,15 @@ def synthesize_spectral_and_fs():
     kx = np.concatenate([s1 * np.pi, np.full_like(s2, np.pi), (3 - s3) * np.pi])
     ky = np.concatenate([np.zeros_like(s1), (s2 - 1) * np.pi, (3 - s3) * np.pi])
 
-    w = np.linspace(-2.1, 1.1, 240)
+    w = np.linspace(-2.1, 1.1, nw)
     eb_path = eps_bare(kx, ky)
     A_kw = spectral(eb_path[None, :], w[:, None])
 
-    k2d = np.linspace(-np.pi, np.pi, 180)
+    k2d = np.linspace(-np.pi, np.pi, nk2)
     KX, KY = np.meshgrid(k2d, k2d)
     A_fs = spectral(eps_bare(KX, KY), 0.0)
 
-    kf_idx = 200 + int(np.argmin(np.abs(eb_path[200:])))
+    kf_idx = 2 * n + int(np.argmin(np.abs(eb_path[2 * n:])))
     edc = A_kw[:, kf_idx]
     return s, w, eb_path, A_kw, k2d, A_fs, kf_idx, kx[kf_idx], ky[kf_idx], edc
 
@@ -70,7 +69,7 @@ def main() -> None:
     fig.subplots_adjust(left=0.075, right=0.96, bottom=0.14, top=0.86, wspace=0.25)
 
     out = HERE / "before.png"
-    fig.savefig(out, dpi=300)
+    fig.savefig(out, dpi=450)
     plt.close(fig)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes)")
 

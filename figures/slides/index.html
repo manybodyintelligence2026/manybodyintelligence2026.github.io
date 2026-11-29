@@ -2008,6 +2008,7 @@
       }
       fit();
       window.addEventListener("resize", fit);
+      window.addEventListener("resize", () => { if (typeof drawPrinciplesPlot === "function") setTimeout(drawPrinciplesPlot, 60); });
 
       const paCv = document.getElementById("paCanvas");
       const paCtx = paCv.getContext("2d");
@@ -2077,7 +2078,9 @@
 
       function drawPrinciplesPlot() {
         const w = paCv.clientWidth || 860, h = paCv.clientHeight || 620;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // backing store follows the on-screen size, which includes the stage's scale on a big screen
+        const onScreen = paCv.getBoundingClientRect().width / (paCv.clientWidth || 1) || 1;
+        const dpr = Math.min((window.devicePixelRatio || 1) * onScreen, 3);
         if (paCv.width !== Math.round(w * dpr) || paCv.height !== Math.round(h * dpr)) {
           paCv.width = Math.round(w * dpr); paCv.height = Math.round(h * dpr);
         }

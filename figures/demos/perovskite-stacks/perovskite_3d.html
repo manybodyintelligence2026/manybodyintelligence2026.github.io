@@ -76,7 +76,8 @@
   };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  function hostScale() { try { const fe = window.frameElement; if (!fe) return 1; const r = fe.getBoundingClientRect(); return (r.width / (fe.offsetWidth || r.width)) || 1; } catch (e) { return 1; } }
+  renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * hostScale(), 3));
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.outputEncoding = THREE.sRGBEncoding;
   vp.appendChild(renderer.domElement);
@@ -215,6 +216,8 @@
   });
   renderer.domElement.addEventListener("pointerup", () => { drag = null; });
   window.addEventListener("resize", () => { updateCamera(); seek(state.t); });
+  let lastHS = hostScale();
+  setInterval(() => { const k = hostScale(); if (Math.abs(k - lastHS) > 0.01) { lastHS = k; renderer.setPixelRatio(Math.min((window.devicePixelRatio || 1) * k, 3)); updateCamera(); seek(state.t); } }, 800);
 
   updateCamera();
   playBtn.textContent = state.playing ? "Pause" : "Play";
