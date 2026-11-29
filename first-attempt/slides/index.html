@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en" class="present">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board First · Many-Body Intelligence 2026</title>
+  <meta name="description"
+    content="Board first, then Claude: laptops closed at the whiteboard, then the /board-to-latex skill turns the photo into LaTeX your Claude builds on.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* In the style of the Figures & presentation slides (figures/slides/), with the same semantic colours:
+         --claude (#1d5e57, deep teal)  -> what you hand to Claude: the board commands, /board-to-latex, your track
+         --board  (#a85513, warm ochre) -> what the team keeps: the thinking at the whiteboard
+         --error  (#9e1f28, crimson)    -> what Claude could not read: the red ?n markers
+       Stage: 1600 x 900 scaled to the window. Keys: Left/Right/Space, F full screen, #1..#6; ?all=1 shows every
+       build at once. */
+    :root {
+      --paper: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1e1d1b;
+      --muted: #6e6a63;
+      --rule: #dcd7ce;
+      --claude: #1d5e57;
+      --claude-tint: #eaf2f1;
+      --board: #a85513;
+      --board-tint: #faf0e7;
+      --error: #9e1f28;
+      --error-tint: #f9ebec;
+      --marker: #23304a;
+      --sans: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
+      --math: "STIX Two Text", "Cambria Math", "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #e2ded6; overflow: hidden; }
+
+    .stage {
+      position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: center; overflow: hidden;
+      background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased;
+      box-shadow: 0 20px 56px rgba(30, 29, 27, 0.14);
+    }
+    .slide { position: absolute; inset: 0; padding: 42px 76px 54px; display: none; flex-direction: column; }
+    .slide.on { display: flex; }
+
+    /* staged click-by-click builds */
+    .present [data-step] { transition: opacity .34s cubic-bezier(.22, 1, .36, 1), transform .34s cubic-bezier(.22, 1, .36, 1); }
+    .present [data-step].later { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .present svg [data-step].later { transform: none; }
+    .present .noanim [data-step] { transition: none !important; }
+
+    /* slide header */
+    .top { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 26px; }
+    .top-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .sk-kicker { font-size: 15.5px; font-weight: 500; color: var(--claude); line-height: 1.2; }
+    .sk-kicker.a { color: var(--board); }
+    .top h2 { margin: 0; font-weight: 500; font-size: 34px; letter-spacing: -0.015em; line-height: 1.18; }
+    .top .sub { font-size: 16px; color: var(--muted); white-space: nowrap; }
+
+    code { font-family: var(--mono); font-size: 0.88em; color: var(--ink); background: rgba(30, 29, 27, 0.055); padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+    .c-p { color: var(--claude); font-weight: 500; }
+    .c-a { color: var(--board); font-weight: 500; }
+    .c-e { color: var(--error); font-weight: 500; }
+    .theme-tag { display: inline-block; font-size: 16.5px; font-weight: 600; line-height: 1.25; padding-left: 10px; border-left: 3px solid var(--muted); color: var(--muted); margin: 0 0 10px; }
+    .theme-tag.p { border-left-color: var(--claude); color: var(--claude); }
+    .theme-tag.a { border-left-color: var(--board); color: var(--board); }
+    .theme-tag.e { border-left-color: var(--error); color: var(--error); }
+    .frame { background: var(--surface); border: 1px solid var(--rule); overflow: hidden; }
+
+    /* pager and credit line */
+    .dots { display: inline-flex; align-items: center; gap: 4px; margin-right: 4px; }
+    .dots i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--rule); transition: background .2s; }
+    .dots i.done { background: var(--ink); }
+    .dots i.cur { background: var(--claude); }
+    .pager { position: absolute; right: 36px; bottom: 18px; z-index: 20; display: flex; align-items: center; gap: 8px; font: 400 13px var(--sans); color: var(--muted); opacity: 0.78; }
+    .pager:hover { opacity: 1; }
+    .pager button { background: transparent; border: 0; color: inherit; font: inherit; padding: 2px 6px; cursor: pointer; }
+    .pager button:hover { color: var(--ink); }
+    .credit { position: absolute; left: 76px; bottom: 18px; z-index: 15; font: 400 13px var(--sans); color: var(--muted); max-width: 1280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--rule); }
+
+    /* a prompt to copy */
+    .pc { position: relative; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--claude); padding: 16px 112px 16px 20px; font: 17px/1.5 var(--mono); color: var(--ink); }
+    .pc i { font-style: normal; color: var(--board); }
+    .pc .copy { position: absolute; right: 12px; top: 12px; font: 500 14px var(--sans); background: var(--claude); color: #fff; border: 0; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+    .pc .copy:hover { background: var(--ink); }
+    .note-box { background: var(--claude-tint); border-left: 3px solid var(--claude); padding: 12px 16px; font-size: 16.5px; line-height: 1.48; color: var(--ink); }
+    .note-box strong { color: var(--claude); font-weight: 600; }
+    .note-box.a { background: var(--board-tint); border-left-color: var(--board); }
+    .note-box.a strong { color: var(--board); }
+
+    /* 1 · title */
+    .s1-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items: center; }
+    .s1-meta { font-size: 16px; color: var(--muted); margin-bottom: 18px; }
+    .s1-title { margin: 0; font-weight: 500; font-size: 64px; letter-spacing: -0.02em; line-height: 1.06; }
+    .s1-sub { margin: 26px 0 0; font-size: 29px; line-height: 1.35; }
+    .s1-legend { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; }
+    .s1-leg-row { font-size: 17px; color: var(--muted); display: flex; align-items: baseline; gap: 12px; }
+    .s1-leg-row .theme-tag { margin: 0; min-width: 82px; }
+    .hero { display: grid; gap: 0; }
+    .hero .lab { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 6px; }
+    .hero-board { padding: 6px 10px 0; border: 10px solid #e7e3dc; outline: 1px solid var(--rule); }
+    .hero-board svg { display: block; width: 100%; }
+    .hero-arrow { display: flex; align-items: center; gap: 14px; padding: 14px 0 14px 46%; font-size: 17px; color: var(--claude); font-weight: 500; }
+    .hero-arrow span { font: 600 28px var(--sans); }
+    .hero-tex { padding: 18px 30px 20px; }
+    .eq { position: relative; font: 27px/1.75 var(--math); text-align: center; }
+    .eq i { font-style: italic; }
+    .eq sub, .eq sup { font-size: 0.66em; line-height: 0; }
+    .eq .rad { border-top: 1.6px solid var(--ink); padding: 0 3px 0 2px; }
+    .eq .num { position: absolute; right: 0; font-style: normal; color: var(--ink); }
+    .s1-cap { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+    /* 2 · roadmap */
+    .rm-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+    .rm-goal { font-size: 21px; line-height: 1.45; max-width: 1240px; margin: 0; }
+    .rm-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+    .rm-row { display: grid; grid-template-columns: 92px 250px 1fr 150px; gap: 22px; align-items: baseline; padding: 21px 0; border-bottom: 1px solid var(--rule); }
+    .rm-num { font-size: 16px; font-weight: 600; color: var(--claude); }
+    .rm-cmd { font-family: var(--mono); font-size: 19px; font-weight: 500; color: var(--claude); }
+    .rm-row.a .rm-num, .rm-row.a .rm-cmd { color: var(--board); }
+    .rm-what { font-size: 19px; line-height: 1.38; }
+    .rm-when { font-size: 15.5px; color: var(--muted); text-align: right; }
+    .rm-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--board); font-size: 17.5px; }
+    .rm-foot a { color: var(--claude); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+    /* 3 · board commands */
+    .bc-split { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; }
+    .wb { border: 12px solid #e7e3dc; outline: 1px solid var(--rule); background: #fff; align-self: start; }
+    .wb svg { display: block; width: 100%; }
+    .wb .hand, .hero-board .hand { fill: var(--marker); font-family: var(--hand); font-weight: 500; }
+    .wb .hand.dim, .hero-board .hand.dim { fill: var(--muted); }
+    .wb .cmd { fill: var(--claude); font-family: var(--hand); font-weight: 700; }
+    .wb .loop, .wb .arw { fill: none; stroke: var(--claude); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .wb .line { fill: none; stroke: var(--marker); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .bc-right { display: flex; flex-direction: column; gap: 20px; }
+    .bc-item { border-top: 1px solid var(--rule); padding-top: 14px; }
+    .bc-item:first-child { border-top: 2px solid var(--claude); }
+    .bc-item .theme-tag { font: 700 30px/1.1 var(--hand); padding-left: 12px; margin-bottom: 6px; }
+    .bc-item p { margin: 0; font-size: 18px; line-height: 1.48; color: var(--muted); }
+    .bc-item p strong { color: var(--ink); font-weight: 500; }
+    .jmap { margin-top: 10px; }
+    .jmap canvas { display: block; width: 560px; height: 196px; }
+
+    /* 4 · photo to LaTeX */
+    .two { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .col { display: flex; flex-direction: column; gap: 18px; }
+    .lead { margin: 0; font-size: 18px; line-height: 1.5; }
+    .lead strong { font-weight: 600; }
+    .steps { margin: 0; padding-left: 26px; font-size: 19px; line-height: 1.5; }
+    .steps li { margin: 0 0 12px; padding-left: 4px; }
+    .steps li::marker { color: var(--claude); font-weight: 600; }
+    .steps strong { color: var(--claude); font-weight: 600; }
+    .steps .pc { margin-top: 10px; }
+    .tex-line { padding: 16px 24px; font: 28px/1.4 var(--math); }
+    .tex-line i { font-style: italic; }
+    .tex-line sub { font-size: 0.66em; }
+    .tex-line .lab, .ask .lab { display: block; font: 500 14px var(--sans); color: var(--muted); margin-bottom: 4px; }
+    .unclear { display: inline-block; font: 700 15px var(--sans); color: var(--error); border: 2px solid var(--error); padding: 0 4px; vertical-align: 14px; margin-left: 2px; line-height: 1.25; }
+    .ask { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--error); padding: 16px 24px 14px; }
+    .ask .lab { color: var(--error); font-weight: 600; }
+    .ask ol { margin: 0; padding-left: 24px; font-size: 18px; line-height: 1.45; }
+    .ask li { margin-bottom: 7px; }
+    .ask .unclear { font-size: 13px; vertical-align: 1px; }
+
+    /* 5 · hand it on, 6 · getting started */
+    .gs-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .gs-steps { display: flex; flex-direction: column; gap: 24px; }
+    .gs-step { border-top: 1px solid var(--rule); padding-top: 18px; }
+    .gs-step.first { border-top: 2px solid var(--claude); }
+    .gs-step.first.a { border-top-color: var(--board); }
+    .gs-step h3 { margin: 4px 0 8px; font-size: 22px; font-weight: 500; }
+    .gs-step p { margin: 0; font-size: 17.5px; color: var(--muted); line-height: 1.5; }
+    .gs-step p strong { color: var(--ink); font-weight: 500; }
+    .gs-step .pc { margin-top: 12px; }
+    .gs-pack { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--board); padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .gs-item { border-top: 1px solid var(--rule); padding-top: 14px; }
+    .gs-item:first-of-type { border-top: 0; padding-top: 0; }
+    .gs-item-title { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+    .gs-item-links { font-size: 16.5px; line-height: 1.55; color: var(--muted); margin: 0; }
+    .gs-item-links a { color: var(--claude); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(29, 94, 87, 0.35); }
+    .gs-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; border-top: 1px solid var(--rule); margin-top: 14px; }
+    .gs-cmd { font-size: 17px; }
+    .gs-cmd a { color: var(--claude); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+    .btn-clean { font: 500 15px var(--sans); background: var(--claude); color: #fff; border: 0; border-radius: 3px; padding: 10px 20px; cursor: pointer; white-space: nowrap; }
+    .btn-clean:hover { background: var(--ink); }
+  </style>
+</head>
+
+<body>
+  <div class="stage" id="stage">
+
+    <!-- 1 · TITLE -->
+    <section class="slide on" data-name="title">
+      <div class="s1-grid">
+        <div class="s1-left">
+          <div class="s1-meta">Many-Body Intelligence 2026 &middot; Uppsala University &middot; First attempt</div>
+          <h1 class="s1-title">Board first,<br>then Claude</h1>
+          <p class="s1-sub" data-step="1">Think it through at the <span class="c-a">whiteboard</span>.<br>Hand <span class="c-p">Claude</span> the photo.</p>
+          <div class="s1-legend" data-step="1">
+            <div class="s1-leg-row"><span class="theme-tag a">Board</span><span>your team, laptops closed: the model, the first derivation, the limits</span></div>
+            <div class="s1-leg-row"><span class="theme-tag p">Claude</span><span><code>/board-to-latex</code> turns the photo into LaTeX your Claude builds on</span></div>
+          </div>
+        </div>
+
+        <div class="s1-right">
+          <div class="hero">
+            <p class="lab">On the whiteboard</p>
+            <div class="hero-board">
+              <svg viewBox="0 0 780 196" aria-label="Three handwritten lines of a Hubbard-dimer derivation">
+                <text class="hand" x="40" y="56" font-size="40">E<tspan font-size="26" dy="9">0</tspan><tspan dy="-9"> = U/2 − √(U²/4 + 4t²)</tspan></text>
+                <text class="hand" x="40" y="116" font-size="40">U ≫ t :  E<tspan font-size="26" dy="9">0</tspan><tspan dy="-9"> ≈ −4t²/U</tspan></text>
+                <text class="hand" x="40" y="176" font-size="40">⇒  J = 4t²/U</text>
+              </svg>
+            </div>
+            <div class="hero-arrow"><span>&darr;</span><code>/board-to-latex</code></div>
+            <p class="lab">In your LaTeX</p>
+            <div class="hero-tex frame">
+              <div class="eq"><i>E</i><sub>0</sub> = <i>U</i>/2 &minus; &radic;<span class="rad"><i>U</i><sup>2</sup>/4 + 4<i>t</i><sup>2</sup></span><span class="num">(1)</span></div>
+              <div class="eq"><i>U</i> &Gt; <i>t</i>:&ensp; <i>E</i><sub>0</sub> &asymp; &minus;4<i>t</i><sup>2</sup>/<i>U</i><span class="num">(2)</span></div>
+              <div class="eq">&rArr;&ensp; <i>J</i> = 4<i>t</i><sup>2</sup>/<i>U</i><span class="num">(3)</span></div>
+            </div>
+          </div>
+          <div class="s1-cap">Hubbard dimer at half filling: the same three lines, transcribed exactly as written</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · ROADMAP -->
+    <section class="slide" data-name="roadmap">
+      <div class="top">
+        <div class="top-left">
+          <h2>Roadmap: the start of First attempt</h2>
+        </div>
+        <div class="sub">laptops closed until we say so &middot; the First attempt page has everything</div>
+      </div>
+      <div class="rm-body">
+        <p class="rm-goal"><strong>Goal:</strong> work out the first step <strong>together</strong>, before anyone asks
+          Claude. One board, one conversation: everyone sees the same equation, and the same factor of 2 going missing.</p>
+        <div class="rm-list" data-step="1">
+          <div class="rm-row a">
+            <div class="rm-num">Step 1</div>
+            <div class="rm-cmd">laptops closed</div>
+            <div class="rm-what">The team at the whiteboard: the model, the first derivation, the limits you know, what you expect to see.</div>
+            <div class="rm-when">at the board</div>
+          </div>
+          <div class="rm-row a">
+            <div class="rm-num">Step 2</div>
+            <div class="rm-cmd">circle + command</div>
+            <div class="rm-what">Mark what Claude should do: <em>Calculate this!</em>, <em>Check this!</em> or <em>Feynman!</em> next to a circle.</div>
+            <div class="rm-when">at the board</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-num">Step 3</div>
+            <div class="rm-cmd">/board-to-latex</div>
+            <div class="rm-what">Photograph the board into <code>photos/</code>. The skill writes faithful LaTeX and asks about anything it can't read.</div>
+            <div class="rm-when">with Claude</div>
+          </div>
+          <div class="rm-row">
+            <div class="rm-num">Step 4</div>
+            <div class="rm-cmd">hand it on</div>
+            <div class="rm-what">Your Claude starts your track from the <code>.tex</code>, in your notation.</div>
+            <div class="rm-when">with Claude</div>
+          </div>
+        </div>
+        <div class="rm-foot" data-step="2">
+          <span><strong>Before the laptops close:</strong> install the skill (last slide, 30 seconds). We'll tell you when to open them again.</span>
+          <a href="../" target="_blank" rel="noopener">Open the First attempt page &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · BOARD COMMANDS -->
+    <section class="slide" data-name="commands">
+      <div class="top">
+        <div class="top-left">
+          <div class="sk-kicker a">Step 2 &middot; at the board</div>
+          <h2>Circle it, write a command</h2>
+        </div>
+        <div class="sub">any capitalisation &middot; a circle with no command is just a highlight</div>
+      </div>
+      <div class="bc-split">
+        <div class="wb" role="img" aria-label="A whiteboard with a Hubbard-dimer derivation circled with Check this!, an exchange estimate circled with Calculate this!, and a bubble diagram circled with Feynman!">
+          <svg viewBox="0 0 860 580">
+            <defs>
+              <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10" fill="none" stroke="#1d5e57" stroke-width="2"/>
+              </marker>
+            </defs>
+            <text class="hand dim" x="44" y="48" font-size="30">Hubbard dimer, half filling</text>
+            <text class="hand" x="88" y="128" font-size="40">E<tspan font-size="26" dy="9">0</tspan><tspan dy="-9"> = U/2 − √(U²/4 + 4t²)</tspan></text>
+            <text class="hand" x="88" y="192" font-size="40">U ≫ t :  E<tspan font-size="26" dy="9">0</tspan><tspan dy="-9"> ≈ −4t²/U</tspan></text>
+            <text class="hand" x="88" y="256" font-size="40">⇒  J = 4t²/U</text>
+            <text class="hand" x="78" y="376" font-size="36">J(t,U) = √(U²/4 + 4t²) − U/2</text>
+            <text class="hand" x="78" y="424" font-size="31">t: 0.1–0.5 eV,  U: 1–5 eV  →  colour map</text>
+            <g transform="translate(12 6)">
+              <path class="line" d="M598 392 q8.5 -13 17 0 t17 0 t17 0"/>
+              <path class="line" d="M750 392 q8.5 -13 17 0 t17 0 t17 0"/>
+              <path class="line" d="M650 392 C662 342 738 342 750 392"/>
+              <path class="line" d="M650 392 C662 442 738 442 750 392"/>
+              <path class="line" d="M694 355 l14 -6 l-14 -7"/>
+              <path class="line" d="M706 429 l-14 6 l14 7"/>
+              <circle cx="650" cy="392" r="5" fill="var(--marker)"/>
+              <circle cx="750" cy="392" r="5" fill="var(--marker)"/>
+              <text class="hand" x="690" y="332" font-size="28">k</text>
+              <text class="hand" x="674" y="476" font-size="28">k+q</text>
+            </g>
+            <g data-step="1">
+              <path class="loop" data-e="308 182 304 124 3"/>
+              <text class="cmd" x="628" y="150" font-size="46">Check this!</text>
+              <path class="arw" d="M652 168 Q634 194 618 194" marker-end="url(#head)"/>
+            </g>
+            <g data-step="2">
+              <path class="loop" data-e="296 390 282 78 11"/>
+              <text class="cmd" x="70" y="530" font-size="46">Calculate this!</text>
+              <path class="arw" d="M150 500 Q160 488 168 476" marker-end="url(#head)"/>
+            </g>
+            <g data-step="3">
+              <path class="loop" data-e="712 400 118 84 29"/>
+              <text class="cmd" x="652" y="552" font-size="46">Feynman!</text>
+              <path class="arw" d="M706 518 Q710 502 710 490" marker-end="url(#head)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="bc-right">
+          <div class="bc-item" data-step="1">
+            <div class="theme-tag p">Check this!</div>
+            <p>Checks the circled steps one by one, symbolically or with numbers. Each step gets
+              <strong>&check; follows</strong>, <strong>&cross; does not follow</strong> (and where it breaks), or
+              <strong>? cannot verify</strong>.</p>
+          </div>
+          <div class="bc-item" data-step="2">
+            <div class="theme-tag p">Calculate this!</div>
+            <p>Evaluates it in Python, here on a grid of <i>t</i> and <i>U</i>, and states <strong>the values and
+              units it used</strong>. A range or value missing? It asks.</p>
+            <div class="jmap"><canvas id="jmap" width="560" height="196" aria-label="Colour map of J(t,U) in meV for t from 0.1 to 0.5 eV and U from 1 to 5 eV, with contours at 25, 50, 100 and 200 meV"></canvas></div>
+          </div>
+          <div class="bc-item" data-step="3">
+            <div class="theme-tag p">Feynman!</div>
+            <p>Draws the circled diagram with tikz-feynman, <strong>exactly as you drew it</strong>, then compares the
+              picture with your photo.</p>
+          </div>
+        </div>
+      </div>
+      <div class="credit">The commands as defined in the skill: first-attempt/skills/board-to-latex/SKILL.md &middot; colour map: Crameri batlow (CC BY 4.0); J = &radic;(U&sup2;/4 + 4t&sup2;) &minus; U/2, the singlet&ndash;triplet gap of the Hubbard dimer</div>
+    </section>
+
+    <!-- 4 · PHOTO TO LATEX -->
+    <section class="slide" data-name="photo">
+      <div class="top">
+        <div class="top-left">
+          <div class="sk-kicker">Step 3 &middot; <code>/board-to-latex</code></div>
+          <h2>Photo to LaTeX: it asks, it never guesses</h2>
+        </div>
+        <div class="sub">clean LaTeX looks right, so a guessed factor of 2 would be invisible</div>
+      </div>
+      <div class="two">
+        <div class="col" data-step="1">
+          <div>
+            <div class="theme-tag p">What you do</div>
+            <ol class="steps">
+              <li><strong>Photograph the board</strong> into <code>photos/</code> in your team's repository. A big board
+                can take two photos, the left and right halves.</li>
+              <li><strong>Run the skill</strong> in Claude Code:
+                <div class="pc"><button class="copy" type="button">Copy</button><span class="t">Use /board-to-latex on photos/<i>board-1.jpg</i>. Save the .tex in my folder.</span></div>
+              </li>
+              <li><strong>Answer its questions.</strong> Then it carries out your commands and gives you the complete
+                <code>.tex</code>, and a PDF when it drew a diagram.</li>
+            </ol>
+          </div>
+          <div class="note-box">No LaTeX on your laptop? Paste the <code>.tex</code> into <strong>Overleaf</strong>.</div>
+        </div>
+        <div class="col" data-step="2">
+          <div>
+            <div class="theme-tag e">What it asks</div>
+            <p class="lead">It transcribes <strong>exactly what is written</strong>. Anything it can't read gets a
+              <span class="c-e">red ?n</span> and a question, and it <strong>never fixes your physics</strong> in the
+              transcription: a suspected error goes into a separate note.</p>
+          </div>
+          <div class="tex-line frame"><span class="lab">In the LaTeX</span><i>U</i> &Gt; <i>t</i>:&ensp; <i>E</i><sub>0</sub> &asymp; &minus;4<i>t</i><span class="unclear">?1</span>/<i>U</i></div>
+          <div class="ask">
+            <span class="lab">Needs your input</span>
+            <ol>
+              <li>Line 3, the power of <i>t</i> <span class="unclear">?1</span>: 2 or 3?</li>
+              <li>&ldquo;Check this!&rdquo; circles lines 2&ndash;4: every step, or only the last?</li>
+              <li>&ldquo;Calculate this!&rdquo;: is the <i>t</i> range 0.1&ndash;0.5 eV or 0.1&ndash;0.3 eV?</li>
+            </ol>
+          </div>
+          <div class="pc" data-step="3"><button class="copy" type="button">Copy</button><span class="t">Answers: 1 is <i>2</i>, 2 is <i>every step</i>, 3 is <i>0.1–0.5 eV</i>. Update the .tex and carry out the commands that were waiting.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · HAND IT ON -->
+    <section class="slide" data-name="handover">
+      <div class="top">
+        <div class="top-left">
+          <div class="sk-kicker">Step 4 &middot; hand it on</div>
+          <h2>Hand it to Claude, and keep the record</h2>
+        </div>
+        <div class="sub">the idea from the board, now in a file, in your notation</div>
+      </div>
+      <div class="gs-grid">
+        <div class="gs-steps">
+          <div class="gs-step first" data-step="1">
+            <div class="theme-tag p">Start your track from the .tex</div>
+            <h3>Your Claude reads what the team worked out</h3>
+            <p>The plan says what to do; the board says how you set it up. Give your Claude both:</p>
+            <div class="pc"><button class="copy" type="button">Copy</button><span class="t">Read <i>my-folder/board-1.tex</i> and plan-ai.md. I'm on track <i>B</i>: start from eq. (<i>2</i>).</span></div>
+          </div>
+          <div class="gs-step" data-step="2">
+            <div class="theme-tag a">Back to the board when you're stuck</div>
+            <h3>A new board, a new photo</h3>
+            <p>When a track needs the team again, close the laptops, work it out at the board, and transcribe the new
+              photo the same way.</p>
+          </div>
+        </div>
+        <div class="gs-pack" data-step="3">
+          <div class="theme-tag a" style="margin:0;">Keep the record</div>
+          <div class="gs-item">
+            <div class="gs-item-title">Commit and push</div>
+            <p class="gs-item-links">The photos in <code>photos/</code> and the <code>.tex</code> in your folder: the
+              only record of the thinking that happens away from the screen.</p>
+          </div>
+          <div class="gs-item">
+            <div class="gs-item-title">Log it</div>
+            <p class="gs-item-links">The board time with <code>/log-entry no-ai</code>, the transcription with
+              <code>/log-entry</code>.</p>
+          </div>
+          <div class="gs-item">
+            <div class="gs-item-title">Checks</div>
+            <p class="gs-item-links">A <em>Check this!</em> verdict on your derivation is an independent check: add it
+              to your checks table, <code>checks/checks.md</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · GETTING STARTED -->
+    <section class="slide" data-name="start">
+      <div class="top">
+        <div class="top-left">
+          <h2>Getting started now</h2>
+        </div>
+        <div class="sub">install first &middot; then laptops closed</div>
+      </div>
+      <div class="gs-grid">
+        <div class="gs-steps">
+          <div class="gs-step first" data-step="1">
+            <div class="theme-tag p">Step 1 &middot; Download &amp; let Claude install (30 s)</div>
+            <h3>Install the skill in your home folder</h3>
+            <p>Download <code>mbi2026-board-skill.zip</code> from the First attempt page and paste the install prompt
+              (button below) into Claude Code. <strong>Never edit your team repo's <code>.claude/</code> folder.</strong></p>
+          </div>
+          <div class="gs-step" data-step="2">
+            <div class="theme-tag a">Step 2 &middot; Laptops closed</div>
+            <h3>Everyone to the whiteboard</h3>
+            <p>Work out the first step together. Circle what Claude should calculate, check or draw, and write the
+              command next to it.</p>
+          </div>
+          <div class="gs-step" data-step="3">
+            <div class="theme-tag p">Step 3 &middot; When we say so</div>
+            <h3>Photo, <code>/board-to-latex</code>, your track</h3>
+            <p>Photograph the board into <code>photos/</code>, transcribe it, answer the questions, and start your
+              track from the <code>.tex</code>.</p>
+          </div>
+        </div>
+        <div class="gs-pack" data-step="3">
+          <div class="theme-tag a" style="margin:0;">On the First attempt page</div>
+          <div class="gs-item">
+            <div class="gs-item-title">The skill</div>
+            <p class="gs-item-links"><a href="../mbi2026-board-skill.zip">mbi2026-board-skill.zip</a> &middot; installers for
+              macOS/Linux and Windows &middot; <a href="https://github.com/manybodyintelligence2026/manybodyintelligence2026.github.io/blob/main/first-attempt/skills/board-to-latex/SKILL.md" target="_blank" rel="noopener">read the skill</a></p>
+          </div>
+          <div class="gs-item">
+            <div class="gs-item-title">Starter prompts</div>
+            <p class="gs-item-links">One photo &middot; a board in several photos &middot; answering its questions</p>
+          </div>
+          <div class="gs-item">
+            <div class="gs-item-title">For the PDF</div>
+            <p class="gs-item-links">LaTeX with <code>physics</code>, <code>slashed</code> and <code>tikz-feynman</code>
+              (TeX Live, MacTeX, MiKTeX), or paste the <code>.tex</code> into Overleaf</p>
+          </div>
+        </div>
+      </div>
+      <div class="gs-foot" data-step="3">
+        <div class="gs-cmd">First attempt page: <a href="../" target="_blank" rel="noopener">manybodyintelligence2026.github.io/first-attempt</a> &middot;
+          <span style="color:var(--muted);">Think at the <span class="c-a">board</span>. Hand <span class="c-p">Claude</span> the photo.</span></div>
+        <button class="btn-clean" id="copyInstall" type="button">Copy install prompt</button>
+      </div>
+    </section>
+
+    <div class="pager">
+      <span class="dots" id="stepDots"></span>
+      <button id="prevBtn" type="button" aria-label="Previous">&larr;</button>
+      <span id="counter">1 / 6</span>
+      <button id="nextBtn" type="button" aria-label="Next">&rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("stage");
+      function fit() {
+        const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+        stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+      }
+      fit();
+      window.addEventListener("resize", fit);
+
+      // hand-drawn circles on the whiteboard: a wobbly ellipse that goes round a little more than once
+      function rng(seed) {
+        return () => {
+          seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      document.querySelectorAll(".wb .loop").forEach(p => {
+        const [cx, cy, rx, ry, seed] = p.getAttribute("data-e").split(" ").map(Number), r = rng(seed);
+        const n = 30, a0 = -2.4 + r() * 0.6, pts = [];
+        for (let i = 0; i <= n; i++) {
+          const a = a0 + 2 * Math.PI * 1.05 * i / n, k = 1 + (r() - 0.5) * 0.03 + 0.025 * i / n;
+          pts.push([cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)]);
+        }
+        let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+          d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+        }
+        p.setAttribute("d", d);
+      });
+
+      // the Calculate this! result: J(t,U) = sqrt(U^2/4 + 4t^2) - U/2 in meV (Hubbard dimer, singlet-triplet gap)
+      (function drawJ() {
+        const cv = document.getElementById("jmap");
+        if (!cv) return;
+        const W = 560, H = 196, dpr = 2;
+        cv.width = W * dpr; cv.height = H * dpr;
+        const c = cv.getContext("2d");
+        c.scale(dpr, dpr);
+        const L = 58, T = 8, PW = 380, PH = 150, t0 = 0.1, t1 = 0.5, U0 = 1, U1 = 5;
+        const J = (t, U) => 1000 * (Math.sqrt(U * U / 4 + 4 * t * t) - U / 2);
+        const jmax = J(t1, U0);
+        // Crameri batlow, sampled
+        const BAT = [[1, 25, 89], [16, 63, 96], [28, 90, 98], [60, 109, 86], [104, 123, 62], [157, 137, 43], [210, 147, 67], [248, 161, 125], [250, 204, 250]];
+        const col = v => {
+          const x = Math.max(0, Math.min(1, v)) * (BAT.length - 1), i = Math.min(BAT.length - 2, Math.floor(x)), f = x - i;
+          return BAT[i].map((a, k) => Math.round(a + (BAT[i + 1][k] - a) * f));
+        };
+        const scale = j => Math.sqrt(j / jmax);              // square-root colour scale, so small J is still visible
+        const img = c.createImageData(PW * dpr, PH * dpr);
+        for (let py = 0; py < PH * dpr; py++) {
+          const U = U1 - (U1 - U0) * (py + 0.5) / (PH * dpr);
+          for (let px = 0; px < PW * dpr; px++) {
+            const t = t0 + (t1 - t0) * (px + 0.5) / (PW * dpr);
+            const [r, g, b] = col(scale(J(t, U))), k = 4 * (py * PW * dpr + px);
+            img.data[k] = r; img.data[k + 1] = g; img.data[k + 2] = b; img.data[k + 3] = 255;
+          }
+        }
+        c.putImageData(img, L * dpr, T * dpr);
+        const X = t => L + PW * (t - t0) / (t1 - t0), Y = U => T + PH * (U1 - U) / (U1 - U0);
+        // contours J = j: U = (4t^2 - j^2)/j (energies in eV)
+        c.save(); c.beginPath(); c.rect(L, T, PW, PH); c.clip();
+        c.strokeStyle = "rgba(255,255,255,0.85)"; c.lineWidth = 1.2; c.font = "500 11px Inter, Helvetica, Arial, sans-serif"; c.fillStyle = "#fff";
+        [25, 50, 100, 200].forEach(jm => {
+          const j = jm / 1000;
+          c.beginPath();
+          let first = true, lab = null;
+          for (let t = t0; t <= t1 + 1e-9; t += 0.002) {
+            const U = (4 * t * t - j * j) / j;
+            if (U < U0 - 0.2 || U > U1 + 0.2) { first = true; continue; }
+            first ? c.moveTo(X(t), Y(U)) : c.lineTo(X(t), Y(U)); first = false;
+            if (U <= U1 && U >= U0 + 0.4) lab = [X(t), Y(U)];
+          }
+          c.stroke();
+          if (lab) c.fillText(jm + "", lab[0] - 22, lab[1] + 13);
+        });
+        c.restore();
+        // axes
+        c.strokeStyle = "#6e6a63"; c.fillStyle = "#1e1d1b"; c.lineWidth = 1;
+        c.strokeRect(L + 0.5, T + 0.5, PW, PH);
+        c.font = "13px Inter, Helvetica, Arial, sans-serif"; c.textAlign = "center";
+        [0.1, 0.2, 0.3, 0.4, 0.5].forEach(t => { c.beginPath(); c.moveTo(X(t), T + PH); c.lineTo(X(t), T + PH + 4); c.stroke(); c.fillText(t.toFixed(1), X(t), T + PH + 17); });
+        c.textAlign = "right";
+        [1, 2, 3, 4, 5].forEach(U => { c.beginPath(); c.moveTo(L - 4, Y(U)); c.lineTo(L, Y(U)); c.stroke(); c.fillText(U, L - 7, Y(U) + 4); });
+        c.textAlign = "center"; c.font = "italic 15px 'STIX Two Text', Georgia, serif";
+        c.fillText("t (eV)", L + PW / 2, H - 2);
+        c.save(); c.translate(16, T + PH / 2); c.rotate(-Math.PI / 2); c.fillText("U (eV)", 0, 0); c.restore();
+        // colour bar
+        const BX = L + PW + 22, BW = 14;
+        for (let i = 0; i < PH; i++) { const [r, g, b] = col(1 - i / PH); c.fillStyle = `rgb(${r},${g},${b})`; c.fillRect(BX, T + i, BW, 1); }
+        c.strokeRect(BX + 0.5, T + 0.5, BW, PH);
+        c.fillStyle = "#1e1d1b"; c.textAlign = "left"; c.font = "13px Inter, Helvetica, Arial, sans-serif";
+        [0, 25, 100, 200, 400, 600].forEach(jm => { if (jm > jmax) return; const y = T + PH * (1 - scale(jm)); c.beginPath(); c.moveTo(BX + BW, y); c.lineTo(BX + BW + 4, y); c.stroke(); c.fillText(jm, BX + BW + 7, y + 4); });
+        c.font = "italic 15px 'STIX Two Text', Georgia, serif";
+        c.fillText("J (meV)", BX - 4, T + PH + 33 > H ? H - 2 : T + PH + 33);
+      })();
+
+      // copy buttons
+      function copyText(btn, text, label) {
+        const done = () => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = label; }, 1500); };
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done, () => { btn.textContent = "Select and copy"; });
+      }
+      document.querySelectorAll(".pc .copy").forEach(b => {
+        b.addEventListener("click", () => copyText(b, b.parentNode.querySelector(".t").innerText, "Copy"));
+      });
+      const INSTALL = "Unzip ~/Downloads/mbi2026-board-skill.zip (or wherever I saved it) and install the board-to-latex skill into my personal ~/.claude/skills/ folder. Do not modify this repo's .claude/ folder.";
+      const ib = document.getElementById("copyInstall");
+      ib.addEventListener("click", () => copyText(ib, INSTALL, "Copy install prompt"));
+
+      // staged click-by-click navigation
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const stepDots = document.getElementById("stepDots");
+      const showAll = new URLSearchParams(location.search).get("all") === "1";
+      if (showAll) document.documentElement.classList.remove("present");
+      const present = document.documentElement.classList.contains("present");
+      let cur = 0, step = 0;
+
+      function maxStep(i) {
+        if (!present) return 0;
+        let m = 0;
+        slides[i].querySelectorAll("[data-step]").forEach(el => { m = Math.max(m, parseInt(el.getAttribute("data-step"), 10) || 0); });
+        return m;
+      }
+      function renderSlide(entering) {
+        slides.forEach((s, idx) => s.classList.toggle("on", idx === cur));
+        const sl = slides[cur], ms = maxStep(cur);
+        if (present) {
+          if (entering) sl.classList.add("noanim");
+          sl.querySelectorAll("[data-step]").forEach(el => {
+            el.classList.toggle("later", (parseInt(el.getAttribute("data-step"), 10) || 0) > step);
+          });
+          if (entering) { void sl.offsetWidth; sl.classList.remove("noanim"); }
+        }
+        stepDots.innerHTML = ms > 0
+          ? Array.from({ length: ms + 1 }, (_, k) => `<i class="${k < step ? "done" : (k === step ? "cur" : "")}"></i>`).join("")
+          : "";
+        counter.textContent = `${cur + 1} / ${slides.length}`;
+        history.replaceState(null, "", `${location.search}#${cur + 1}`);
+      }
+      function go(i, fromRight) {
+        cur = Math.max(0, Math.min(slides.length - 1, i));
+        step = fromRight ? maxStep(cur) : 0;
+        renderSlide(true);
+      }
+      function next() { if (step < maxStep(cur)) { step++; renderSlide(false); } else if (cur < slides.length - 1) go(cur + 1, false); }
+      function prev() { if (step > 0) { step--; renderSlide(false); } else if (cur > 0) go(cur - 1, true); }
+
+      document.getElementById("nextBtn").onclick = next;
+      document.getElementById("prevBtn").onclick = prev;
+      window.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); next(); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+        else if (e.key === "Home") go(0, false);
+        else if (e.key === "End") go(slides.length - 1, true);
+        else if (e.key === "f" || e.key === "F") {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else document.documentElement.requestFullscreen();
+        }
+      });
+
+      const h = parseInt(location.hash.slice(1), 10);
+      cur = !isNaN(h) && h >= 1 && h <= slides.length ? h - 1 : 0;
+      step = 0;
+      renderSlide(true);
+    })();
+  </script>
+</body>
+
+</html>
