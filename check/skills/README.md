@@ -11,7 +11,9 @@ also re-runs the code would, and tries to break the main result.
   and looks for convention clashes between people's tracks.
 - Classifies what it finds (error, justification, inconsistency, attribution, decision, minor),
   with the evidence.
-- Proposes rows for `checks/checks.md` and adds the ones you agree to. Writes `note/results.md`:
+- Writes up each check it ran as a ready-made line for your checks table (`checks/checks.md`: one
+  line per check, saying what was checked, how, by whom and whether it held up), and adds the lines
+  you approve. Writes `note/results.md`:
   each result with its value, source and how it was checked, which `/write-note` builds the note on
   in the Write phase.
 
@@ -41,8 +43,8 @@ Start a new Claude Code session after installing.
 1. One person opens a fresh Claude Code session in the team repository and asks: "Use
    /check-results. Our main result is [the figure or number]; check that first, then the rest."
    Meanwhile the others do checks of their own: a limiting case on the board, a second grid.
-2. Read the report and `note/results.md`. Tell it which proposed rows to add to `checks/checks.md`,
+2. Read the report and `note/results.md`. Tell it which of its checks to add to your checks table,
    and add your own checks too.
-3. A problem goes to whoever owns the script. After the fix, ask for the check again: the row
-   becomes "fails, then holds".
+3. A problem goes to whoever owns the script. After the fix, ask for the check again: its outcome
+   in the table becomes "fails, then holds".
 4. When you know which results hold up, record the stage with `/stage`.

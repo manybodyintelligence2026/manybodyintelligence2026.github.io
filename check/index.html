@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Check · Resources · Many-Body Intelligence</title>
   <meta name="description"
-    content="The /check-results Claude Code skill for the Check phase: independent checks of the results you will claim, rows for checks/checks.md, and note/results.md for the note.">
+    content="The /check-results Claude Code skill for the Check phase: it checks the results you will claim, adds the checks you approve to your checks table, and collects what holds up for the note.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -167,17 +167,18 @@
     <p class="crumb"><a href="../resources.html">&larr; Resources</a> &middot; Phase 3 (13:00&ndash;13:45)</p>
     <h1 class="tape">Check</h1>
     <p class="lede">One Claude Code skill for the stage where you find out which results hold up:
-      <code>/check-results</code> re-runs your scripts on copies, runs independent checks on the results you will
-      claim, and proposes the rows for <code>checks/checks.md</code>. What holds up goes into
+      <code>/check-results</code> re-runs your scripts on copies and runs independent checks on the results you
+      will claim. It writes up each check it ran as a ready-made line for your checks table
+      (<code>checks/checks.md</code>), and adds the lines you approve. What holds up goes into
       <code>note/results.md</code>, which <code>/write-note</code> builds your note on in the
       <a href="../write/">Write</a> phase.</p>
 
     <div class="callout principles">
       <strong>Core idea &mdash; a check counts when it could have failed.</strong><br>
-      The session that produced a result is not an independent judge of it. A row in <code>checks/checks.md</code>
-      counts when a person or a second AI session did the check, and when the check could have caught an error: a
-      limiting case, a symmetry, a second method, not the same script run again. A failed check is a good row: it
-      shows the checks worked, and the table goes unchanged into section 5 of your note.
+      The session that produced a result is not an independent judge of it. A check belongs in your checks table
+      when a person or a second AI session did it, and when it could have caught an error: a limiting case, a
+      symmetry, a second method, not the same script run again. A failed check belongs there too: it shows the
+      checks worked, and the table goes unchanged into section 5 of your note.
     </div>
 
     <div class="callout action">
@@ -192,9 +193,9 @@
           <code>second-AI</code>. Tell it your main result: it checks that first and reports in about 20 minutes.
           Meanwhile the others run checks of their own: a limiting case on the board, a units check, a second
           grid.</li>
-        <li><strong>Record and fix:</strong> tell it which proposed rows to add to <code>checks/checks.md</code>,
-          and add your own. A problem goes to whoever owns the script; after the fix, ask for the check again and
-          the row becomes &ldquo;fails, then holds&rdquo;. When you know which results hold up, record the stage
+        <li><strong>Record and fix:</strong> it lists the checks it ran and asks which to add to your checks table;
+          tell it which, and add your own checks too. A problem goes to whoever owns the script; after the fix, ask
+          for the check again, and its outcome in the table becomes &ldquo;fails, then holds&rdquo;. When you know which results hold up, record the stage
           with <code>/stage</code>.</li>
       </ol>
       <div class="action-row">
@@ -210,8 +211,9 @@
       Linux, or <code>.\install-skill.ps1</code> on Windows. Start a new Claude Code session after installing.</p>
 
     <h2>Independent checks</h2>
-    <p>Each row of <code>checks/checks.md</code> names its method with one of these words. For your main result,
-      pick the check most likely to fail if the result were wrong.</p>
+    <p>Your checks table, <code>checks/checks.md</code>, has one line per check: the result, the check, the method,
+      who did it, the outcome and what changed. The method is one of these words. For your main result, pick the
+      check most likely to fail if the result were wrong.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -248,12 +250,12 @@
       <li>Tests each suspicion numerically before reporting it, and classifies what it finds: error, justification,
         inconsistency, attribution, decision or minor.</li>
       <li>Writes <code>note/results.md</code>: each result with its value, its source and how it was checked, the
-        proposed rows and the decisions for the team.</li>
+        checks ready to add to your checks table, and the decisions for the team.</li>
     </ul>
 
     <h2>What it will not do</h2>
     <ul>
-      <li>Add a row to your checks table before you say which, or change a row that is already there.</li>
+      <li>Add a check to your checks table before you say which, or change a line that is already there.</li>
       <li>Edit a teammate's scripts or figures: it reports the fix with its evidence, and the owner makes it.</li>
       <li>Count a check by the session that produced the result, or a rerun of the same script, as
         independent.</li>
@@ -267,20 +269,20 @@
       <button class="copy-btn">Copy</button>
       <pre>Use /check-results. Our main result is [the figure or number]; check that first, then the rest.</pre>
     </div>
-    <p>Rows for the checks table:</p>
+    <p>Adding its checks to your table:</p>
     <div class="prompt-card">
       <button class="copy-btn">Copy</button>
-      <pre>Add the proposed rows for [result] and [result] to checks/checks.md.</pre>
+      <pre>Add your checks of [result] and [result] to our checks table.</pre>
     </div>
     <p>After a fix:</p>
     <div class="prompt-card">
       <button class="copy-btn">Copy</button>
-      <pre>[Name] fixed [the problem] in [script]. Check it again and update note/results.md and the row.</pre>
+      <pre>[Name] fixed [the problem] in [script]. Check it again and update note/results.md and the checks table.</pre>
     </div>
     <p>A check you did yourself:</p>
     <div class="prompt-card">
       <button class="copy-btn">Copy</button>
-      <pre>I checked [result] in the [limit] limit on the board (photos/[board.jpg]): it holds. Propose the row.</pre>
+      <pre>I checked [result] in the [limit] limit on the board (photos/[board.jpg]): it holds. Write it up as a line for our checks table.</pre>
     </div>
   </main>
 

@@ -8,7 +8,7 @@ and `CONTRIBUTIONS.md`. `scripts/note_check.py --build` checks the headings and 
 and 8 match their sources, builds `note/note.pdf` and counts the pages; every number is traced in
 `note/provenance.md`. Needs LaTeX with revtex4-2, or Overleaf.
 
-It proposes; you decide. It does not write your question history, add rows to your checks table or
+It suggests; you decide. It does not write your question history, add lines to your checks table or
 answer section 8, it reports your AI logs as they are, and it does not edit or move a teammate's
 files without asking. `write-note/examples/` holds a complete example note (`note.example.tex` and
 its PDF) on a made-up team, with real numbers from a one-second Haldane-model calculation.

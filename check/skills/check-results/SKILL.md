@@ -115,7 +115,7 @@ Checked in the <stage> stage. Scripts re-run on copies; nothing in the repositor
 ## Decisions for the team
 - <one line each>
 
-## Proposed rows for checks/checks.md
+## Checks to add to checks/checks.md (when the team agrees)
 | Result | Check | Method | Done by | Outcome | What changed |
 |-|-|-|-|-|-|
 ```
@@ -140,7 +140,8 @@ every detail is already in `note/results.md`, so use this shape and nothing more
   number. No sub-points: the evidence is in the file.
 - **Holds**: one line naming what was verified.
 - **Not checked**: one line.
-- **Rows**: how many you propose, and the question which to add.
+- **Checks table**: how many of your checks are ready as lines for their checks table (at the end
+  of `note/results.md`), and which they want added. Say it in these plain words, not "proposed rows".
 - **Decisions** for the team: a few words each.
 
 Count the words before sending, and cut until it fits. Commit `note/results.md`. End with one line

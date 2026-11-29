@@ -41,7 +41,7 @@ Checked in the Check stage. Scripts re-run on copies; nothing in the repository 
   convention in the note (code: next-nearest-neighbour vectors anticlockwise, lower band).
 - Whether R3 goes into the note, and if so as unchecked.
 
-## Proposed rows for checks/checks.md
+## Checks to add to checks/checks.md (when the team agrees)
 | Result | Check | Method | Done by | Outcome | What changed |
 |-|-|-|-|-|-|
 | Gap closing at the boundary | Gap at both valleys at M = 3√3 t₂, φ = π/2 | limiting-case | second-AI | holds | README wording to correct: one valley, not both |
