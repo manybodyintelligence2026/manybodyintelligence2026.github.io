@@ -101,12 +101,16 @@
       </div>
     </div>
 
-    <div class="phase-card">
+    <div class="phase-card live">
       <div class="phase-top">
-        <span class="phase-title">3 &middot; Check <span class="badge-status soon">Coming soon</span></span>
+        <span class="phase-title"><a href="check/">3 &middot; Check</a> <span class="badge-status ready">Available</span></span>
         <span class="phase-time">13:00&ndash;13:45</span>
       </div>
-      <p>Run independent cross-checks (limiting cases, symmetries, units, convergence, analytic vs. numerical, or a second Claude session trying to break the result) and record them in <code>checks/checks.md</code>.</p>
+      <p>Run independent cross-checks (limiting cases, symmetries, units, convergence, analytic vs. numerical, or a second Claude session trying to break the result) and record them in <code>checks/checks.md</code>. The <code>/check-results</code> skill is that second session: it re-runs your scripts on copies, checks the results you will claim and proposes the rows; what holds up goes into <code>note/results.md</code> for the note.</p>
+      <div class="action-row">
+        <a class="btn-link" href="check/">Open Check guide &rarr;</a>
+        <a class="btn-link sec" href="check/mbi2026-check-skill.zip" download>Skill (.zip)</a>
+      </div>
     </div>
 
     <div class="phase-card live">
@@ -127,10 +131,10 @@
         <span class="phase-title"><a href="write/">5 &middot; Write</a> <span class="badge-status ready">Available</span></span>
         <span class="phase-time">14:45&ndash;15:30</span>
       </div>
-      <p>Write the 2-page note in <code>note/note.md</code> (question, method, checked results, AI-use record, open issues), run <code>/log-check</code>, and fill in <code>CONTRIBUTIONS.md</code>. Two skills: <code>/check-results</code> checks what you are about to claim, and <code>/write-note</code> writes the note as a two-page PRL-style PDF under its eight headings.</p>
+      <p>Write the 2-page note in <code>note/note.md</code> (question, method, checked results, AI-use record, open issues), run <code>/log-check</code>, and fill in <code>CONTRIBUTIONS.md</code>. The <code>/write-note</code> skill writes the note as a two-page PRL-style PDF under its eight headings, from the results you checked in the Check phase.</p>
       <div class="action-row">
         <a class="btn-link" href="write/">Open Write guide &rarr;</a>
-        <a class="btn-link sec" href="write/mbi2026-write-skills.zip" download>Skills (.zip)</a>
+        <a class="btn-link sec" href="write/mbi2026-write-skill.zip" download>Skill (.zip)</a>
       </div>
     </div>
 
@@ -144,7 +148,7 @@
   </div>
 
   <h2>Where skills live</h2>
-  <p>Bookkeeping skills (<code>/log-entry</code>, <code>/log-check</code>, <code>/stage</code>) are already installed in your team repository's <code>.claude/skills/</code> folder &mdash; leave that folder as it is. Skills you download from this page (<code>/scope-to-one-day</code>, <code>/board-to-latex</code>, the figure skills, <code>/check-results</code> and <code>/write-note</code>) go in your personal <code>~/.claude/skills/</code> folder.</p>
+  <p>Bookkeeping skills (<code>/log-entry</code>, <code>/log-check</code>, <code>/stage</code>) are already installed in your team repository's <code>.claude/skills/</code> folder &mdash; leave that folder as it is. Skills you download from this page (<code>/scope-to-one-day</code>, <code>/board-to-latex</code>, <code>/check-results</code>, the figure skills and <code>/write-note</code>) go in your personal <code>~/.claude/skills/</code> folder.</p>
 </main>
 
 <footer>

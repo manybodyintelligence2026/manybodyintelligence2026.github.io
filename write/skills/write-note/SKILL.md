@@ -26,9 +26,10 @@ to read and change it.
 
 ## 0. The results must be right first
 
-Every number in the note must be checked. If `note/results.md` exists (written by `/check-results`),
-build on it. Otherwise re-run, on a copy outside the repository, the script behind each number you
-will quote, and treat everything you could not re-run as unchecked. A note built on an unchecked
+Every number in the note must be checked. If `note/results.md` exists (written by `/check-results`,
+usually in the Check stage), build on it, and re-run the script behind any result added or changed
+since. Otherwise re-run, on a copy outside the repository, the script behind each number you will
+quote, and treat everything you could not re-run as unchecked. A note built on an unchecked
 result spreads the error into a document that looks authoritative.
 
 ## 1. Gather

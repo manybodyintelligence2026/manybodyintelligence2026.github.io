@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Write · Resources · Many-Body Intelligence</title>
   <meta name="description"
-    content="Two Claude Code skills for the Write phase: /check-results checks what you will claim, /write-note writes the two-page note as a PRL-style PDF.">
+    content="The /write-note Claude Code skill for the Write phase: the two-page note as a PRL-style PDF, built on the results checked in the Check phase.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -166,86 +166,62 @@
   <main>
     <p class="crumb"><a href="../resources.html">&larr; Resources</a> &middot; Phase 5 (14:45&ndash;15:30)</p>
     <h1 class="tape">Write</h1>
-    <p class="lede">Two Claude Code skills for the last stage before the talks: <code>/check-results</code> checks
-      what you are about to claim, and <code>/write-note</code> turns your repository into the two-page note: a
-      PRL-style letter, built as a PDF, under the note's eight headings.</p>
+    <p class="lede">One Claude Code skill for the last stage before the talks: <code>/write-note</code> turns your
+      repository into the two-page note: a PRL-style letter, built as a PDF, under the note's eight headings. It
+      builds on what you checked in the <a href="../check/">Check</a> phase: <code>note/results.md</code> from
+      <code>/check-results</code>, and your checks table.</p>
 
     <div class="callout principles">
       <strong>Core idea &mdash; check, then write.</strong><br>
-      Every number in the note should be checked before it is written: a note built on an unchecked result spreads the
-      error into a document that looks authoritative. And the note is an argument, not a log. It becomes one section of
-      the joint paper, so it has to say what you found, how you checked it, and how AI was used, in two pages.
+      Every number in the note should be checked before it is written, which is what the Check phase is for: a note
+      built on an unchecked result spreads the error into a document that looks authoritative. And the note is an
+      argument, not a log. It becomes one section of the joint paper, so it has to say what you found, how you checked
+      it, and how AI was used, in two pages.
     </div>
 
     <div class="callout action">
       <strong>Getting started at 14:45 (3 steps):</strong>
       <ol class="steps-mini">
-        <li><strong>Download &amp; let Claude install (30 seconds):</strong> click <strong>Download both skills
-            (.zip)</strong> below, then paste the install prompt right under it into Claude Code &mdash; both skills go
-          into your personal <code>~/.claude/skills/</code> folder. <strong>Never edit your team repo's
+        <li><strong>Download &amp; let Claude install (30 seconds):</strong> click <strong>Download the skill
+            (.zip)</strong> below, then paste the install prompt right under it into Claude Code &mdash; it goes into
+          your personal <code>~/.claude/skills/</code> folder. <strong>Never edit your team repo's
             <code>.claude/</code> folder.</strong></li>
-        <li><strong>Check:</strong> one person runs <code>/check-results</code>, best in a fresh session so that its
-          checks count as independent (<code>second-AI</code>). It re-runs your scripts on copies, compares every
-          number with the code and the papers, and writes <code>note/results.md</code>. Add the check rows you agree
-          with to <code>checks/checks.md</code>.</li>
+        <li><strong>Start from your checks:</strong> <code>note/results.md</code> and <code>checks/checks.md</code>
+          from the <a href="../check/">Check</a> phase should be committed. For a result added or changed since (a
+          figure remade in Make figures, a fixed script), <code>/write-note</code> re-runs the script behind it.</li>
         <li><strong>Write:</strong> run <code>/write-note</code>. It writes <code>note/note.tex</code>, builds the
           two-page <code>note/note.pdf</code> and traces every number in <code>note/provenance.md</code>; you edit.
           Fill in the question-history lines, section 8 and <code>CONTRIBUTIONS.md</code> yourselves, then everyone
           runs <code>/log-check</code>.</li>
       </ol>
       <div class="action-row">
-        <a class="dl-btn" href="mbi2026-write-skills.zip" download>Download both skills (.zip)</a>
-        <a class="dl-btn sec" href="https://github.com/manybodyintelligence2026/manybodyintelligence2026.github.io/blob/main/write/skills/check-results/SKILL.md">Read /check-results &rarr;</a>
-        <a class="dl-btn sec" href="https://github.com/manybodyintelligence2026/manybodyintelligence2026.github.io/blob/main/write/skills/write-note/SKILL.md">Read /write-note &rarr;</a>
+        <a class="dl-btn" href="mbi2026-write-skill.zip" download>Download the skill (.zip)</a>
+        <a class="dl-btn sec" href="https://github.com/manybodyintelligence2026/manybodyintelligence2026.github.io/blob/main/write/skills/write-note/SKILL.md">Read the skill &rarr;</a>
       </div>
     </div>
     <div class="prompt-card" style="margin-top:-0.4rem;">
       <button class="copy-btn">Copy</button>
-      <pre>Unzip ~/Downloads/mbi2026-write-skills.zip (or wherever I saved it) and install the check-results and write-note skills into my personal ~/.claude/skills/ folder. Do not modify this repo's .claude/ folder.</pre>
+      <pre>Unzip ~/Downloads/mbi2026-write-skill.zip (or wherever I saved it) and install the write-note skill into my personal ~/.claude/skills/ folder. Do not modify this repo's .claude/ folder.</pre>
     </div>
-    <p class="quiet">Prefer running a script yourself? Unzip and run <code>bash install-skills.sh</code> on macOS or
-      Linux, or <code>.\install-skills.ps1</code> on Windows. Start a new Claude Code session after installing.</p>
+    <p class="quiet">Prefer running a script yourself? Unzip and run <code>bash install-skill.sh</code> on macOS or
+      Linux, or <code>.\install-skill.ps1</code> on Windows. Start a new Claude Code session after installing.</p>
 
-    <h2>What each skill does</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Skill</th>
-            <th>What it does</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>/check-results</code></td>
-            <td>Checks your results the way a referee who also re-runs the code would: re-runs the scripts on copies
-              (never in your folders), compares every number you quote with the code, opens the cited papers,
-              re-derives the key steps and looks for convention clashes between people's tracks. Findings come
-              classified (error, inconsistency, attribution, decision, ...) with their evidence. Writes
-              <code>note/results.md</code>: each result with its value, its source and how it was checked, plus
-              proposed rows for the checks table.</td>
-          </tr>
-          <tr>
-            <td><code>/write-note</code></td>
-            <td>Writes the note as a two-page PRL-style letter (revtex4-2, two columns: title, abstract, one figure,
-              the checks table as Table I, references), with the eight headings as its run-in heads, from what the
-              repository holds: the question history from <code>README.md</code>, the checked results, the checks
-              table, your AI logs and <code>CONTRIBUTIONS.md</code>. It builds <code>note/note.pdf</code>, checks that
-              sections 2, 5 and 8 match their sources and that the letter fits two pages, and traces every number in
-              <code>note/provenance.md</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <h2>What it does</h2>
+    <p>Writes the note as a two-page PRL-style letter (revtex4-2, two columns: title, abstract, one figure,
+      the checks table as Table I, references), with the eight headings as its run-in heads, from what the
+      repository holds: the question history from <code>README.md</code>, the checked results, the checks
+      table, your AI logs and <code>CONTRIBUTIONS.md</code>. It builds <code>note/note.pdf</code>, checks that
+      sections 2, 5 and 8 match their sources and that the letter fits two pages, and traces every number in
+      <code>note/provenance.md</code>.</p>
 
-    <h2>What they will not do</h2>
+    <h2>What it will not do</h2>
     <ul>
-      <li>Write your question history, add rows to your checks table, or answer section 8: those are yours. They
-        propose; you decide.</li>
+      <li>Write your question history, add rows to your checks table, or answer section 8: those are yours. It
+        proposes; you decide.</li>
       <li>Describe the AI's work more favourably than your log entries do, or fill in a judgement the logs do not
         contain.</li>
       <li>Edit or move a teammate's scripts and figures without asking.</li>
-      <li>Present an unchecked result as checked, or cite a paper they cannot identify by DOI or arXiv number.</li>
+      <li>Present an unchecked result as checked, or cite a paper it cannot identify by DOI or arXiv number.</li>
     </ul>
 
     <h2>Where each section of the note comes from</h2>
@@ -262,8 +238,8 @@
           <tr><td>1 &middot; Title, team ID, members</td><td>Your names; the team ID from <code>event.json</code></td></tr>
           <tr><td>2 &middot; Question history</td><td>Copied unchanged from <code>README.md</code></td></tr>
           <tr><td>3 &middot; Approach and methods</td><td>Your code, parameters with their sources, conventions</td></tr>
-          <tr><td>4 &middot; Main result</td><td><code>note/results.md</code>; one figure; what was checked and what not</td></tr>
-          <tr><td>5 &middot; Checks table</td><td>Table I, copied unchanged from <code>checks/checks.md</code></td></tr>
+          <tr><td>4 &middot; Main result</td><td><code>note/results.md</code> from the Check phase; one figure; what was checked and what not</td></tr>
+          <tr><td>5 &middot; Checks table</td><td>Table I, copied unchanged from <code>checks/checks.md</code>, filled in the Check phase</td></tr>
           <tr><td>6 &middot; How AI was used</td><td>Your log entries in <code>log/P##.md</code>, and only those</td></tr>
           <tr><td>7 &middot; What would come next</td><td>The stretch goal, the fallback not taken, the open question</td></tr>
           <tr><td>8 &middot; Requested treatment</td><td>Copied from <code>CONTRIBUTIONS.md</code></td></tr>
@@ -280,12 +256,7 @@
       <code>note/note.pdf</code>.</p>
 
     <h2>Starter prompts</h2>
-    <p>Check the result the note will rest on first:</p>
-    <div class="prompt-card">
-      <button class="copy-btn">Copy</button>
-      <pre>Use /check-results. Our main result is [the figure or number]; check that first, then the rest.</pre>
-    </div>
-    <p>Then write:</p>
+    <p>Write the note:</p>
     <div class="prompt-card">
       <button class="copy-btn">Copy</button>
       <pre>Use /write-note. Our main result is [one sentence].</pre>

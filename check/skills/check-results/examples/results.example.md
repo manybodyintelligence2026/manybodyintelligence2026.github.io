@@ -4,7 +4,7 @@
 
 # Results for the note
 
-Checked at the start of Write. Scripts re-run on copies; nothing in the repository was changed.
+Checked in the Check stage. Scripts re-run on copies; nothing in the repository was changed.
 
 ## R1. Chern-number phase diagram of the Haldane model, matching the analytic boundary
 - Value: C = −sgn(sin φ) for |M| < 3√3 t₂|sin φ|, C = 0 outside (t₁ = 1, t₂ = 0.1). On the

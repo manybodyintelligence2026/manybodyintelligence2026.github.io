@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check · Resources · Many-Body Intelligence</title>
+  <meta name="description"
+    content="The /check-results Claude Code skill for the Check phase: independent checks of the results you will claim, rows for checks/checks.md, and note/results.md for the note.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .prompt-card {
+      position: relative;
+      margin: 1rem 0 1.8rem;
+      background: var(--tape);
+      color: var(--tape-text);
+      padding: 1rem 5.4rem 1rem 1.2rem;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .prompt-card pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: var(--mono);
+    }
+
+    .copy-btn {
+      position: absolute;
+      right: 0.7rem;
+      top: 0.65rem;
+      font: 600 0.72rem var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--mark);
+      color: #fff;
+      border: 0;
+      padding: 0.35em 0.75em;
+      cursor: pointer;
+    }
+
+    .callout {
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 1rem 1.2rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .callout.principles {
+      border-left: 4px solid #1d5e57;
+    }
+
+    .callout.action {
+      border-left: 4px solid #a85513;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .callout.principles {
+        border-left-color: #3da598;
+      }
+
+      .callout.action {
+        border-left-color: #d98a3c;
+      }
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.95rem;
+    }
+
+    .dl-btn {
+      display: inline-block;
+      font: 600 0.82rem var(--mono);
+      text-decoration: none;
+      background: #1d5e57;
+      color: #fff !important;
+      padding: 0.55em 1.05em;
+      border: 1px solid #1d5e57;
+    }
+
+    .dl-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper) !important;
+    }
+
+    .dl-btn.sec {
+      background: transparent;
+      color: var(--ink) !important;
+      border: 1px solid var(--ink);
+    }
+
+    .dl-btn.sec:hover {
+      background: var(--ink);
+      color: var(--paper) !important;
+    }
+
+    code {
+      font-family: var(--mono);
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 0.04em 0.32em;
+      font-size: 0.9em;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .callout code {
+      background: var(--paper);
+    }
+
+    table td:first-child {
+      width: 13rem;
+    }
+
+    @media (max-width: 36rem) {
+      table td:first-child {
+        width: 7rem;
+      }
+    }
+
+    .steps-mini {
+      margin: 0.6rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .steps-mini li {
+      margin: 0.45rem 0;
+    }
+
+    .plan-shape {
+      margin: 1rem 0 1.4rem;
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 0.9rem 1.1rem;
+      font: 0.8rem/1.55 var(--mono);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .crumb { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faded); margin: 0 0 0.85rem; }
+    .crumb a { color: inherit; }
+  </style>
+</head>
+
+<body>
+  <div class="bar">
+    <a href="../index.html">Many-Body Intelligence</a>
+    <nav>
+      <a href="../faq.html">FAQ</a>
+      <a href="../code-of-conduct.html">Code of conduct</a>
+      <a href="../resources.html" aria-current="page">Resources</a>
+      <a href="../jargon.html">Common jargon</a>
+    </nav>
+  </div>
+
+  <main>
+    <p class="crumb"><a href="../resources.html">&larr; Resources</a> &middot; Phase 3 (13:00&ndash;13:45)</p>
+    <h1 class="tape">Check</h1>
+    <p class="lede">One Claude Code skill for the stage where you find out which results hold up:
+      <code>/check-results</code> re-runs your scripts on copies, runs independent checks on the results you will
+      claim, and proposes the rows for <code>checks/checks.md</code>. What holds up goes into
+      <code>note/results.md</code>, which <code>/write-note</code> builds your note on in the
+      <a href="../write/">Write</a> phase.</p>
+
+    <div class="callout principles">
+      <strong>Core idea &mdash; a check counts when it could have failed.</strong><br>
+      The session that produced a result is not an independent judge of it. A row in <code>checks/checks.md</code>
+      counts when a person or a second AI session did the check, and when the check could have caught an error: a
+      limiting case, a symmetry, a second method, not the same script run again. A failed check is a good row: it
+      shows the checks worked, and the table goes unchanged into section 5 of your note.
+    </div>
+
+    <div class="callout action">
+      <strong>Getting started at 13:00 (3 steps):</strong>
+      <ol class="steps-mini">
+        <li><strong>Download &amp; let Claude install (30 seconds):</strong> click <strong>Download the skill
+            (.zip)</strong> below, then paste the install prompt right under it into Claude Code &mdash; it goes into
+          your personal <code>~/.claude/skills/</code> folder. <strong>Never edit your team repo's
+            <code>.claude/</code> folder.</strong></li>
+        <li><strong>Check, in a fresh session:</strong> one person opens a new Claude Code session (not one that
+          produced your results) and runs <code>/check-results</code>, so that its checks count as
+          <code>second-AI</code>. Tell it your main result: it checks that first and reports in about 20 minutes.
+          Meanwhile the others run checks of their own: a limiting case on the board, a units check, a second
+          grid.</li>
+        <li><strong>Record and fix:</strong> tell it which proposed rows to add to <code>checks/checks.md</code>,
+          and add your own. A problem goes to whoever owns the script; after the fix, ask for the check again and
+          the row becomes &ldquo;fails, then holds&rdquo;. When you know which results hold up, record the stage
+          with <code>/stage</code>.</li>
+      </ol>
+      <div class="action-row">
+        <a class="dl-btn" href="mbi2026-check-skill.zip" download>Download the skill (.zip)</a>
+        <a class="dl-btn sec" href="https://github.com/manybodyintelligence2026/manybodyintelligence2026.github.io/blob/main/check/skills/check-results/SKILL.md">Read the skill &rarr;</a>
+      </div>
+    </div>
+    <div class="prompt-card" style="margin-top:-0.4rem;">
+      <button class="copy-btn">Copy</button>
+      <pre>Unzip ~/Downloads/mbi2026-check-skill.zip (or wherever I saved it) and install the check-results skill into my personal ~/.claude/skills/ folder. Do not modify this repo's .claude/ folder.</pre>
+    </div>
+    <p class="quiet">Prefer running a script yourself? Unzip and run <code>bash install-skill.sh</code> on macOS or
+      Linux, or <code>.\install-skill.ps1</code> on Windows. Start a new Claude Code session after installing.</p>
+
+    <h2>Independent checks</h2>
+    <p>Each row of <code>checks/checks.md</code> names its method with one of these words. For your main result,
+      pick the check most likely to fail if the result were wrong.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>What to try</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>limiting-case</code></td><td>Switch a coupling off, take a parameter to 0 or &infin;, or go to a special point with a known answer</td></tr>
+          <tr><td><code>symmetry</code></td><td>A symmetry, conservation law or sum rule the result must obey</td></tr>
+          <tr><td><code>units</code></td><td>The dimensions of each formula; the unit printed next to every number</td></tr>
+          <tr><td><code>convergence</code></td><td>A second grid, cutoff, broadening or system size: the trend, not one number</td></tr>
+          <tr><td><code>second-method</code></td><td>An analytic special case, a short independent code, another algorithm</td></tr>
+          <tr><td><code>literature</code></td><td>The published value, under the paper's conditions and conventions</td></tr>
+          <tr><td><code>re-derivation</code></td><td>Derive the key equation again, independently</td></tr>
+          <tr><td><code>code-test</code></td><td>A case with a known answer, run through your code</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Done by</strong> is <code>person</code>, <code>second-AI</code> (a separate AI session or another AI
+      tool) or <code>both</code>. A <em>Check this!</em> on a board photo with
+      <a href="../first-attempt/"><code>/board-to-latex</code></a> is a <code>second-AI</code> re-derivation of a
+      person's derivation.</p>
+
+    <h2>What the skill does</h2>
+    <ul>
+      <li>Re-runs the scripts behind your results on copies, never in your folders, with a reduced grid when a full
+        run would take too long.</li>
+      <li>Runs at least one independent check on each result you will claim, starting with the main result.</li>
+      <li>Compares every number you quote (README, log entries, figure labels, slides) with the code, opens the
+        cited papers and checks what you took from them, re-derives the key steps, and compares conventions between
+        people's tracks (units, signs, Fourier conventions, basis).</li>
+      <li>Tests each suspicion numerically before reporting it, and classifies what it finds: error, justification,
+        inconsistency, attribution, decision or minor.</li>
+      <li>Writes <code>note/results.md</code>: each result with its value, its source and how it was checked, the
+        proposed rows and the decisions for the team.</li>
+    </ul>
+
+    <h2>What it will not do</h2>
+    <ul>
+      <li>Add a row to your checks table before you say which, or change a row that is already there.</li>
+      <li>Edit a teammate's scripts or figures: it reports the fix with its evidence, and the owner makes it.</li>
+      <li>Count a check by the session that produced the result, or a rerun of the same script, as
+        independent.</li>
+      <li>Call a number wrong because it has no script behind it: it says the number cannot be reproduced from the
+        files.</li>
+    </ul>
+
+    <h2>Starter prompts</h2>
+    <p>Start with the result the note will rest on:</p>
+    <div class="prompt-card">
+      <button class="copy-btn">Copy</button>
+      <pre>Use /check-results. Our main result is [the figure or number]; check that first, then the rest.</pre>
+    </div>
+    <p>Rows for the checks table:</p>
+    <div class="prompt-card">
+      <button class="copy-btn">Copy</button>
+      <pre>Add the proposed rows for [result] and [result] to checks/checks.md.</pre>
+    </div>
+    <p>After a fix:</p>
+    <div class="prompt-card">
+      <button class="copy-btn">Copy</button>
+      <pre>[Name] fixed [the problem] in [script]. Check it again and update note/results.md and the row.</pre>
+    </div>
+    <p>A check you did yourself:</p>
+    <div class="prompt-card">
+      <button class="copy-btn">Copy</button>
+      <pre>I checked [result] in the [limit] limit on the board (photos/[board.jpg]): it holds. Propose the row.</pre>
+    </div>
+  </main>
+
+  <footer>
+    <p>Organisers: <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N25-1226">Konstantinos Sourounis</a>, <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N25-2276">Pramodh Senarath Yapa</a>, <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N23-2515">Aksel Kobiałka</a> and <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N18-2312">Alena Vishina</a></p>
+    <p>Materials Theory · Department of Physics and Astronomy · Uppsala University</p>
+  </footer>
+  <script src="../assets/site.js"></script>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const txt = btn.parentNode.querySelector("pre").innerText;
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => {
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+        }, () => {
+          btn.textContent = "Ctrl+C";
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
