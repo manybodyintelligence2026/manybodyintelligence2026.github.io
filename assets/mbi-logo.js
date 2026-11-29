@@ -18,6 +18,11 @@
 // then it subsides. The surface is stored as a curve rather than a height field, so the slight
 // overhang of the leaning crest is allowed. The growth towards the letters is artistic.
 //
+// Loop mode, build(layout, {loop: {hold, gap}}): after the letters have stood for `hold` seconds a
+//   second, identical wave rolls in from the left and washes them back under, the dot and its hole
+//   included. Once it has left (plus `gap` seconds of calm sea) the picture is the same as at t = 0,
+//   so the cycle starts again without a jump. The calm ripples, the sea and the lattice run on real time.
+//
 // Two layouts: "open" (a flat sea across the full width) and "band" (the sea fills a parabolic
 // band E(k) up to E_F, like a textbook band diagram).
 (function (global) {
@@ -32,7 +37,12 @@
   var DOT_DELAY = 0.6, DOT_TIME = 1.4;        // after the wave has passed the i
   var SETTLED = WAVE_START + WAVE_TIME + 1.5;
 
-  function build(layout) {
+  function build(layout, opts) {
+    var loop = opts && opts.loop;
+    var HOLD = loop ? (loop.hold != null ? loop.hold : 6) : 0, GAP = loop ? (loop.gap != null ? loop.gap : 1) : 0;
+    var WIPE0 = SETTLED + HOLD;                                   // the wiping wave's clock starts here
+    var PERIOD = WIPE0 + WAVE_START + WAVE_TIME + GAP;
+    function cyc(t) { return loop ? ((t % PERIOD) + PERIOD) % PERIOD : t; }
     return function (cols, H, aspect) {
       var band = layout === "band";
       var nRows = Math.round(H / aspect);
@@ -46,6 +56,7 @@
       var holeDepth = 0, dotStart = 0;
       function lift(t, dot) {
         if (!dot) return 0;                      // letters stay in place: the wave reveals them
+        t = cyc(t);
         var d = easeOutBack(clamp01((t - dotStart) / DOT_TIME));
         return (1 - d) * holeDepth + 0.04 * Math.sin(1.4 * t) * d;
       }
@@ -117,7 +128,7 @@
       }
       function water(t) {
         if (cache.t === t) return cache;
-        var xc = crestX(t), A = ampAt(xc), cv = curve(A, steep(xc), lean(xc));
+        var xc = waveX(t), A = ampAt(xc), cv = curve(A, steep(xc), lean(xc));
         var px = [], py = [], i, X;
         var xa0 = xc + cv.x[0], xb0 = xc + cv.x[cv.x.length - 1];
         for (X = sMinX; X < xa0; X += 1) { px.push(X); py.push(yF - calmAt(X, t)); }      // calm sea before
@@ -169,16 +180,21 @@
         var p = 1 / (Math.exp(sdist(X, Y, t) / (T * aspect)) + 1);
         return p;
       }
-      function past(X, t) { return crestX(t) - X; }         // positive once the crest has gone by
+      // where the crest is now: the revealing wave, or in loop mode the wiping wave once its time has come
+      function waveX(t) { var u = cyc(t); return loop && u >= WIPE0 ? crestX(u - WIPE0) : crestX(u); }
+      function past(X, t) { return crestX(cyc(t)) - X; }    // positive once the revealing crest has gone by
+      function wiped(X, t) {                                // loop mode: the second crest has gone by
+        var u = cyc(t); return loop && u >= WIPE0 && crestX(u - WIPE0) > X;
+      }
 
       // ---------- shapes, front to back ----------
       var body = letters.slice(0, -1), dot = letters[letters.length - 1];
       var shapes = [];
       shapes.push({                                         // the dot: an electron that pops out later
         word: dot.word, dir: dot.dir,
-        sdf: function (X, Y, t) { return inWater(X, Y, t) ? 1 : dot.sdf(X, Y - dy, t); }
+        sdf: function (X, Y, t) { return inWater(X, Y, t) || wiped(X, t) ? 1 : dot.sdf(X, Y - dy, t); }
       });
-      function exposed(X, Y, t) { return past(X, t) > 0 && !inWater(X, Y, t); }
+      function exposed(X, Y, t) { return past(X, t) > 0 && !wiped(X, t) && !inWater(X, Y, t); }
       function dryness(X, Y, t) { return smooth(0.3, 2.6, sdist(X, Y, t) / aspect); }
       body.forEach(function (Lt) {                          // dry: in the letter's own word
         shapes.push({
@@ -197,7 +213,7 @@
       shapes.push({
         word: " ", blank: true,
         sdf: function (X, Y, t) {
-          if (t < dotStart + 0.1) return 1;
+          if (cyc(t) < dotStart + 0.1 || wiped(m.dotX, t)) return 1;
           return Math.hypot(X - m.dotX, (Y - holeY) * 1.15) - holeR;
         }
       });

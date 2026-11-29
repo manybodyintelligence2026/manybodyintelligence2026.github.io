@@ -459,24 +459,11 @@ ul.list strong { color: var(--ink); }
     el.style.clipPath = "polygon(" + pts.join(",") + ")";
   });
 
-  // the logo on the title loops without a jump: the wave builds the letters, they stand for a while, then the
-  // same wave plays backwards so they sink into the sea, and it starts again. Only the build is played back and
-  // forth; the sea and the lattice keep drifting forwards in real time.
+  // the logo on the title loops: the wave builds the letters, they stand for a while, then a second wave rolls in
+  // from the left and washes them away, leaving the calm sea the loop started from (loop mode in mbi-logo.js)
   var logoHandle = null;
-  function loopTime(t) {
-    var S = MBILogo.settled, HOLD_UP = 6, HOLD_DOWN = 1.5, P = 2 * S + HOLD_UP + HOLD_DOWN, u = t % P;
-    if (u < S) return u;
-    if (u < S + HOLD_UP) return S;
-    if (u < 2 * S + HOLD_UP) return 2 * S + HOLD_UP - u;
-    return 0;
-  }
   function loopBuild(cols, H, aspect, small) {
-    return MBILogo.build("open")(cols, H, aspect, small).map(function (sh) {
-      var o = {}; for (var k in sh) o[k] = sh[k];
-      if (sh.sdf) o.sdf = function (X, Y, t) { return sh.sdf(X, Y, loopTime(t)); };
-      if (sh.prob) o.prob = function (X, Y, t) { return sh.prob(X, Y, loopTime(t)); };
-      return o;
-    });
+    return MBILogo.build("open", { loop: { hold: 6, gap: 1.2 } })(cols, H, aspect, small);
   }
   function startLogo() {
     if (!window.WordArt || !window.MBILogo) return;
