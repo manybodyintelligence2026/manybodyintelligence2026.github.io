@@ -85,7 +85,9 @@ def main() -> None:
     xg = 0.36
     ax1.annotate("", xy=(xg, gap_hi), xytext=(xg, gap_lo),
                  arrowprops=dict(arrowstyle="<->", color="#4A453F", lw=0.7, shrinkA=0, shrinkB=0), zorder=6)
-    ax1.text(xg + 0.05, 0.5 * (gap_lo + gap_hi), r"$\Delta_{\mathrm{SOC}}$", fontsize=7.6, va="center", ha="left", zorder=7)
+    # label on E_F with a halo in the gap colour, so the dashed line breaks cleanly around it
+    ax1.text(xg + 0.06, 0.0, r"$\Delta_{\mathrm{SOC}}$", fontsize=7.6, va="center", ha="left", zorder=7,
+             bbox=dict(facecolor="#F1EDE6", edgecolor="none", pad=1.5))
     ax1.text(2.97, 0.06, r"$E_F$", fontsize=7.0, color="#6A645C", ha="right", va="bottom")
 
     # Brillouin-zone inset (path Gamma-X-M-Gamma)

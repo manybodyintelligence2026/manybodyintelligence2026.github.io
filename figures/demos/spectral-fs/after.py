@@ -67,7 +67,7 @@ def main() -> None:
     for xt in (1.0, 2.0):
         ax1.axvline(xt, color="white", lw=0.45, alpha=0.25, zorder=3)
     ax1.plot([s_kf], [0.0], marker="o", ms=4.2, mfc="#F6D7B0", mec="#1E1D1B", mew=0.6, zorder=6)
-    ax1.text(s_kf - 0.07, 0.12, r"$k_F$", color="white", fontsize=7.6, ha="right", va="bottom")
+    ax1.text(s_kf + 0.09, 0.14, r"$k_F$", color="white", fontsize=7.6, ha="left", va="bottom")   # clear of both bands
     ia = int(0.62 * N)
     ax1.annotate("bare band", xy=(s[ia], eb_path[ia]), xytext=(0.95, -1.05),
                  color="white", fontsize=7.0, ha="left", va="center",
@@ -100,12 +100,13 @@ def main() -> None:
     ax3.plot([k_kf], [k_kf], marker="o", ms=4.2, mfc="#F6D7B0", mec="#1E1D1B", mew=0.6, zorder=6)
     ax3.text(0.04, -0.13, r"$\Gamma$", color="white", fontsize=7.5)
     ax3.text(0.88, -0.13, r"$\mathrm{X}$", color="white", fontsize=7.5)
-    ax3.text(0.84, 0.88, r"$\mathrm{M}$", color="white", fontsize=7.5)
-    ax3.text(k_kf - 0.05, k_kf + 0.07, r"$k_F$", color="white", fontsize=7.5, ha="right")
+    ax3.text(0.86, 0.955, r"$\mathrm{M}$", color="white", fontsize=7.5, ha="right", va="center")
+    ax3.annotate(r"$k_F$", xy=(k_kf, k_kf), xytext=(0.17, 0.66), color="white", fontsize=7.5, ha="right", va="center",
+                 arrowprops=dict(arrowstyle="-", color="white", lw=0.6, shrinkA=1, shrinkB=4))
     ax3.set_xlim(-1, 1); ax3.set_ylim(-1, 1); ax3.set_aspect("equal")
-    ax3.set_xticks([-1, 0, 1], [r"$-\pi/a$", "0", r"$\pi/a$"])
-    ax3.set_yticks([-1, 0, 1], [r"$-\pi/a$", "0", r"$\pi/a$"])
-    ax3.set_xlabel(r"$k_x$"); ax3.set_ylabel(r"$k_y$", labelpad=0)
+    ax3.set_xticks([-1, 0, 1], [r"$-\pi$", "0", r"$\pi$"])
+    ax3.set_yticks([-1, 0, 1], [r"$-\pi$", "0", r"$\pi$"])
+    ax3.set_xlabel(r"$k_x a$"); ax3.set_ylabel(r"$k_y a$", labelpad=1)
     ax3.text(0.0, 1.035, r"c   Fermi surface, $\omega = 0$", transform=ax3.transAxes, **LBL)
 
     cb = fig.colorbar(im, cax=cax)
