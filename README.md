@@ -13,6 +13,7 @@ A static site (plain HTML, CSS and a little JavaScript, with no build step) for 
 | `first-attempt/` | Phase 2 (10:15–12:15) First attempt & First result subpage, the deck "Board first, then Claude" with the worked example (`first-attempt/slides/`; `board.html` redirects there), and the downloadable `/board-to-latex` skill (`first-attempt/mbi2026-board-skill.zip`, built from `first-attempt/skills/`) |
 | `check/` | Phase 3 (13:00–13:45) Check subpage, its slides (`check/slides/`, with the worked example) and the downloadable `/check-results` skill (`check/mbi2026-check-skill.zip`, built from `check/skills/`) |
 | `write/` | Phase 5 (14:45–15:30) Write subpage, its slides (`write/slides/`, with the worked example and its note PDF) and the downloadable `/write-note` skill (`write/mbi2026-write-skill.zip`, built from `write/skills/`) |
+| `start/` | Start-of-day demo slides (`start/slides/`): setup and the AI log, with three example `/log-entry` runs from the worked example (team T00); linked from the Welcome card |
 | `figures/` | Phase 4 (13:45–14:45) Figures & presentation subpage, 13-slide deck (`figures/slides/`), downloadable Claude Code skills (`figures/mbi2026-figure-skills.zip`), and live demos |
 | `assets/style.css` | Paper-and-ink styles, light and dark |
 | `assets/wordart.js` | Word-art engine: shapes filled with repeated words, animated at ~10 fps (pauses off screen; static for reduced motion); PNG export |
