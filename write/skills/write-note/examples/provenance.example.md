@@ -16,9 +16,7 @@ script was run again on a copy during Write and gave the same value.
 | mesh convergence | 12 × 12 and 24 × 24 agree at 99.9 % of points | `code/fig_phase.py` output | re-run; checks table row 2 (second-AI) |
 | gap at the boundary | below 10⁻¹⁵ t₁ at one valley, 2.08 t₁ at the other (M = 3√3 t₂, φ = π/2) | `code/fig_phase.py` output | re-run; checks table row 4 (second-AI) |
 | sign convention | phase +φ anticlockwise | `code/fig_phase.py`, README Conventions | checks table row 3 (person) |
-| run time | about 1.4 s on a laptop | timed run | re-run |
+| run time (abstract) | about a second on a laptop (1.4 s) | timed run | re-run |
 | log counts | 11 entries, three people | `log/P01.md`–`log/P03.md` | counted |
-| t₃ scan time | about 40 minutes for one scan | Sam's log entry | not checked |
-| coarser t₃ grid | about ten minutes for 21 × 21 | estimate from the 41 × 41 timing at fixed t₃ cost | not checked |
 
-Not verified: the t₃ timings (log entry and estimate only).
+Not verified: nothing in the note; the shift of the boundary with t₃ is stated as not computed.

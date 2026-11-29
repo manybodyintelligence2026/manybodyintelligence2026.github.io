@@ -41,7 +41,7 @@
 
 \begin{document}
 
-\title{The Haldane Phase Diagram as a Laptop Benchmark, Boundary within One Grid Step}
+\title{A Gauge-Free Laptop Benchmark of the Haldane Phase Diagram}
 
 \author{Alex}
 \author{Sam}
@@ -51,18 +51,18 @@
 \date{30 November 2026}
 
 \begin{abstract}
-We set out to ask how third-neighbour hopping changes the Chern-number phase diagram of the
-Haldane model, and narrowed the day to its benchmark. A gauge-free lattice calculation on a laptop
-reproduces the analytic phase diagram to within one grid step, the gap closes at a single valley
-on each boundary, and the result is unchanged on a coarser momentum mesh. The extension to
-third-neighbour hopping is set up but not yet checked.
+Longer-range hopping in the Haldane model is a standard route to Chern insulators with higher
+Chern number. We show that a gauge-free lattice calculation reproduces the model's analytic phase
+diagram to within one grid step, in about a second on a laptop. Every phase boundary is a gap
+closing at a single valley, which fixes the change of the Chern number to one. The calculation is
+therefore a checked starting point for third-neighbor hopping.
 \end{abstract}
 
 \maketitle
 
-\textit{1. Title, team ID, members.}---Title above; team T00: Alex, Sam, Kim.
+\textit{1. Title, team ID, members.}---Alex, Sam, and Kim (team T00).
 
-\textit{2. Question history.}---Copied from \texttt{README.md}:
+\textit{2. Question history.}---
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
   \item Q0 (proposal): How does third-neighbour hopping t₃ change the Chern-number phase diagram of the Haldane model?
   \item Q1 (sharpened, end of Scope): Does the Haldane phase diagram survive third-neighbour hopping t₃ ≤ 0.1 t₁ at t₂ = 0.1 t₁, as a function of φ and M/t₂?
@@ -73,14 +73,17 @@ third-neighbour hopping is set up but not yet checked.
   \item Final (as stated in the note): The Haldane phase diagram is reproduced on a laptop within one grid step of the analytic boundary; the shift with t₃ is not yet checked.
 \end{itemize}
 
-\textit{3. Approach and methods.}---We use the Haldane model on the honeycomb lattice, with
-nearest-neighbour hopping $t_1$, next-nearest-neighbour hopping $t_2e^{\pm i\phi}$ and a sublattice
-potential $\pm M$~\cite{Haldane}. The Chern number $C$ of the lower band is computed from the
-lattice field strength of Fukui, Hatsugai, and Suzuki~\cite{FHS} on a $24\times24$ mesh of the
-Brillouin zone, which avoids choosing a smooth gauge. We fix $t_1=1$ and $t_2=0.1$ and scan 41
-values of $\phi\in[-\pi,\pi]$ and 41 values of $M/t_2\in[-6,6]$, in steps of 0.3. The phase
-$+\phi$ belongs to next-nearest-neighbour hops that run anticlockwise around a hexagon. One NumPy
-script produces every number below in about 1.4~s on a laptop.
+\textit{3. Approach and methods.}---Haldane showed that a honeycomb lattice with complex
+next-nearest-neighbor hopping forms a Chern insulator without a net magnetic field~\cite{Haldane}.
+The lower band carries $C=\pm1$ when the sublattice potential is weaker than
+$3\sqrt3\,t_2|\sin\phi|$, and $C=0$ otherwise. Third-neighbor hopping should move these boundaries,
+but a numerical route to it must first reproduce the known diagram. Here we use the gauge-free
+lattice method of Fukui, Hatsugai, and Suzuki~\cite{FHS}. We show that (i) it reproduces Haldane's
+diagram to within one grid step, and (ii) every boundary is a gap closing at a single valley.
+
+We take $t_1=1$, $t_2=0.1$ and a sublattice potential $\pm M$, and compute $C$ of the lower band on a
+$24\times24$ momentum mesh for 41 values each of $\phi\in[-\pi,\pi]$ and $M/t_2\in[-6,6]$. The
+phase $+\phi$ belongs to hops that run anticlockwise around a hexagon.
 
 \begin{figure}[t]
   \includegraphics[width=\columnwidth]{phase.pdf}
@@ -90,25 +93,20 @@ script produces every number below in about 1.4~s on a laptop.
   \label{fig:1}
 \end{figure}
 
-\textit{4. Main result.}---The computed Chern numbers reproduce Haldane's phase diagram:
-$C=-\mathrm{sgn}(\sin\phi)$ for $|M|<3\sqrt3\,t_2|\sin\phi|$ and $C=0$ outside, with one of the
-1681 grid points off, next to the boundary [Fig.~\ref{fig:1}]. The boundary is where the gap
-closes at a Dirac point. At $M=3\sqrt3\,t_2$ and $\phi=\pi/2$ the gap vanishes at one valley (below
-$10^{-15}t_1$) and stays at $2.08\,t_1$ at the other, so $C$ changes by one across each boundary.
-The sign of $C$ follows from the orientation of the hopping phase and is a convention; its
-magnitude and the boundary are not.
+\textit{4. Main result.}---The computed Chern numbers reproduce the analytic phase diagram
+[Fig.~\ref{fig:1}]: $C=-\mathrm{sgn}(\sin\phi)$ inside the lobes $|M|<3\sqrt3\,t_2|\sin\phi|$ and
+$C=0$ outside. Only one of the 1681 points differs, next to a boundary.
 
-The boundary was checked against Haldane's analytic result by a person, and the diagram on a
-$12\times12$ mesh agrees at 99.9\% of the points (second AI session). The sign convention was
-checked against the paper by a person after a first error, and the gap closing at one valley by a
-second AI session (Table~\ref{tab:checks}). Not checked: the shift of the boundary with $t_3$; one
-scan was started but not finished in the time available.
+Each boundary is a gap closing at a single Dirac point. At $M=3\sqrt3\,t_2$ and $\phi=\pi/2$ the gap
+vanishes at one valley, whereas it stays at $2.08\,t_1$ at the other, so $C$ changes by exactly one
+across the line. The sign of $C$ is a convention set by the orientation of the hopping phase; the
+boundaries and $|C|$ are not. Each of these statements has an independent check
+(Table~\ref{tab:checks}). How third-neighbor hopping moves the boundaries we have not yet computed.
 
-\textit{5. Checks table.}---Table~\ref{tab:checks} lists the checks of the results, copied
-unchanged from \texttt{checks/checks.md}.
+\textit{5. Checks table.}---Table~\ref{tab:checks} lists the independent checks of the results.
 
 \begin{table*}[t]
-  \caption{Checks of the results (copied unchanged from \texttt{checks/checks.md}).}
+  \caption{Independent checks of the results.}
   \label{tab:checks}
   \begin{ruledtabular}
   \begin{tabular}{p{2.6cm}p{4.0cm}lllp{3.8cm}}
@@ -124,22 +122,18 @@ unchanged from \texttt{checks/checks.md}.
 
 \textit{6. How AI was used.}---From the eleven log entries of three people:
 \begin{itemize}\setlength{\itemsep}{0pt}
-  \item The AI wrote the Chern-number code and the figure script (used after edits) and ran the
-  mesh comparison in a separate session.
-  \item One AI error mattered: the first code ordered the next-nearest-neighbour vectors
-  clockwise, which flipped the sign of every Chern number. A person found it by deriving the
-  convention from Haldane's paper by hand.
-  \item The AI's literature summary credited the phase boundary to the wrong paper; the team
-  corrected it after opening the PDF.
-  \item A suggestion to compute the Berry curvature by finite differences was discarded in favour
-  of the gauge-free lattice method. The scoping, the narrowing of the question and all checks
-  marked ``person'' were done by people.
+  \item The AI wrote the Chern-number code and the figure script, which were used after edits, and
+  ran the mesh comparison in a separate session.
+  \item Its first code ordered the next-nearest-neighbor vectors clockwise, which flipped the sign
+  of every Chern number; a person found this by deriving the convention from Haldane's paper.
+  \item Its literature summary credited the phase boundary to the wrong paper, which the team
+  corrected after opening the PDF. People did the scoping and every check marked ``person''.
 \end{itemize}
 
-\textit{7. What would come next.}---The question we set out with, how third-neighbour hopping
-moves the boundary, is now one parameter away: the same code with $t_3$ added, on a coarser
-$21\times21$ grid that takes about ten minutes, checked against the gap closing at the new Dirac
-points. A longer project would map where $t_3$ creates new Dirac points and phases with $|C|=2$.
+\textit{7. What would come next.}---In summary, a gauge-free lattice calculation reproduces the
+Haldane phase diagram within one grid step, with each boundary set by a single-valley gap closing.
+The next case is third-neighbor hopping $t_3$, where the gap closing at the new Dirac points
+provides the check, and a longer project would map where $t_3$ creates phases with $|C|=2$.
 
 \textit{8. Requested treatment in the joint paper.}---Brief summary.
 

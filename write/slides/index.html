@@ -281,9 +281,9 @@ table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { col
       <figure class="shot" data-step="1" style="padding: 8px"><img src="media/t00-note-p1.jpg" alt="Page 1 of team T00's note: title, abstract, the figure, sections 1 to 4"></figure>
       <figure class="shot" data-step="1" style="padding: 8px"><img src="media/t00-note-p2.jpg" alt="Page 2: Table I, the checks table, sections 5 to 8 and the references"></figure>
       <ul class="list small" style="margin-top: 0">
-        <li data-step="2"><img src="../../assets/emoji/1f3af.svg" alt=""><span><strong>The title is the result:</strong> "4t²/U holds to 10 % from U ≈ 6.5t in the Hubbard chain, 17t on a four-site ring".</span></li>
-        <li data-step="3"><img src="../../assets/emoji/1f4cb.svg" alt=""><span><strong>Table I</strong> is their checks table, unchanged, with the three "fails, then holds".</span></li>
-        <li data-step="4"><img src="../../assets/emoji/1f916.svg" alt=""><span><strong>Section 6</strong>, from their eleven log entries: the missing sign, and the invented reference a person dropped.</span></li>
+        <li data-step="2"><img src="../../assets/emoji/1f3af.svg" alt=""><span><strong>The title is the result:</strong> "Superexchange holds from U ≈ 6.5t, but the four-site ring needs U ≈ 17t".</span></li>
+        <li data-step="3"><img src="../../assets/emoji/1f4cb.svg" alt=""><span><strong>Table I</strong> is their checks table, unchanged; <strong>section 6</strong> comes from their log entries, the missing sign included.</span></li>
+        <li data-step="4"><img src="../../assets/emoji/1f916.svg" alt=""><span><strong>Sections 3, 4, 7</strong> read like a letter: what was known (Anderson, Takahashi), the open question, the result and its physics, "In summary".</span></li>
       </ul>
         <p class="ex-note" data-step="4" style="margin-top: 0">Open their note: <a href="media/t00-note.pdf" target="_blank" rel="noopener">t00-note.pdf</a></p>
     </div>
@@ -293,25 +293,27 @@ table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { col
   <section class="slide" data-name="example-reply">
     <h2 class="tape ink">What it changed, what it left to them</h2><span class="ex">Example · team T00</span>
     <div class="cols2" style="margin-top: 28px">
-      <pre class="excerpt teal" data-step="1"><span class="lab">Its reply · the main result</span>I changed three things in your sentence
-to match the data:
-<b>10-site ring:</b> inside the 10 % band over
-  the whole range from 4t, not only from 6–7t.
-<b>4-site ring:</b> enters the band at about
-  17t, between the grid points 16t and 20t.
-<b>Alternation:</b> holds up to 10t. From 12t on,
-  the 8-site ring is above the chain, by at
-  most 0.002.</pre>
       <div>
-        <pre class="excerpt ochre" data-step="2" style="margin: 0"><span class="lab">Its reply · still yours to supply</span>Affiliations: the author block has none.
-Whether you're happy with the corrected
-  main result.
-Section 6 doesn't include this Write
-  session yet, because it isn't logged.</pre>
-        <pre class="excerpt" data-step="3" style="margin-top: 20px"><span class="lab">note/provenance.md · one row of many</span>4-site ring needs U ≈ 17t
-  (16.7t by interpolation; 0.893 at 16t,
-  0.929 at 20t) · code/fig_jeff.py · re-run</pre>
+        <pre class="excerpt teal" data-step="1" style="margin: 0"><span class="lab">Its reply · two corrections to their sentence</span><b>10-site ring:</b> stays within 8 % over the
+  whole range U = 4–20t, not only from 6–7t.
+<b>4-site ring:</b> crosses at about 17t; 20t is
+  just the first computed point inside.</pre>
+        <pre class="excerpt" data-step="3" style="margin-top: 20px"><span class="lab">The note · section 3, its opening</span>Anderson's superexchange maps a half-filled
+Mott insulator onto a Heisenberg model with
+J = 4t²/U [1] ... How accurate 4t²/U is at
+intermediate U, and how this depends on
+cluster size, is to our knowledge not
+documented. Here we compare ...</pre>
       </div>
+      <pre class="excerpt ochre" data-step="2" style="margin: 0"><span class="lab">Its reply · still from you</span>Affiliations for the author block.
+Kim: where the spin-velocity formula is
+  printed (cited as the Lieb–Wu solution,
+  verified numerically).
+Read sections 3, 4 and 7: the claims are
+  yours to keep or soften.
+
+<span class="dim">It drew the figure with its own script,
+code/fig_note.py, and left Kim's alone.</span></pre>
     </div>
   </section>
 

@@ -15,7 +15,10 @@ Run it from the repository root (or give --repo). It reports:
     target, how full the last page is, the abstract length, errors, overfull boxes, undefined
     references and Unicode characters LaTeX cannot typeset. --build copies the PDF to note/note.pdf
     (no build files are left in note/); --sheet writes the pages side by side as a PNG to look at;
-  * for note.md: words per section and in total (two pages is about 1,000 words plus one figure).
+  * for note.md: words per section and in total (two pages is about 1,000 words plus one figure);
+  * a style report (advisory): sentences in the abstract and sections 3, 4 and 7 that talk about the
+    day, chain clauses with colons or semicolons, put several numbers in parentheses, run past 40
+    words, or start with a label instead of a sentence.
 Comparisons of copied text ignore LaTeX markup, spacing and how symbols are written (t′ vs $t'$).
 """
 import glob
@@ -240,6 +243,58 @@ def build_tex(note, target, do_build, sheet):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+# ----------------------------------------------------------------------------------------- style
+# Advisory: sentences in the abstract and sections 3, 4 and 7 that read like a log or an AI summary.
+DAY_RE = re.compile(r"\b(Scope|[Cc]heck stage|the Check|First (?:attempt|result)|Make figures|agreed|copied|"
+                    r"the team|our (?:session|team|code)|(?:was|were) fixed|bug|sign error|grid points?|"
+                    r"interpolat\w*|Claude|AI|session|log entr\w*|README|checks\.md|results\.md)\b")
+LABEL_RE = re.compile(r"^(Not checked|Checked|Unchecked|Note|Result|Results|Conventions?|Caveat)\s*:")
+
+
+def plain(tex):
+    """Rough plain text of a LaTeX fragment, enough to read its sentences."""
+    s = re.sub(r"\\begin\{(figure\*?|table\*?|thebibliography|itemize)\}.*?\\end\{\1\}", " ", tex, flags=re.S)
+    s = re.sub(r"\\textit\{\s*\d\.[^}]*\}---", " ", s)
+    s = re.sub(r"\\(?:cite|ref|label|eqref)\{[^}]*\}", "1", s)
+    s = re.sub(r"\$([^$]*)\$", lambda m: re.sub(r"\\[a-zA-Z]+|[{}^_]", " ", m.group(1)), s)
+    s = re.sub(r"\\[a-zA-Z]+\*?(\[[^]]*\])?", " ", s)
+    s = s.replace("~", " ").replace("{", "").replace("}", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def sentences(s):
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z(\[])", s) if len(x.split()) > 2]
+
+
+def style_report(parts):
+    """parts: {label: text}. Prints the sentences worth a second look."""
+    hits = []
+    for label, txt in parts.items():
+        for sen in sentences(plain(txt) if "\\" in txt or "$" in txt else txt):
+            why = []
+            m = DAY_RE.search(sen)
+            if m:
+                why.append(f"about the day ('{m.group(0)}')")
+            enumerated = "(i)" in sen and "(ii)" in sen          # "We show that (i) ...; (ii) ..." is a letter's move
+            if not enumerated and (sen.count(";") >= 2 or (sen.count(";") >= 1 and sen.count(":") >= 1) or sen.count(":") >= 2):
+                why.append("colon/semicolon chain")
+            if any(len(re.findall(r"\d+(?:\.\d+)?", inner)) >= 2 for inner in re.findall(r"\(([^()]*)\)", sen)):
+                why.append("numbers in parentheses")
+            nwords = len(re.findall(r"[A-Za-z]{2,}", sen))             # words, not the symbols of a formula
+            if nwords > (55 if enumerated else 40):
+                why.append(f"{nwords} words")
+            if LABEL_RE.match(sen):
+                why.append("label instead of a sentence")
+            if why:
+                hits.append((label, ", ".join(why), sen))
+    report("style (abstract, sections 3, 4, 7)", not hits,
+           "no sentences to look at" if not hits else f"{len(hits)} sentences to look at (advisory)")
+    for label, why, sen in hits[:15]:
+        print(f"      [{label}] {why}: {sen[:110]}{'…' if len(sen) > 110 else ''}")
+    if len(hits) > 15:
+        print(f"      … and {len(hits) - 15} more")
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -261,6 +316,9 @@ def main():
         check_checks(tex_table_rows(text), repo)
         check_treatment(body.get(HEADINGS[7], ""), repo)
         check_common(text, base, True)
+        ab = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", nocomments(text, True), re.S)
+        style_report({"abstract": ab.group(1) if ab else "", "3": body.get(HEADINGS[2], ""),
+                      "4": body.get(HEADINGS[3], ""), "7": body.get(HEADINGS[6], "")})
         build_tex(note, int(arg("--pages", "2")), "--build" in sys.argv, arg("--sheet", None))
     else:
         parts = re.split(r"^##\s+(.+?)\s*$", text, flags=re.M)
@@ -275,6 +333,7 @@ def main():
         check_checks(md_table_rows(body.get(HEADINGS[4], "")), repo)
         check_treatment(body.get(HEADINGS[7], ""), repo)
         check_common(text, base, False)
+        style_report({"3": body.get(HEADINGS[2], ""), "4": body.get(HEADINGS[3], ""), "7": body.get(HEADINGS[6], "")})
         def words(t):
             t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", nocomments(t))
             t = re.sub(r"^\s*\|[\s:|-]+\|\s*$", "", t, flags=re.M)

@@ -52,15 +52,17 @@
 \date{30 November 2026}
 
 \begin{abstract}
-<<At most 600 characters: the question, the main result, how it was checked. No symbols that need
-definitions, no citations.>>
+<<At most 600 characters (aim for about 450), four moves: the physics question; "We show that ..."
+with the main result; the mechanism; the scope. No symbols that need definitions, no citations,
+nothing about the day (stages, checks, fixes).>>
 \end{abstract}
 
 \maketitle
 
-\textit{1. Title, team ID, members.}---<<Title above; team T0n: names.>>
+\textit{1. Title, team ID, members.}---<<Name, Name, and Name (team T0n).>>
 
-\textit{2. Question history.}---Copied from \texttt{README.md}:
+% The README's lines Q0 to Final, copied exactly as they are.
+\textit{2. Question history.}---
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
   \item Q0 (proposal): ...
   \item Q1 (sharpened, end of Scope): ...
@@ -71,8 +73,10 @@ definitions, no citations.>>
   \item Final (as stated in the note): ...
 \end{itemize}
 
-\textit{3. Approach and methods.}---<<Model, method, codes, parameters with sources~\cite{ref1},
-conventions in one line, shortcuts taken.>>
+\textit{3. Approach and methods.}---<<The opening: why the question matters, with a
+citation~\cite{ref1}; what is known, with the authors named, ending with the open question as a
+sentence; "Here we ... We show that (i) ...; (ii) ...". Then the model and the method in full
+sentences, parameters with their sources, the conventions in one sentence.>>
 
 \begin{figure}[t]
   \includegraphics[width=\columnwidth]{<<name>>.pdf}
@@ -80,14 +84,15 @@ conventions in one line, shortcuts taken.>>
   \label{fig:1}
 \end{figure}
 
-\textit{4. Main result.}---<<The result in one sentence [Fig.~\ref{fig:1}], one or two numbers,
-what it means physically. Then: which parts were checked (Table~\ref{tab:checks}) and which not.>>
+\textit{4. Main result.}---<<One paragraph per supporting result, each opening with its point
+[Fig.~\ref{fig:1}]; one number per claim, and what it means physically. One sentence on how the
+results were checked (Table~\ref{tab:checks}); an unchecked part as a qualification of its claim.>>
 
-\textit{5. Checks table.}---Table~\ref{tab:checks} lists the checks of the results, copied
-unchanged from \texttt{checks/checks.md}.
+\textit{5. Checks table.}---Table~\ref{tab:checks} lists the independent checks of the results.
+
 
 \begin{table*}[t]
-  \caption{Checks of the results (copied unchanged from \texttt{checks/checks.md}).}
+  \caption{Independent checks of the results.}
   \label{tab:checks}
   \begin{ruledtabular}
   \begin{tabular}{p{2.6cm}p{4.0cm}lllp{3.8cm}}
@@ -100,12 +105,13 @@ unchanged from \texttt{checks/checks.md}.
 
 \textit{6. How AI was used.}---From the log entries in \texttt{log/}:
 \begin{itemize}\setlength{\itemsep}{0pt}
-  \item <<What the AI did.>>
+  \item <<What the AI did, as a full sentence.>>
   \item <<What it got wrong, and who caught it.>>
   \item <<What people did.>>
 \end{itemize}
 
-\textit{7. What would come next.}---<<Two to four sentences.>>
+\textit{7. What would come next.}---<<In summary, ...: the main result in new words, what it
+implies, the next step, the scope last. Two to four sentences.>>
 
 \textit{8. Requested treatment in the joint paper.}---<<Copied from CONTRIBUTIONS.md.>>
 

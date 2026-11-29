@@ -12,9 +12,15 @@ uses their conclusions ("the boundary matches the analytic result to one grid st
 number that makes each one concrete. The details stay in the repository, which the joint paper's
 authors can open.
 
-Logs and folders also have a voice that does not belong in a note: compressed lines, private
-labels ("Kim's script", "the v2 run"), lists of numbers, results without interpretation. A draft
-written from them keeps that voice unless it is rewritten on purpose (§5).
+Logs, folders and AI replies also have a voice that does not belong in a letter: compressed lines,
+private labels ("Kim's script", "the v2 run"), lists of numbers, results without interpretation, and
+the story of the day ("agreed in Scope", "after the Check"). A draft written from them keeps that
+voice unless it is rewritten on purpose (§5). A reader will say "this reads like an AI summary, not a
+PRL" even when every result in it is right.
+
+The eight headings are the event's frame. Inside them the note is a letter: the abstract and
+sections 3, 4 and 7 carry the physics in a letter's voice; sections 1, 2, 5, 6 and 8 are the short
+record of the day.
 
 ## 2. The claim map (before writing a sentence)
 
@@ -51,46 +57,63 @@ working split:
 The copied parts take real space: the question history is about a third of a column, and a checks
 table of four to six rows about a quarter of a page.
 
-## 4. The eight sections
+## 4. The eight sections as a letter
 
 In the letter they are run-in heads (`\textit{3. Approach and methods.}---`), with the template's
-wording, after the title block and the abstract.
+wording, after the title block and the abstract. Read the first page of two or three PRL letters
+before writing (the PDFs in `our-idea/papers/` if there are any) and match their moves.
 
-1. **Title, team ID, members.** The title states the result ("The Haldane Phase Diagram as a Laptop
-   Benchmark, Boundary within One Grid Step"), not the topic ("On the Haldane Model"). One line, in
-   title case. The run-in section repeats only the team ID and the names.
+- **Title.** The result as a claim ("The Haldane Phase Diagram as a Laptop Benchmark"), not the
+  topic ("On the Haldane Model"). One line, in title case.
+- **Abstract.** Four moves: (1) the question or puzzle in physics terms; (2) "We show that ..." with
+  the main result; (3) the mechanism; (4) the scope or consequence. Qualify every claim exactly as
+  the body does. Nothing about the day: no stages, no fixes, no "a second code confirms".
+
+1. **Title, team ID, members.** "Alex, Sam, and Kim (team T00)." Nothing else.
 2. **Question history.** The README's lines, copied unchanged: they are the record of how the
    question changed during the day, and the organisers compare them across teams. Lines that are
    still "..." stay that way until the team fills them.
-3. **Approach and methods.** Open with the model in a full sentence. Then the method and the code
-   (existing libraries named), the parameters with their sources (DOI or arXiv), the conventions in
-   one line (units, sign of the hopping phase, basis), and the shortcuts taken ("a 24 × 24 k-mesh,
-   checked against 12 × 12").
-4. **Main result.** Open with the result in one sentence, then the figure reference, then one or two
-   numbers that make it concrete, then what the result means physically. End with what was checked
-   (naming the table rows) and what was not.
-5. **Checks table.** Copied unchanged from `checks/checks.md`. A failed check stays in the table;
-   "fails, then holds" with what changed is one of the most useful rows in the joint paper.
-6. **How AI was used.** Three to five bullets, from the log entries only:
+3. **Approach and methods: the opening, then the method.**
+   - *Context*: the concept and why it matters, in one or two sentences with a citation.
+   - *What is known*: the prior results the note builds on, with the authors named ("Takahashi
+     derived the next order"), ending with the open question as a sentence ("How accurate 4t²/U is
+     at the intermediate U of real materials, and on the small clusters used to estimate it, has
+     not been quantified.").
+   - *This note*: "Here we ... We show that (i) ...; (ii) ...", one clause per supporting result.
+   - *Method*: the model in a full sentence, then the method and codes, the parameters with their
+     sources, the conventions in one sentence.
+4. **Main result.** One paragraph per supporting result. Each opens with the sentence that states
+   its point, points to the figure, gives one number per claim and says in words what the number
+   means physically. One sentence says how the results were checked, pointing to Table I. An
+   unchecked part is said where its claim is made, as a qualification ("we have not verified ...").
+5. **Checks table.** One sentence, then Table I copied unchanged from `checks/checks.md`. A failed
+   check stays in the table; "fails, then holds" with what changed is one of the most useful rows in
+   the joint paper.
+6. **How AI was used.** Three to five bullets, each a full sentence, from the log entries only:
    - what the AI did (by task type: code, derivation, literature, figures);
    - what it got wrong and who caught it;
    - what people did that the AI did not;
    - counts where they help ("14 entries from three people; 3 outputs wrong, all caught by a
      person"). If the logs are thin, say so rather than filling the gap.
-7. **What would come next.** The Stretch goal or the fallback not taken, the open question, and what
-   a longer project would do first. Concrete, not a wish list.
+7. **What would come next.** "In summary, ...": the main result in new words, what it implies or
+   predicts, then the next step a longer project would take, with the scope last.
 8. **Requested treatment.** The team's answer from `CONTRIBUTIONS.md`.
 
-## 5. Prose: from log style to paper style
+## 5. Prose: from log style to letter style
 
-| Log habit | Paper style |
+Rewrite every sentence with one of these habits, in the abstract and sections 3, 4 and 7 first:
+
+| Log habit | Letter style |
 |-|-|
-| Colon chains: "Boundary: matches; mesh: fine; sign: flipped" | Separate sentences with connectives: *because, whereas, therefore, by contrast* |
+| The story of the day: "(agreed in Scope)", "after the Check", "a second code confirms it after exposing a sign error" | The physics sections state results. The day is in Table I, section 6 and the provenance file |
+| Colon and semicolon chains: "Boundary: matches; mesh: fine; sign: flipped" | Separate sentences with connectives: *because, whereas, therefore, by contrast, consequently* |
+| Clauses without a verb: "Not checked: what the cited papers say" | A sentence with a subject and a verb, or out to the provenance file |
+| Numbers in parentheses and series: "(0.665, 1.018, 0.917, 0.943)" | One number per claim; the series is in the figure; a range when the trend is the point |
+| Bookkeeping details: "between the grid points 16t and 20t", "interpolated linearly" | In the provenance file, unless the claim depends on them |
 | Private labels: "Kim's script", "the v2 run", "P02's numbers" | Say what it is: "an independent code", "the 24 × 24 calculation" |
 | A result with no interpretation | One sentence of physics after each key equation or number |
-| Lists of numbers: "(0.3, 0.6, 0.9 t₂ at three φ)" | One number per claim; a range when the trend is the point |
 | A paragraph that starts mid-argument | The first sentence says what the paragraph establishes |
-| The same punchline in three places | Once where it is shown, once in "what next" if needed |
+| The same punchline in three places | Once in the opening's list, once where it is shown, once in "In summary", in new words |
 
 Also:
 
@@ -98,21 +121,36 @@ Also:
   "we" for the team.
 - **Symbols**: one meaning per symbol, defined at first use.
 - **No hype**: no "novel", "first ever", "remarkably". State what is new and let the reader judge.
+- **The argument in the first sentences**: a referee should follow it from the first sentence of
+  each paragraph alone.
 
-A before/after from the example note (`examples/note.example.tex`):
+A before/after from a real first draft (team T00, the Hubbard example on the event's slides):
 
-> *Log style:* phase diagram done, 41x41, matches 3√3 sin φ except 1 pt; 12 vs 24 mesh ok; sign
-> of C flipped vs README → convention.
+> *Log style (abstract):* How well does the superexchange 4t²/U (hopping t, repulsion U) give the
+> spin gap of the half-filled Hubbard model at intermediate U? It is within 10% from U ≈ 6.5t for
+> the infinite chain and by 7.5t for the dimer and 6- to 10-site rings (exact diagonalisation), but
+> the four-site ring needs 17t. Finite rings alternate around the chain. A second code confirms it
+> after exposing a sign error.
 >
-> *Paper style:* The computed Chern numbers reproduce Haldane's phase diagram: C = ±1 for
-> |M| < 3√3 t₂|sin φ| and C = 0 outside, with one of 1,681 grid points off, next to the boundary
-> [Fig. 1]. The sign of C follows from the orientation of the next-nearest-neighbour phase, which we
-> take anticlockwise.
+> *Letter style:* Superexchange maps a Mott insulator onto a Heisenberg model with J = 4t²/U, but
+> real materials sit at intermediate U, where the accuracy of this mapping is unclear. We show that
+> 4t²/U gives the spin gap of the half-filled Hubbard chain to within 10% from U ≈ 6.5t, whereas the
+> four-site ring needs U ≈ 17t. The difference is a shell effect of finite rings, which approach the
+> chain from both sides.
+
+> *Log style (section 4):* The dimer enters the band at 5.7t (exact), the rings of 6 and 8 sites at
+> 4.9t (from above) and 7.5t, and the 10-site ring is inside it over the whole range.
+>
+> *Letter style:* Small rings approach this limit from both sides [Fig. 1]. At U = 0 a ring of 4n
+> sites has a partly filled degenerate level, which suppresses its spin gap, whereas a ring of
+> 4n + 2 sites has a closed shell and overshoots. At U = 8t the four-site ring reaches only 0.67 of
+> 4t²/U, while from six sites on every ring lies within 0.09 of the infinite chain.
 
 ## 6. Honesty
 
-- Separate what was checked from what was not, in section 4 and in the provenance file. "Unchecked"
-  is a legitimate state at the end of a day; presenting an unchecked result as checked is not.
+- Separate what was checked from what was not: in section 4 as a qualification of the claim it
+  concerns, and in full in the provenance file. "Unchecked" is a legitimate state at the end of a
+  day; presenting an unchecked result as checked is not.
 - A negative or partial result, clearly stated and checked, is worth as much to the joint paper as a
   positive one.
 - Section 6 reports the logs as they are. The AI's mistakes go in, and so do the people's.
@@ -149,8 +187,9 @@ Run `scripts/note_check.py` after each round. When the note is too long, cut in 
 6. References that only decorate a statement already supported.
 7. Figure height.
 
-Never cut the copied sections (2, 5, 8), the "checked and not checked" sentence of section 4, or the
-AI bullets about errors. When it is too short, add back in reverse order.
+Never cut the copied sections (2, 5, 8), the opening's moves in section 3 (context, what is known,
+the open question, "Here we"), the sentence of section 4 that points to Table I, "In summary" in
+section 7, or the AI bullets about errors. When it is too short, add back in reverse order.
 
 Layout mechanics that decide whether a nearly fitting letter fits:
 
@@ -171,5 +210,9 @@ Layout mechanics that decide whether a nearly fitting letter fits:
   warnings; and you have looked at the rendered pages.
 - Every number in the note is in `note/provenance.md`, with its source and how it was checked.
 - The main result is stated once, qualified exactly as far as the checks go.
+- Style pass on the abstract and sections 3, 4 and 7: the abstract has its four moves and nothing
+  about the day; section 3 opens with context, what is known and the open question, and states
+  "Here we ... We show that ..."; each paragraph of section 4 opens with its point; section 7
+  begins "In summary"; `note_check.py` reports no style warnings you have not chosen to keep.
 - No private labels, no undefined symbols, no hype.
 - The reply tells the team what they still have to supply.
