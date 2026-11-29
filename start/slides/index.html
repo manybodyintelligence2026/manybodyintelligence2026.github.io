@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Start of the Day · Many-Body Intelligence</title>
-<meta name="description" content="Demo for the start of Many-Body Intelligence 2026: setting up your repository and keeping the AI log, with three example /log-entry runs from the made-up team T00.">
+<title>The Log in Three Runs · Many-Body Intelligence</title>
+<meta name="description" content="Three example /log-entry runs from the made-up team T00 at Many-Body Intelligence 2026: work at the board, an AI session, and an AI error.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -246,50 +246,16 @@ table.tbl td.ok { color: var(--teal); font-weight: 700; } table.tbl td.bad { col
   <section class="slide" data-name="title">
     <div class="title-row">
       <div class="logo" id="logo" aria-hidden="true"></div>
-      <h1 class="tape">Start of the day: your log</h1>
+      <h1 class="tape">The log, in three runs</h1>
     </div>
-    <p class="welcome-line" data-step="1">Two minutes now, <strong>two minutes after each task</strong>.</p>
+    <p class="welcome-line" data-step="1">What <code>/log-entry</code> looks like, from the example team <strong>T00</strong>.</p>
     <div class="agenda">
-      <div data-step="2"><img src="../../assets/emoji/1f4bb.svg" alt=""><strong>Setup</strong>, once, in your team folder</div>
-      <div data-step="3"><img src="../../assets/emoji/1f4dd.svg" alt=""><code>/log-entry</code> <strong>after each task</strong></div>
-      <div data-step="4"><img src="../../assets/emoji/1f9e9.svg" alt=""><code>/log-entry no-ai</code> for <strong>board work</strong></div>
-      <div data-step="5"><img src="../../assets/emoji/1f50d.svg" alt=""><code>/log-check</code> <strong>at the end of Write</strong></div>
+      <div data-step="2"><img src="../../assets/emoji/1f9e9.svg" alt=""><strong>Work at the board</strong>, with <code>/log-entry no-ai</code></div>
+      <div data-step="3"><img src="../../assets/emoji/1f4dd.svg" alt=""><strong>An AI session:</strong> the board, transcribed</div>
+      <div data-step="4"><img src="../../assets/emoji/26a0.svg" alt=""><strong>When the AI got it wrong</strong></div>
+      <div data-step="5"><img src="../../assets/emoji/1f50d.svg" alt=""><strong>The day</strong> in numbers</div>
     </div>
-    <footer class="org">Many-Body Intelligence 2026 · <span>Demo with the example team T00</span></footer>
-  </section>
-
-  <!-- 2: setup -->
-  <section class="slide" data-name="setup">
-    <h2 class="tape">Setup, once</h2>
-    <p class="sub">Open Claude Code in your <strong>team's folder</strong>. Fill in your participant ID and your choice, and send:</p>
-    <div class="prompt" data-step="1" style="margin-top: 56px"><button class="copy" type="button">Copy</button><pre>Run git pull, then run sh scripts/setup --pid <i>P##</i> --transcripts <i>yes or no</i></pre></div>
-    <div class="cols2" style="margin-top: 26px">
-      <pre class="excerpt teal" data-step="2" style="margin: 0"><span class="lab">What setup prints · Alex, P01, transcripts yes</span>Many-Body Intelligence · team T00 (...)
-
-Created log/P01.md
-  Committed and pushed.
-
-<b>Saved for this clone: participant P01,</b>
-<b>transcript upload YES.</b></pre>
-      <div>
-        <ul class="list small" style="margin-top: 0">
-          <li data-step="3"><img src="../../assets/emoji/1f4dd.svg" alt=""><span>It starts <strong>your own log</strong>, <code>log/P01.md</code>, and commits it.</span></li>
-          <li data-step="3"><img src="../../assets/emoji/2705.svg" alt=""><span>Then a short health check of the repository, and Claude reports back.</span></li>
-        </ul>
-        <div class="band teal" data-step="4" style="font-size: 25px; margin-top: 10px"><b>Done when</b>Claude reports "Saved for this clone: participant P01".</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3: how /log-entry works -->
-  <section class="slide" data-name="how">
-    <h2 class="tape ochre">After each task: /log-entry</h2>
-    <ol class="steps" style="margin-top: 34px">
-      <li data-step="1"><span><strong>Type <code>/log-entry</code></strong> when a task ends, worked or not.</span></li>
-      <li data-step="2"><span><strong>Claude drafts</strong> what you asked and what came back, from the session.</span></li>
-      <li data-step="3"><span><strong>You answer five questions,</strong> a word each: outcome · checked by, and how · error found, and who caught it · next step · worth it.</span></li>
-    </ol>
-    <div class="band" data-step="4"><b>Only you</b>answer the five. Claude never fills them in: only you know what you checked, on paper or with a teammate.</div>
+    <footer class="org">Many-Body Intelligence 2026 · <span>The setup and the five questions are on the welcome slides</span></footer>
   </section>
 
   <!-- 4: run 1, no-ai -->
@@ -418,16 +384,14 @@ Created log/P01.md
     </div>
   </section>
 
-  <!-- 7: log-check and why -->
+  <!-- the day in numbers -->
   <section class="slide" data-name="end">
-    <h2 class="tape">At the end of Write: /log-check</h2>
-    <p class="sub">It lists today's sessions that have no entry yet, and helps you add them while you still remember.</p>
-    <div class="tiles c3" style="margin-top: 36px">
-      <div class="tile" data-step="1"><img src="../../assets/emoji/1f4dd.svg" alt=""><b>12 entries</b><span>Team T00's day: from three people, one of them for work done without AI.</span></div>
+    <h2 class="tape">Team T00's log, at the end of the day</h2>
+    <div class="tiles c3" style="margin-top: 40px">
+      <div class="tile" data-step="1"><img src="../../assets/emoji/1f4dd.svg" alt=""><b>12 entries</b><span>From three people; one of them for work done without AI.</span></div>
       <div class="tile rose" data-step="2"><img src="../../assets/emoji/26a0.svg" alt=""><b>2 AI errors logged</b><span>An invented reference, caught by a person; a missing sign in the ring code, caught by a second AI session.</span></div>
-      <div class="tile ochre" data-step="3"><img src="../../assets/emoji/23f3.svg" alt=""><b>About 2 minutes</b><span>per entry: Claude drafts, you answer five words.</span></div>
+      <div class="tile ochre" data-step="3"><img src="../../assets/emoji/1f9d1-200d-1f91d-200d-1f9d1.svg" alt=""><b>One entry per task</b><span>Alex 5, Sam 3, Kim 4: the scoping, the board, the code, the checks, the figure and the note.</span></div>
     </div>
-    <div class="band" data-step="4"><b>Why</b>We're writing a paper about how AI was used today. A logged failure is as useful as a success.</div>
   </section>
 
   <div class="nav"><a href="../../resources.html" class="home">Resources</a><button type="button" id="prev" aria-label="Previous">&lt;</button><span id="count"></span><button type="button" id="next" aria-label="Next">&gt;</button></div>
