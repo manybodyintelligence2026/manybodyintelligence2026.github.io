@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peer review · Resources · Many-Body Intelligence</title>
+  <meta name="description"
+    content="Peer review at 16:00: each participant writes a referee report on another team's note and talk and hands it in with /submit-review.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .callout {
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 1rem 1.2rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .callout.principles { border-left: 4px solid #1d5e57; }
+    .callout.action { border-left: 4px solid #a85513; }
+
+    @media (prefers-color-scheme: dark) {
+      .callout.principles { border-left-color: #3da598; }
+      .callout.action { border-left-color: #d98a3c; }
+    }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 0.95rem; }
+
+    .dl-btn {
+      display: inline-block;
+      font: 600 0.82rem var(--mono);
+      text-decoration: none;
+      background: #1d5e57;
+      color: #fff !important;
+      padding: 0.55em 1.05em;
+      border: 1px solid #1d5e57;
+    }
+
+    .dl-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+
+    code {
+      font-family: var(--mono);
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 0.04em 0.32em;
+      font-size: 0.9em;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .callout code { background: var(--paper); }
+
+    .steps-mini { margin: 0.6rem 0 0; padding-left: 1.25rem; }
+    .steps-mini li { margin: 0.45rem 0; }
+
+    .form-shape {
+      margin: 1rem 0 1.4rem;
+      background: var(--paper-deep);
+      border: 1px solid var(--rule);
+      padding: 0.9rem 1.1rem;
+      font: 0.8rem/1.55 var(--mono);
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .crumb { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faded); margin: 0 0 0.85rem; }
+    .crumb a { color: inherit; }
+  </style>
+</head>
+
+<body>
+  <div class="bar">
+    <a href="../index.html">Many-Body Intelligence</a>
+    <nav>
+      <a href="../faq.html">FAQ</a>
+      <a href="../code-of-conduct.html">Code of conduct</a>
+      <a href="../resources.html" aria-current="page">Resources</a>
+      <a href="../jargon.html">Common jargon</a>
+    </nav>
+  </div>
+
+  <main>
+    <p class="crumb"><a href="../resources.html">&larr; Resources</a> &middot; 16:00&ndash;16:30</p>
+    <h1 class="tape">Peer review</h1>
+    <p class="lede">At 16:00 every participant writes a referee report on another team's note and talk. The report
+      is a file, not a survey: it starts from the form <code>review/REFEREE_FORM.md</code> in your team repository,
+      and you hand it in with <code>/submit-review</code> in Claude Code.</p>
+
+    <div class="callout action">
+      <strong>At 16:00 (4 steps):</strong>
+      <ol class="steps-mini">
+        <li><strong>Copy the form:</strong> <code>review/REFEREE_FORM.md</code> &rarr;
+          <code>review/given/T03-reviews-T07.md</code> (your team first).</li>
+        <li><strong>Review:</strong> you listened to the talk, read the other team's note, and review! Keep the text
+          before the colons unchanged: a script adds up the scores by these labels.</li>
+        <li><strong>Hand it in:</strong> when the review is finished, type <code>/submit-review</code> in Claude Code
+          and attach it as a file, or just tell Claude which file to use (pdf, md, docx, tex, txt, odt, rtf or html, up
+          to 50&nbsp;MB). Claude replies with a link to your <code>review_P##</code>.</li>
+        <li><strong>Finish:</strong> after every member of the team has submitted a review, record the stage with
+          <code>/stage Finish</code>.</li>
+      </ol>
+      <div class="action-row">
+        <a class="dl-btn" href="slides/">Open slides (3 slides) &rarr;</a>
+      </div>
+    </div>
+
+    <h2>The referee form</h2>
+    <p>Five questions, three scores and questions about AI use:</p>
+    <div class="form-shape"># Referee report
+- Reviewing team: T
+- Reviewed team: T
+- Minutes spent:
+- Score, checks done (1–5):
+- Score, clarity (1–5):
+- Score, scientific interest (1–5):
+- Did you use AI to review (yes/no):
+- If yes, for what:
+- Did you find an error the team missed (yes/no):
+- If yes, which:
+
+## 1. Main claim, in one sentence?
+## 2. Is it supported? By a person or by AI?
+## 3. Biggest weakness / most likely error?
+## 4. How clear are the note and the talk?
+## 5. Is this worth continuing?</div>
+    <ul>
+      <li><strong>Scores 1&ndash;5:</strong> checks, clarity, scientific interest.</li>
+      <li><strong>Time and AI:</strong> how many minutes, whether you used AI and for what. Question 2 separates checks
+        done by a person from checks done by AI.</li>
+      <li><strong>Error:</strong> yes/no and which. The only field that measures whether the review found
+        something.</li>
+    </ul>
+
+    <h2>Where the reports go</h2>
+    <ul>
+      <li><code>/submit-review</code> saves your report in the shared <code>peer_review</code> repository as
+        <code>review_P##</code>, with your participant ID. Submitting again replaces it; git keeps the earlier
+        version. Every participant can read all reports there.</li>
+      <li>Reports on your team appear in <code>review/received/</code> in your team repository; the organisers add
+        them within a week.</li>
+      <li>Without Claude: <code>sh scripts/submit-review file.pdf</code> in a terminal, from your team repository;
+        <code>sh scripts/submit-review --where</code> shows where the file will go.</li>
+    </ul>
+
+    <h2>Who reviews whom</h2>
+    <p>Each team reviews one other team, never itself. The pairs are shown on the last slide.</p>
+  </main>
+
+  <footer>
+    <p>Organisers: <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N25-1226">Konstantinos Sourounis</a>, <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N25-2276">Pramodh Senarath Yapa</a>, <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N23-2515">Aksel Kobiałka</a> and <a href="https://www.uu.se/en/contact-and-organisation/staff?query=N18-2312">Alena Vishina</a></p>
+    <p>Materials Theory · Department of Physics and Astronomy · Uppsala University</p>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+
+</html>
